@@ -3144,7 +3144,9 @@ BI.SM=[
  ['wird von Dicer geschnitten','beide'],['wirkt im RISC mit Argonaute','beide'],['ca. 20–25 Nukleotide lang','beide']];
 BI.ERB=['autosomal-dominant','autosomal-rezessiv','X-chromosomal-dominant','X-chromosomal-rezessiv'];
 BI.KRANK=[
- ['Mukoviszidose (Cystische Fibrose)','autosomal-rezessiv','CFTR-Gen (Chromosom 7), Chloridkanal; ca. 1 : 2500 Neugeborene, jeder 25. ist Anlageträger'],
+ ['Mukoviszidose (Cystische Fibrose)','autosomal-rezessiv','Chromosom 7, defekter Chlorid-Ionenkanal → zäher Schleim; jeder 25. ist Anlageträger, ca. 8000 Betroffene in Deutschland'],
+ ['Marfan-Syndrom','autosomal-dominant','Chromosom 15, defektes Fibrillin im Bindegewebe; ca. 1 : 10 000, ca. 25 % Spontanmutation; Polyphänie'],
+ ['Albinismus','autosomal-rezessiv','Pigment fehlt; eher harmloses Erbleiden (Enzymdefekt)'],
  ['Phenylketonurie (PKU)','autosomal-rezessiv','Phenylalaninhydroxylase defekt; Phenylalanin wird nicht zu Tyrosin umgebaut; Diät'],
  ['Sichelzellanämie','autosomal-rezessiv','Punktmutation im β-Globin-Gen; Heterozygote sind besser vor Malaria geschützt'],
  ['Chorea Huntington','autosomal-dominant','HTT-Gen (Chromosom 4), verlängerte CAG-Wiederholung; Ausbruch meist mit 30–50 Jahren'],
@@ -3196,7 +3198,16 @@ BI.STAMM=[
  {name:'Familie E',ans:'autosomal-rezessiv',sicher:true,
   p:[['I-1','m',0,1,0],['I-2','f',0,2,0],['II-1','m',1,0,0],['II-2','f',1,1,1],['II-3','m',1,2,0],['III-1','m',2,1,0],['III-2','f',2,2,0]],
   c:[['I-1','I-2',['II-1','II-2']],['II-2','II-3',['III-1','III-2']]],
-  why:['I-1 und I-2 sind gesund, ihre Tochter II-2 ist krank → rezessiv.','Kranke Tochter II-2 hat einen gesunden Vater I-1 → X-rezessiv ausgeschlossen (außerdem: kranke Mutter II-2 hat gesunden Sohn III-1).','Bleibt: autosomal-rezessiv. III-1 und III-2 sind sicher Aa (Anlageträger).']}];
+  why:['I-1 und I-2 sind gesund, ihre Tochter II-2 ist krank → rezessiv.','Kranke Tochter II-2 hat einen gesunden Vater I-1 → X-rezessiv ausgeschlossen (außerdem: kranke Mutter II-2 hat gesunden Sohn III-1).','Bleibt: autosomal-rezessiv. III-1 und III-2 sind sicher Aa (Anlageträger).']},
+ {name:'Marfan-Syndrom (Buch, Abb. 152.1 B)',ans:'autosomal-dominant',sicher:false,
+  p:[['I-1','m',0,3,0],['I-2','f',0,4,1],['II-1','m',1,0,1],['II-2','f',1,1,1],['II-3','m',1,2,1],['II-4','f',1,3,0],['II-5','m',1,4,0],['II-6','f',1,5,0],['II-7','f',1,6,0],['II-8','m',1,7,0],
+     ['III-1','f',2,0.5,1],['III-2','m',2,2,1],['III-3','f',2,3,0],['III-4','m',2,4,0],['III-5','f',2,5,1],['III-6','f',2,6,1],['III-7','f',2,7,0],['III-8','m',2,8,0],['IV-1','m',3,2,0],['IV-2','m',3,3,1],['IV-3','m',3,4.5,1]],
+  c:[['I-1','I-2',['II-2','II-3','II-5','II-6','II-7']],['II-1','II-2',['III-1']],['II-3','II-4',['III-2','III-5']],['II-7','II-8',['III-6','III-7','III-8']],['III-2','III-3',['IV-1','IV-2']],['III-4','III-5',['IV-3']]],
+  why:['Die Krankheit tritt in jeder Generation auf, Männer und Frauen sind gleich betroffen, fast jeder Kranke hat einen kranken Elternteil → typisch dominant.','Der kranke Vater II-3 hat einen kranken Sohn III-2 → X-chromosomal ausgeschlossen. Rezessiv würde viele zufällige Anlageträger unter den Eingeheirateten (II-4, III-3, III-4) verlangen → unwahrscheinlich.','Autosomal-dominant (vollständige Penetranz). III-6 hat gesunde Eltern → Spontanmutation. III-1 (Eltern II-1 und II-2 beide krank) ist vermutlich homozygot AA und starb deshalb schon mit 11 Jahren.']},
+ {name:'Mukoviszidose (Buch, Abb. 153.1 A)',ans:'autosomal-rezessiv',sicher:true,
+  p:[['I-1','m',0,1.5,0],['I-2','f',0,2.5,0],['II-1','f',1,0,0],['II-2','m',1,1,0],['II-3','f',1,2,0],['II-4','m',1,3,1],['II-5','f',1,4,0],['III-1','f',2,0,0],['III-2','f',2,1,1],['III-3','m',2,2,0],['III-4','f',2,3,0],['III-5','m',2,4,0]],
+  c:[['I-1','I-2',['II-2','II-3','II-4']],['II-1','II-2',['III-1','III-2','III-3']],['II-4','II-5',['III-4','III-5']]],
+  why:['I-1 und I-2 sind gesund, ihr Sohn II-4 ist krank; ebenso II-1 und II-2 mit der kranken Tochter III-2 → rezessiv.','III-2 ist eine kranke Tochter des gesunden Vaters II-2 → X-rezessiv ausgeschlossen.','Autosomal-rezessiv. Genotypen: II-4 und III-2 aa; I-1, I-2, II-1, II-2 Aa; III-4 und III-5 Aa (Kinder von II-4); II-3, II-5, III-1, III-3 AA oder Aa.']}];
 (function buildBI(){
  const opts4=(right,pool)=>{ const o=[right]; shuffle(pool.filter(x=>x!==right)).forEach(x=>{ if(o.length<4&&!o.includes(x)) o.push(x); }); return o; };
  BI.TOPICS=[
@@ -3282,6 +3293,8 @@ BI.STAMM=[
   <tr><th>XᴬXᴬ × XᵃY (gesunde Frau × kranker Mann, X-rezessiv)</th><td>alle Töchter Konduktorinnen, alle Söhne gesund</td></tr>
   <tr><th>X-dominant: kranker Vater × gesunde Mutter</th><td>alle Töchter krank, alle Söhne gesund</td></tr></table></div>
   <h3>Typische Fallen</h3><ul><li><b>2/3-Regel:</b> Ein <b>gesundes</b> Geschwisterkind eines autosomal-rezessiv kranken Kindes ist mit 2/3 Anlageträger (nicht 1/2), weil aa schon ausgeschlossen ist.</li><li>Jedes Kind ist ein <b>neues Ereignis</b>: Nach einem kranken Kind hat das nächste wieder 25 %.</li><li>Unabhängige Ereignisse werden <b>multipliziert</b>: Mukoviszidose bei zwei unbekannten Partnern: 1/25 × 1/25 × 1/4 = 1/2500.</li><li>Männer sind für X-Gene <b>hemizygot</b>, nicht homozygot.</li></ul>
+  <h3>Aus dem Buch: Marfan-Syndrom (autosomal-dominant)</h3><ul><li>Rund 1000 autosomal-dominant vererbte Krankheiten sind bekannt; schon <b>ein</b> defektes Allel führt zur Erkrankung.</li><li>Ursache: mutiertes Allel auf <b>Chromosom 15</b> → defektes <b>Fibrillin</b> (Mikrofibrillen, Grundgerüst des Bindegewebes) → Bindegewebe zu elastisch.</li><li>Häufigkeit ca. <b>1 : 10 000</b>, unabhängig vom Geschlecht; bei ca. <b>25 %</b> entsteht es durch <b>Spontanmutation</b>.</li><li>Folgen in vielen Organen: Spinnenfingrigkeit, übermäßiges Längenwachstum, überdehnbare Gelenke, Linsenverlagerung, Kurzsichtigkeit, Herzklappenfehler, erweiterte Schlagadern. Ein Gen beeinflusst mehrere Merkmale = <b>Polyphänie</b>.</li><li><b>Variable Expressivität</b>: Die Ausprägung schwankt auch innerhalb einer Familie (mal Auge, mal Skelett stärker).</li><li><b>Vollständige Penetranz</b>: Jeder Träger des dominanten Allels erkrankt, keine Generation wird übersprungen.</li><li>Merkmale des Erbgangs: beide Geschlechter gleich betroffen; Betroffene haben (außer bei Spontanmutation) mindestens einen kranken Elternteil; Betroffene sind homozygot oder heterozygot.</li></ul>
+  <h3>Aus dem Buch: Mukoviszidose (autosomal-rezessiv)</h3><ul><li>Autosomal-rezessive Erbleiden reichen von harmlos (Albinismus) bis lebensbedrohlich; meist <b>Stoffwechseldefekte</b> durch Ausfall eines Enzyms. Heterozygote haben meist genug Enzymaktivität und sind gesund, geben das Allel aber weiter – das Buch nennt sie <b>Konduktoren</b>.</li><li>Merkmale: beide Geschlechter gleich; gesunde Eltern können kranke Kinder haben; Kranke sind immer <b>homozygot</b>.</li><li>Häufigste rezessive Erbkrankheit in Europa: jeder <b>25.</b> ist Überträger, ca. <b>8000</b> Betroffene in Deutschland.</li><li>Genort <b>1989</b> auf <b>Chromosom 7</b> gefunden: Das Protein bildet einen durch ATP regulierten <b>Chlorid-Ionenkanal</b> in der Drüsenzellmembran.</li><li>Bei ca. <b>70 %</b> fehlen im Exon 10 <b>drei Nukleotide</b> → ein <b>Phenylalanin</b> fehlt in einer ATP-bindenden Einheit → Kanal falsch reguliert → zu wenig Chlorid im Sekret → bindet zu wenig Wasser → <b>zäher Schleim</b>.</li><li>Folgen: verstopfte Drüsen, v. a. Bronchien und Bauchspeicheldrüse; chronische Lungeninfektionen, Verdauungsstörungen. 80 % sterben an Lungenkomplikationen; mit Diät, Schleimlösern und Antibiotika stieg die Lebenserwartung von 15 auf ca. 40 Jahre.</li></ul>
   <h3>Erbkrankheiten</h3><div class="tbl"><table><tr><th>Krankheit</th><th>Erbgang</th><th>Info</th></tr>${BI.KRANK.map(k=>`<tr><th>${k[0]}</th><td>${k[1]}</td><td>${k[2]}</td></tr>`).join('')}</table></div>`,
   widget:'bi_ws'}];
  BI.QUESTIONS=[
@@ -3338,7 +3351,12 @@ BI.STAMM=[
  {t:8,q:'Welchen Erbgang hat Mukoviszidose?',o:['autosomal-rezessiv','autosomal-dominant','X-chromosomal-rezessiv','X-chromosomal-dominant'],a:0,e:'CFTR-Gen, ca. 1 : 2500.'},
  {t:8,q:'Welchen Erbgang hat Chorea Huntington?',o:['autosomal-dominant','autosomal-rezessiv','X-chromosomal-rezessiv','Y-chromosomal'],a:0,e:'Ausbruch meist mit 30–50 Jahren.'},
  {t:8,q:'Welchen Erbgang hat die Bluterkrankheit (Hämophilie A)?',o:['X-chromosomal-rezessiv','autosomal-dominant','autosomal-rezessiv','X-chromosomal-dominant'],a:0,e:'Faktor VIII fehlt.'},
- {t:8,q:'Gesunde Eltern (Aa × Aa) haben schon ein krankes Kind. Wie hoch ist das Risiko beim nächsten Kind?',o:['wieder 25 %','0 %','100 %','50 %'],a:0,e:'Jedes Kind ist ein neues Ereignis.'}];
+ {t:8,q:'Gesunde Eltern (Aa × Aa) haben schon ein krankes Kind. Wie hoch ist das Risiko beim nächsten Kind?',o:['wieder 25 %','0 %','100 %','50 %'],a:0,e:'Jedes Kind ist ein neues Ereignis.'},
+ {t:8,q:'Welches Protein ist beim Marfan-Syndrom defekt?',o:['Fibrillin','Insulin','Hämoglobin','Dystrophin'],a:0,e:'Mutiertes Allel auf Chromosom 15.'},
+ {t:8,q:'Was bedeutet Polyphänie?',o:['Ein Gen beeinflusst mehrere Merkmale','Mehrere Gene beeinflussen ein Merkmal','Ein Merkmal überspringt Generationen','Ein Gen kommt mehrfach vor'],a:0,e:'Marfan: Auge, Skelett, Herz-Kreislauf.'},
+ {t:8,q:'Warum wird Mukoviszidose-Schleim zäh?',o:['Der Chlorid-Ionenkanal ist defekt, das Sekret enthält zu wenig Chlorid und bindet zu wenig Wasser','Es wird zu viel Insulin gebildet','Die Bronchien bilden zu viel Wasser','Fibrillin ist defekt'],a:0,e:'Bei ca. 70 % fehlt ein Phenylalanin im Kanalprotein.'},
+ {t:8,q:'Warum ist eine Person mit Marfan-Syndrom trotz gesunder Eltern möglich?',o:['durch eine Spontanmutation','durch rezessive Vererbung','weil Marfan X-chromosomal ist','das ist nicht möglich'],a:0,e:'Ca. 25 % der Fälle.'},
+ {t:8,q:'Was bedeutet „vollständige Penetranz“ beim Marfan-Syndrom?',o:['Jeder Träger des Allels erkrankt, keine Generation wird übersprungen','Alle Organe sind gleich stark betroffen','Die Krankheit ist immer tödlich','Nur Homozygote erkranken'],a:0,e:'Die Stärke kann trotzdem schwanken (variable Expressivität).'}];
  BI.TF=[
  [1,'Bei der Denaturierung trennen sich die DNA-Stränge bei ca. 95 °C.',1,'Wasserstoffbrücken lösen sich.'],
  [1,'Die Taq-Polymerase arbeitet am besten bei 95 °C.',0,'Sie übersteht 95 °C, ihr Optimum liegt bei 72 °C.'],
@@ -3372,7 +3390,11 @@ BI.STAMM=[
  [8,'Nach einem kranken Kind sind die nächsten Kinder sicher gesund.',0,'Jedes Kind hat wieder das gleiche Risiko.'],
  [8,'Männer sind für X-chromosomale Gene hemizygot.',1,'Sie haben nur ein X.'],
  [8,'Mukoviszidose wird X-chromosomal vererbt.',0,'Autosomal-rezessiv.'],
- [8,'Konduktorin × gesunder Mann: Töchter können nicht krank sein (X-rezessiv).',1,'Sie bekommen vom Vater Xᴬ.']];
+ [8,'Konduktorin × gesunder Mann: Töchter können nicht krank sein (X-rezessiv).',1,'Sie bekommen vom Vater Xᴬ.'],
+ [8,'Das Marfan-Syndrom wird autosomal-rezessiv vererbt.',0,'Autosomal-dominant.'],
+ [8,'Beim Marfan-Syndrom können verschiedene Organe unterschiedlich stark betroffen sein.',1,'Variable Expressivität.'],
+ [8,'Das Mukoviszidose-Gen liegt auf Chromosom 7.',1,'1989 gefunden.'],
+ [8,'Heterozygote Mukoviszidose-Träger sind krank.',0,'Sie sind gesund, geben das Allel aber weiter.']];
  BI.CARDS=[
  ['PCR','Polymerase-Kettenreaktion: Vervielfältigung eines DNA-Abschnitts in Zyklen aus Denaturierung, Annealing, Elongation.',1],
  ['Primer','Kurze einzelsträngige DNA-Stücke, die den Zielabschnitt begrenzen und Startpunkt der Polymerase sind.',1],
@@ -3423,7 +3445,14 @@ BI.STAMM=[
  ['Punnett-Quadrat','Kreuzungsschema zur Berechnung der Nachkommen-Genotypen.',8],
  ['2/3-Regel','Gesundes Geschwister eines autosomal-rezessiv kranken Kindes ist zu 2/3 Anlageträger.',8],
  ['Mukoviszidose','Autosomal-rezessiv, CFTR-Gen; ca. 1 : 2500, jeder 25. Anlageträger.',8],
- ['Hämophilie A','X-chromosomal-rezessiv, Gerinnungsfaktor VIII fehlt.',8]];
+ ['Hämophilie A','X-chromosomal-rezessiv, Gerinnungsfaktor VIII fehlt.',8],
+ ['Marfan-Syndrom','Autosomal-dominant, Chromosom 15, defektes Fibrillin im Bindegewebe; ca. 1 : 10 000.',8],
+ ['Polyphänie','Ein Gen beeinflusst mehrere Merkmale (z. B. Marfan: Auge, Skelett, Herz-Kreislauf).',8],
+ ['Variable Expressivität','Gleicher Genotyp, aber unterschiedlich starke Ausprägung (z. B. Marfan innerhalb einer Familie).',8],
+ ['Vollständige Penetranz','Jeder Träger des Allels zeigt das Merkmal; keine Generation wird übersprungen.',8],
+ ['Spontanmutation','Neue Mutation beim Kind, Eltern gesund (Marfan: ca. 25 % der Fälle).',8],
+ ['Fibrillin','Protein der Mikrofibrillen im Bindegewebe; beim Marfan-Syndrom defekt.',8],
+ ['CFTR-Kanal (Mukoviszidose)','ATP-regulierter Chlorid-Ionenkanal; bei ca. 70 % fehlen 3 Nukleotide → ein Phenylalanin fehlt.',8]];
  BI.TASKS=[
  {t:1,afb:'Auswerten',q:'<b>Werten Sie</b> das Gelbild eines Vaterschaftstests <b>aus</b> und begründen Sie, welcher Mann der Vater sein kann.',ctxLabel:'Material',ctx:'Nach PCR eines STR-Abschnitts zeigt das Gel folgende Banden (in bp): <b>Marker</b> 100 · 200 · 300 · 400 · 500 | <b>Mutter</b> 180 und 350 | <b>Kind</b> 180 und 260 | <b>Mann 1</b> 220 und 420 | <b>Mann 2</b> 260 und 310.',umfang:'ca. eine halbe Seite',
   steps:['Beschreibe kurz das Material: welche Spuren, Marker, Laufrichtung.','Ordne die Banden des Kindes zu: Welche kommt von der Mutter? (180 bp)','Die andere Bande (260 bp) muss vom Vater stammen – suche sie bei Mann 1 und Mann 2.','Schlussfolgerung mit Begründung formulieren.','Grenzen nennen: Ein einziger STR reicht nicht für einen sicheren Beweis.'],
@@ -3455,6 +3484,13 @@ BI.STAMM=[
  {t:8,afb:'Erklären',q:'<b>Erklären Sie</b> mit einem Kreuzungsschema, warum die Bluterkrankheit fast nur bei Männern auftritt.',ctx:'In europäischen Königshäusern des 19. Jahrhunderts erkrankten viele Prinzen an der Bluterkrankheit (Hämophilie), Prinzessinnen dagegen kaum.',umfang:'ca. eine halbe Seite mit Punnett-Quadrat',
   steps:['Erbgang nennen: X-chromosomal-rezessiv.','Symbole festlegen: Xᴴ gesund, Xʰ krank.','Kreuzung Konduktorin (XᴴXʰ) × gesunder Mann (XᴴY) aufstellen.','Ergebnis für Söhne und Töchter ablesen.','Erklären: hemizygot vs. zweites X bei Frauen.'],
   sol:()=>`<p>XᴴXʰ × XᴴY → Töchter: XᴴXᴴ, XᴴXʰ (gesund, 50 % Konduktorin); Söhne: XᴴY gesund, XʰY krank (50 %). Männer haben nur ein X (<b>hemizygot</b>) – ein krankes Allel zeigt sich sofort. Frauen erkranken nur bei XʰXʰ (kranker Vater <b>und</b> Konduktorin als Mutter) – das ist selten.</p>`}];
+ BI.TASKS.push(
+ {t:8,afb:'Benennen + Erklären + Begründen',q:'Buch S. 152: <b>Benennen Sie</b> die Genotypen im Marfan-Stammbaum. <b>Erklären Sie</b> das Zustandekommen der Genotypen von III-5 und III-6. <b>Begründen Sie</b>, warum Person III-1 bereits im Alter von 11 Jahren verstorben ist.',ctxLabel:'Material (Abb. 152.1 B)',ctx:'Marfan-Syndrom, autosomal-dominant (A = krank, a = gesund), vollständige Penetranz. III-1 wurde 1950 geboren und starb 1961.<div style="margin-top:6px;overflow-x:auto">'+biPedSvg(BI.STAMM[5])+'</div>',umfang:'ca. eine Seite',
+  steps:['Gesunde Personen sind bei dominantem Erbgang immer aa – trage sie zuerst ein.','Kranke mit einem gesunden Elternteil oder gesunden Kindern sind Aa.','III-5: Von welchem Elternteil hat sie A, von welchem a?','III-6: Beide Eltern sind gesund (aa) – wie kann sie trotzdem krank sein? (Spontanmutation)','III-1: Beide Eltern sind krank – welcher Genotyp ist möglich, und was folgt daraus?'],
+  sol:()=>`<p><b>Genotypen:</b> alle Gesunden aa (I-1, II-4, II-5, II-6, II-7, II-8, III-3, III-4, III-7, III-8, IV-1). Kranke Aa: I-2, II-2, II-3 (haben gesunde Kinder bzw. einen gesunden Elternteil), II-1 (vermutlich Aa), III-2, III-5, III-6, IV-2, IV-3.</p><p><b>III-5:</b> erhält A vom kranken Vater II-3 (Aa) und a von der gesunden Mutter II-4 (aa) → Aa. <b>III-6:</b> Beide Eltern (II-7, II-8) sind gesund (aa) – bei vollständiger Penetranz kann sie das A nicht geerbt haben → <b>Spontanmutation</b> (Neumutation) in einer Keimzelle der Eltern → Aa.</p><p><b>III-1:</b> Beide Eltern sind krank (Aa × Aa). Mit 25 % entsteht AA. Homozygote haben <b>kein</b> intaktes Fibrillin und erkranken besonders schwer – das erklärt den frühen Tod mit 11 Jahren (z. B. durch Herz-Kreislauf-Komplikationen).</p>`},
+ {t:8,afb:'Ableiten',q:'Buch S. 153: <b>Leiten Sie</b> die Geno- und Phänotypen im Mukoviszidose-Stammbaum <b>ab</b>.',ctxLabel:'Material (Abb. 153.1 A)',ctx:'Mukoviszidose, autosomal-rezessiv (A = gesund, a = krank).<div style="margin-top:6px;overflow-x:auto">'+biPedSvg(BI.STAMM[6])+'</div>',umfang:'ca. eine halbe Seite',
+  steps:['Phänotypen ablesen: Wer ist krank (II-4, III-2)?','Kranke sind immer homozygot aa.','Gesunde Eltern eines kranken Kindes müssen Aa sein.','Kinder eines Kranken (aa) bekommen sicher ein a – wenn sie gesund sind, sind sie Aa.','Bei den übrigen Gesunden: AA oder Aa (A_) – begründen, warum man es nicht genau weiß.'],
+  sol:()=>`<ul>${BI.STAMM[6].why.map(w=>`<li>${w}</li>`).join('')}</ul><p>Für II-3, III-1 und III-3 (gesunde Geschwister eines Kranken) gilt: Wahrscheinlichkeit Aa = 2/3.</p>`});
  BI.ORDERS=[
  {t:1,title:'Ordne einen PCR-Zyklus.',parts:['Ansatz mit DNA, Primern, dNTPs und Taq-Polymerase','Denaturierung bei ca. 95 °C','Abkühlen: Primer lagern sich an (Annealing)','Elongation bei 72 °C','Die DNA-Menge hat sich verdoppelt, der nächste Zyklus beginnt']},
  {t:4,title:'Ordne die Grundoperationen der Gentechnik.',parts:['Gen als cDNA gewinnen','Plasmid und Gen mit demselben Restriktionsenzym schneiden','Mit DNA-Ligase verknüpfen','Transformation der Bakterien','Selektion auf Ampicillin und X-Gal','Weiße Kolonien vermehren (Klonierung)','Expression und Gewinnung des Proteins']},
@@ -3494,17 +3530,17 @@ BI.STAMM=[
  7:[['YouTube','Stammbaumanalyse',YT+'Stammbaumanalyse Erbgänge erkennen Biologie']],
  8:[['YouTube','Wahrscheinlichkeiten im Stammbaum',YT+'Stammbaum Wahrscheinlichkeit berechnen Biologie']]};
  BI.PLAN=[
- {when:'Sa 28.11.',sub:'30 Min',topics:[1],extra:''},
- {when:'So 29.11.',sub:'45 Min',topics:[2,3],extra:''},
- {when:'Fr 4.12.',sub:'45 Min',topics:[4],extra:''},
- {when:'Sa 5.12.',sub:'60 Min',topics:[5,6],extra:''},
- {when:'Di 8.12.',sub:'60 Min',topics:[7],extra:''},
- {when:'Mi 9.12.',sub:'45 Min',topics:[8],extra:''},
- {when:'Do 10.12.',sub:'60 Min',topics:[],extra:'<a class="pill" href="#aufgaben">Aufgaben schriftlich (Insulin, Stammbaum)</a>'},
- {when:'Fr 11.12.',sub:'45 Min',topics:[],extra:'<a class="pill" href="#training">Training: Schwächen</a><a class="pill" href="#karten">Karteikarten</a>'},
- {when:'Sa 12.12.',sub:'60 Min',topics:[],extra:'<a class="pill" href="#klausur">Probeklausur</a>'},
- {when:'So 13.12.',sub:'45 Min',topics:[7,8],extra:'<a class="pill" href="#karten">Fehler und Karten</a>'},
- {when:'Mo 14.12.',sub:'morgens · 15 Min',topics:[],extra:'<a class="pill" href="#spick">Spickzettel lesen</a>'}];
+ {when:'Fr 4.12.',sub:'45 Min',topics:[1,2],extra:''},
+ {when:'Sa 5.12.',sub:'60 Min',topics:[3,4],extra:''},
+ {when:'Di 8.12.',sub:'60 Min',topics:[5,6],extra:''},
+ {when:'Mi 9.12.',sub:'45 Min',topics:[7],extra:''},
+ {when:'Do 10.12.',sub:'45 Min',topics:[8],extra:'Buchseiten Marfan und Mukoviszidose'},
+ {when:'Sa 12.12.',sub:'60 Min',topics:[],extra:'<a class="pill" href="#aufgaben">Aufgaben schriftlich (Insulin, Stammbäume aus dem Buch)</a>'},
+ {when:'Di 15.12.',sub:'45 Min',topics:[],extra:'<a class="pill" href="#training">Training: Schwächen</a><a class="pill" href="#karten">Karteikarten</a>'},
+ {when:'Do 17.12.',sub:'45 Min',topics:[7,8],extra:'Stammbaum-Trainer und Wahrscheinlichkeiten'},
+ {when:'Sa 19.12.',sub:'60 Min',topics:[],extra:'<a class="pill" href="#klausur">Probeklausur</a>'},
+ {when:'So 20.12.',sub:'45 Min',topics:[],extra:'<a class="pill" href="#karten">Fehler und Karten</a>'},
+ {when:'Mo 21.12.',sub:'morgens · 15 Min',topics:[],extra:'<a class="pill" href="#spick">Spickzettel lesen</a>'}];
  BI.BOT_SUGGEST=['Erklär mir die PCR Schritt für Schritt','Wie funktioniert die Blau-Weiß-Selektion?','Was macht Dicer bei der RNA-Interferenz?','Wie erkenne ich X-rezessiv im Stammbaum?'];
  BI.SPICK=[
   ['PCR und Gel',['Ansatz: DNA, 2 Primer, dNTPs, Taq, Puffer','Denaturierung ~95 °C → Annealing ~50–65 °C → Elongation 72 °C · Kopien = 2ⁿ','Taq aus Thermus aquaticus, hitzestabil · Mullis 1983, Nobel 1993','Gel: DNA negativ → Anode (+); kleine Fragmente wandern weiter; Marker','Vaterschaft: Mutterbanden abhaken, Rest muss vom Vater sein (STRs)']],
@@ -3514,7 +3550,7 @@ BI.STAMM=[
   ['Insulin / GVO',['1978 Genentech (A- und B-Kette in E. coli) · 1982 Humulin = erstes rekombinantes Medikament','cDNA → schneiden → ligieren → Transformation → Selektion → Fermenter → Reinigung','Bakterien: keine Introns entfernen, kein Proinsulin umbauen','Weitere GVO: Bt-Mais, Golden Rice · Risiken: Resistenzgene, Auskreuzung']],
   ['RNA-Interferenz',['dsRNA → Dicer → siRNA (21–23 nt) → RISC/Argonaute → Leitstrang bindet mRNA → Spaltung → kein Protein','DNA bleibt unverändert = Knockdown (umkehrbar)','miRNA: zelleigen, Drosha → Dicer, unvollständig, hemmt Translation','Fire & Mello 1998 (C. elegans), Nobel 2006 · Patisiran 2018']],
   ['Stammbaum',['2 Gesunde → krankes Kind ⇒ rezessiv · 2 Kranke → gesundes Kind ⇒ dominant','Kranke Tochter + gesunder Vater ⇒ nicht X-rezessiv · kranke Mutter + gesunder Sohn ⇒ nicht X-rezessiv','Kranker Vater + gesunde Tochter ⇒ nicht X-dominant · Vater → Sohn ⇒ nicht X','Immer mit Personennummern begründen; „mehr Männer“ ist nur ein Hinweis']],
-  ['Wahrscheinlichkeiten',['Aa × Aa → 25 % krank, 50 % Träger · gesundes Geschwister: 2/3 Träger','Aa × aa (dominant) → 50 % · Konduktorin × gesunder Mann → Söhne 50 %, Töchter 0 %','Multiplizieren: Muko 1/25 × 1/25 × 1/4 = 1/2500','AR: Mukoviszidose, PKU, Sichelzell · AD: Huntington, Achondroplasie · XR: Hämophilie, Rot-Grün, Duchenne · XD: Vit.-D-res. Rachitis']]];
+  ['Wahrscheinlichkeiten',['Aa × Aa → 25 % krank, 50 % Träger · gesundes Geschwister: 2/3 Träger','Aa × aa (dominant) → 50 % · Konduktorin × gesunder Mann → Söhne 50 %, Töchter 0 %','Multiplizieren: Muko 1/25 × 1/25 × 1/4 = 1/2500','AR: Mukoviszidose, PKU, Sichelzell, Albinismus · AD: Marfan, Huntington, Achondroplasie · XR: Hämophilie, Rot-Grün, Duchenne · XD: Vit.-D-res. Rachitis','Marfan: Chr. 15, Fibrillin, 1 : 10 000, 25 % Spontanmutation, Polyphänie, variable Expressivität, vollständige Penetranz','Muko: Chr. 7 (1989), Chlorid-Kanal, 70 % fehlt 1 Phenylalanin (3 Nukleotide, Exon 10), jeder 25. Überträger, ~8000 Betroffene']]];
 })();
 /* ---------- Widgets Bio ---------- */
 function biTable(root,head,rows,intro){
@@ -3724,7 +3760,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.12';
+const APP_VERSION='5.13';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
@@ -4703,8 +4739,8 @@ const FACHER={
   examTips:'<li><b>Nennen</b> (10–15 %): Europäischer Rat, Rat der EU, Kommission, Parlament, EuGH – kurz und vollständig, ohne Begründung.</li><li><b>Erläutern</b> (35–40 %): Sachverhalt erklären, Zusammenhänge zeigen, mit Beispielen (z. B. Spill-over: Binnenmarkt → Euro).</li><li><b>Beziehe begründet Stellung</b> (50 %): These → Argumente pro und contra mit Beispielen → gewichtetes eigenes Urteil mit Kriterien (Effizienz, Legitimation, Souveränität, Solidarität).</li><li>Bei Aufgabe A/B die wählen, zu der du mehr Beispiele kennst.</li><li>Fallen: Europäischer Rat ≠ Rat der EU ≠ Europarat; EuGH (Luxemburg) ≠ Menschenrechtsgerichtshof (Straßburg).</li>',
   ops:'<li><b>Nenne</b>: ohne Erklärung aufzählen</li><li><b>Beschreibe / Stelle dar</b>: Sachverhalt geordnet wiedergeben</li><li><b>Erläutere</b>: erklären und mit Beispielen veranschaulichen</li><li><b>Vergleiche</b>: Gemeinsamkeiten und Unterschiede nach Kriterien</li><li><b>Beurteile</b>: Sachurteil mit Kriterien</li><li><b>Beziehe begründet Stellung</b> / <b>Nimm Stellung</b>: eigenes, begründetes Urteil nach Abwägung von Pro und Contra</li><li><b>Erörtere</b>: Pro und Contra abwägen, dann Urteil</li>',
   trMatch:t=>({1:'begriffe',2:pick(['vertraege','daten']),3:'daten',4:'organe',5:'begriffe',6:'leitbilder',7:'freiheiten',8:'begriffe'})[t]||null},
- bio:{id:'bio',name:'Bio LK',emoji:'🧬',sub:'Gentechnik und Humangenetik · Klausur Mo 14.12.',eyebrow:'Biologie LK · Freie Waldorfschule',title:'Gene, Gentechnik und Stammbäume',exam:'2026-12-14T10:00:00+01:00',examLabel:'Mo 14.12.26, 10:00',
-  planIntro:'So schaffst du alle 8 Themen der Themenliste bis Montag, 14.12. Bis zu den Klausuren in Powi und Geschichte nur kurze Einheiten, danach mehr. Ein Thema gilt als gelernt, wenn du im Check am Ende mindestens 4 von 5 richtig hast.',
+ bio:{id:'bio',name:'Bio LK',emoji:'🧬',sub:'Gentechnik und Humangenetik · Klausur Mo 21.12.',eyebrow:'Biologie LK · Freie Waldorfschule',title:'Gene, Gentechnik und Stammbäume',exam:'2026-12-21T10:00:00+01:00',examLabel:'Mo 21.12.26, 10:00',
+  planIntro:'So schaffst du alle 8 Themen der Themenliste bis Montag, 21.12. Bis zu den Klausuren in Powi und Geschichte nur kurze Einheiten, danach mehr. Ein Thema gilt als gelernt, wenn du im Check am Ende mindestens 4 von 5 richtig hast.',
   botDesc:'Erklärt dir PCR, Gelelektrophorese, Bakterien und Viren, Gentechnik, Insulin, RNA-Interferenz und Stammbaumanalyse und erstellt dir Karteikarten',botPh:'Frag einfach, z. B. Wie funktioniert die PCR?',matchLink:'Zuordnen-Spiel: Begriffe, Enzyme, Bakterienzelle, Erbgänge, Erbkrankheiten',spickWhen:'Montag früh',
   examIntro:'15 Fragen aus allen 8 Themen: je eine Frage pro Thema und sieben zusätzliche, die jedes Mal neu erzeugt werden. Gelbilder, Stammbäume und Rechnungen übst du zusätzlich in den Themen und bei den Aufgaben.',
   examTips:'<li><b>Erläutern</b> heißt: jeden Schritt mit Fachbegriff <b>und</b> „weil …“ – sonst ist es nur Beschreiben (z. B. Insulin: cDNA, <b>weil</b> Bakterien keine Introns entfernen können).</li><li><b>Stammbaum:</b> erst dominant/rezessiv, dann autosomal/X – jeden Ausschluss mit Personennummern belegen.</li><li><b>Wahrscheinlichkeiten:</b> Rechenweg zeigen, an die 2/3-Regel denken, unabhängige Ereignisse multiplizieren.</li><li><b>Gelbild:</b> Marker nutzen, Mutterbanden beim Kind abhaken, dann begründet schlussfolgern.</li><li>Fallen: DNA wandert zur <b>Anode (+)</b>; kleine Fragmente laufen weiter; weiß = Insert; RNAi verändert die DNA nicht.</li>',
