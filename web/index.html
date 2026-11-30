@@ -3530,14 +3530,18 @@ BI.STAMM=[
  7:[['YouTube','Stammbaumanalyse',YT+'Stammbaumanalyse Erbgänge erkennen Biologie']],
  8:[['YouTube','Wahrscheinlichkeiten im Stammbaum',YT+'Stammbaum Wahrscheinlichkeit berechnen Biologie']]};
  BI.PLAN=[
- {when:'Fr 4.12.',sub:'45 Min',topics:[1,2],extra:''},
- {when:'Sa 5.12.',sub:'60 Min',topics:[3,4],extra:''},
- {when:'Di 8.12.',sub:'60 Min',topics:[5,6],extra:''},
- {when:'Mi 9.12.',sub:'45 Min',topics:[7],extra:''},
- {when:'Do 10.12.',sub:'45 Min',topics:[8],extra:'Buchseiten Marfan und Mukoviszidose'},
- {when:'Sa 12.12.',sub:'60 Min',topics:[],extra:'<a class="pill" href="#aufgaben">Aufgaben schriftlich (Insulin, Stammbäume aus dem Buch)</a>'},
+ {when:'Mo 30.11.',sub:'heute · 30 Min',topics:[1],extra:''},
+ {when:'Di 1.12.',sub:'30 Min',topics:[2],extra:''},
+ {when:'Mi 2.12.',sub:'30 Min',topics:[3],extra:''},
+ {when:'Do 3.12.',sub:'45 Min',topics:[4],extra:''},
+ {when:'Fr 4.12.',sub:'30 Min',topics:[5],extra:''},
+ {when:'Sa 5.12.',sub:'30 Min',topics:[6],extra:''},
+ {when:'So 6.12.',sub:'45 Min',topics:[7],extra:''},
+ {when:'Di 8.12.',sub:'45 Min',topics:[8],extra:'Buchseiten Marfan und Mukoviszidose'},
+ {when:'Do 10.12.',sub:'60 Min',topics:[],extra:'<a class="pill" href="#aufgaben">Aufgaben schriftlich (Insulin, Stammbäume aus dem Buch)</a>'},
+ {when:'Sa 12.12.',sub:'45 Min',topics:[7,8],extra:'Stammbaum-Trainer und Wahrscheinlichkeiten'},
  {when:'Di 15.12.',sub:'45 Min',topics:[],extra:'<a class="pill" href="#training">Training: Schwächen</a><a class="pill" href="#karten">Karteikarten</a>'},
- {when:'Do 17.12.',sub:'45 Min',topics:[7,8],extra:'Stammbaum-Trainer und Wahrscheinlichkeiten'},
+ {when:'Do 17.12.',sub:'45 Min',topics:[1,4,6],extra:'Wiederholung PCR, Gentechnik, RNAi'},
  {when:'Sa 19.12.',sub:'60 Min',topics:[],extra:'<a class="pill" href="#klausur">Probeklausur</a>'},
  {when:'So 20.12.',sub:'45 Min',topics:[],extra:'<a class="pill" href="#karten">Fehler und Karten</a>'},
  {when:'Mo 21.12.',sub:'morgens · 15 Min',topics:[],extra:'<a class="pill" href="#spick">Spickzettel lesen</a>'}];
@@ -3760,7 +3764,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.13';
+const APP_VERSION='5.14';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
@@ -4740,7 +4744,7 @@ const FACHER={
   ops:'<li><b>Nenne</b>: ohne Erklärung aufzählen</li><li><b>Beschreibe / Stelle dar</b>: Sachverhalt geordnet wiedergeben</li><li><b>Erläutere</b>: erklären und mit Beispielen veranschaulichen</li><li><b>Vergleiche</b>: Gemeinsamkeiten und Unterschiede nach Kriterien</li><li><b>Beurteile</b>: Sachurteil mit Kriterien</li><li><b>Beziehe begründet Stellung</b> / <b>Nimm Stellung</b>: eigenes, begründetes Urteil nach Abwägung von Pro und Contra</li><li><b>Erörtere</b>: Pro und Contra abwägen, dann Urteil</li>',
   trMatch:t=>({1:'begriffe',2:pick(['vertraege','daten']),3:'daten',4:'organe',5:'begriffe',6:'leitbilder',7:'freiheiten',8:'begriffe'})[t]||null},
  bio:{id:'bio',name:'Bio LK',emoji:'🧬',sub:'Gentechnik und Humangenetik · Klausur Mo 21.12.',eyebrow:'Biologie LK · Freie Waldorfschule',title:'Gene, Gentechnik und Stammbäume',exam:'2026-12-21T10:00:00+01:00',examLabel:'Mo 21.12.26, 10:00',
-  planIntro:'So schaffst du alle 8 Themen der Themenliste bis Montag, 21.12. Bis zu den Klausuren in Powi und Geschichte nur kurze Einheiten, danach mehr. Ein Thema gilt als gelernt, wenn du im Check am Ende mindestens 4 von 5 richtig hast.',
+  planIntro:'So schaffst du alle 8 Themen der Themenliste bis Montag, 21.12. Ein Thema gilt als gelernt, wenn du im Check am Ende mindestens 4 von 5 richtig hast.',
   botDesc:'Erklärt dir PCR, Gelelektrophorese, Bakterien und Viren, Gentechnik, Insulin, RNA-Interferenz und Stammbaumanalyse und erstellt dir Karteikarten',botPh:'Frag einfach, z. B. Wie funktioniert die PCR?',matchLink:'Zuordnen-Spiel: Begriffe, Enzyme, Bakterienzelle, Erbgänge, Erbkrankheiten',spickWhen:'Montag früh',
   examIntro:'15 Fragen aus allen 8 Themen: je eine Frage pro Thema und sieben zusätzliche, die jedes Mal neu erzeugt werden. Gelbilder, Stammbäume und Rechnungen übst du zusätzlich in den Themen und bei den Aufgaben.',
   examTips:'<li><b>Erläutern</b> heißt: jeden Schritt mit Fachbegriff <b>und</b> „weil …“ – sonst ist es nur Beschreiben (z. B. Insulin: cDNA, <b>weil</b> Bakterien keine Introns entfernen können).</li><li><b>Stammbaum:</b> erst dominant/rezessiv, dann autosomal/X – jeden Ausschluss mit Personennummern belegen.</li><li><b>Wahrscheinlichkeiten:</b> Rechenweg zeigen, an die 2/3-Regel denken, unabhängige Ereignisse multiplizieren.</li><li><b>Gelbild:</b> Marker nutzen, Mutterbanden beim Kind abhaken, dann begründet schlussfolgern.</li><li>Fallen: DNA wandert zur <b>Anode (+)</b>; kleine Fragmente laufen weiter; weiß = Insert; RNAi verändert die DNA nicht.</li>',
