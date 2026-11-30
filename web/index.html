@@ -3194,12 +3194,12 @@ BI.STAMM=[
  {name:'Familie D',ans:'X-chromosomal-dominant',sicher:false,
   p:[['I-1','m',0,1.5,1],['I-2','f',0,2.5,0],['II-1','m',1,0.5,0],['II-2','f',1,1.5,1],['II-3','f',1,2.5,1],['II-4','m',1,3.5,0],['III-1','f',2,2.5,1],['III-2','m',2,3.5,0],['III-3','m',2,4.5,1]],
   c:[['I-1','I-2',['II-1','II-2','II-3']],['II-3','II-4',['III-1','III-2','III-3']]],
-  why:['Der kranke Vater I-1 hat nur kranke Töchter (II-2, II-3) und einen gesunden Sohn (II-1) → typisch X-dominant.','Die kranke Mutter II-3 hat einen gesunden Sohn III-2 → X-rezessiv ausgeschlossen.','Autosomal-dominant ist nicht sicher ausgeschlossen, aber das Muster „Vater → alle Töchter“ spricht für X-dominant.']},
+  why:['Der kranke Vater I-1 hat nur kranke Töchter (II-2, II-3) und einen gesunden Sohn (II-1) → typisch X-dominant.','Die kranke Mutter II-3 hat einen gesunden Sohn III-2 → X-rezessiv ausgeschlossen.','Autosomal-dominant (und theoretisch autosomal-rezessiv mit vielen Anlageträgern) ist nicht sicher ausgeschlossen, aber das Muster „kranker Vater → alle Töchter krank, alle Söhne gesund“ spricht klar für X-dominant.']},
  {name:'Familie E',ans:'autosomal-rezessiv',sicher:true,
   p:[['I-1','m',0,1,0],['I-2','f',0,2,0],['II-1','m',1,0,0],['II-2','f',1,1,1],['II-3','m',1,2,0],['III-1','m',2,1,0],['III-2','f',2,2,0]],
   c:[['I-1','I-2',['II-1','II-2']],['II-2','II-3',['III-1','III-2']]],
   why:['I-1 und I-2 sind gesund, ihre Tochter II-2 ist krank → rezessiv.','Kranke Tochter II-2 hat einen gesunden Vater I-1 → X-rezessiv ausgeschlossen (außerdem: kranke Mutter II-2 hat gesunden Sohn III-1).','Bleibt: autosomal-rezessiv. III-1 und III-2 sind sicher Aa (Anlageträger).']},
- {name:'Marfan-Syndrom (Buch, Abb. 152.1 B)',ans:'autosomal-dominant',sicher:false,
+ {name:'Marfan-Syndrom (Buch, Abb. 152.1 B)',ans:'autosomal-dominant',sicher:false,nm:['III-6'],
   p:[['I-1','m',0,3,0],['I-2','f',0,4,1],['II-1','m',1,0,1],['II-2','f',1,1,1],['II-3','m',1,2,1],['II-4','f',1,3,0],['II-5','m',1,4,0],['II-6','f',1,5,0],['II-7','f',1,6,0],['II-8','m',1,7,0],
      ['III-1','f',2,0.5,1],['III-2','m',2,2,1],['III-3','f',2,3,0],['III-4','m',2,4,0],['III-5','f',2,5,1],['III-6','f',2,6,1],['III-7','f',2,7,0],['III-8','m',2,8,0],['IV-1','m',3,2,0],['IV-2','m',3,3,1],['IV-3','m',3,4.5,1]],
   c:[['I-1','I-2',['II-2','II-3','II-5','II-6','II-7']],['II-1','II-2',['III-1']],['II-3','II-4',['III-2','III-5']],['II-7','II-8',['III-6','III-7','III-8']],['III-2','III-3',['IV-1','IV-2']],['III-4','III-5',['IV-3']]],
@@ -3281,7 +3281,20 @@ BI.STAMM=[
   <tr><th>X-chromosomal-rezessiv</th><td>v. a. Männer krank; Weitergabe über gesunde Konduktorinnen; kranker Vater → alle Töchter Konduktorinnen</td><td>eine kranke Tochter einen gesunden Vater hat · eine kranke Mutter einen gesunden Sohn hat · Vater → Sohn</td></tr>
   <tr><th>X-chromosomal-dominant</th><td>kranker Vater → <b>alle</b> Töchter krank, alle Söhne gesund; mehr Frauen betroffen</td><td>ein kranker Vater eine gesunde Tochter hat · Vater → Sohn</td></tr></table></div>
   <h3>Vorgehen „Analysieren Sie den Stammbaum“</h3><ol><li><b>Dominant oder rezessiv?</b> Zwei Gesunde mit krankem Kind → rezessiv. Zwei Kranke mit gesundem Kind → dominant.</li><li><b>Autosomal oder X?</b> Schlüsselstellen suchen: Vater → Sohn, kranke Tochter mit gesundem Vater, kranker Vater mit gesunder Tochter.</li><li><b>Jeden Erbgang einzeln</b> prüfen und mit <b>Personennummern</b> begründen.</li><li>Ergebnis: sicherer oder wahrscheinlichster Erbgang – sagen, was nicht ausgeschlossen werden kann.</li><li>Genotypen angeben (unsicher: „A_“ = AA oder Aa).</li></ol>
-  <div class="merk"><span class="merk-label">Achtung</span>„Es sind mehr Männer krank“ ist nur ein <b>Hinweis</b>, kein Beweis. Beweise sind die Ausschluss-Konstellationen.</div>`,
+  <h3>Prüf-Checkliste: Wonach suche ich?</h3><div class="tbl"><table><tr><th>Ich suche …</th><th>Wenn ich es finde …</th></tr>
+  <tr><td>zwei <b>gesunde</b> Eltern mit <b>krankem</b> Kind</td><td>rezessiv (beide dominanten Erbgänge raus)</td></tr>
+  <tr><td>zwei <b>kranke</b> Eltern mit <b>gesundem</b> Kind</td><td>dominant (beide rezessiven Erbgänge raus)</td></tr>
+  <tr><td><b>kranke Tochter</b> mit <b>gesundem Vater</b></td><td>nicht X-rezessiv</td></tr>
+  <tr><td><b>kranke Mutter</b> mit <b>gesundem Sohn</b></td><td>nicht X-rezessiv</td></tr>
+  <tr><td><b>kranker Vater</b> mit <b>gesunder Tochter</b></td><td>nicht X-dominant</td></tr>
+  <tr><td><b>kranker Sohn</b> mit <b>gesunder Mutter</b></td><td>nicht X-dominant (Söhne bekommen ihr X nur von der Mutter)</td></tr></table></div>
+  <h3>So schreibst du die Begründung</h3><p>Immer: <b>Beobachtung mit Personennummern → Regel → Schluss</b>. Musterformulierungen:</p><ul>
+  <li>„Die gesunden Eltern I-1 und I-2 haben ein krankes Kind II-2. Das kranke Allel muss also bei beiden Eltern versteckt vorliegen. <b>Daher ist der Erbgang rezessiv</b>; beide Eltern sind heterozygot (Aa).“</li>
+  <li>„Ein X-chromosomal-rezessiver Erbgang ist <b>ausgeschlossen</b>, weil die kranke Tochter III-2 einen gesunden Vater II-4 hat. Sie hätte von ihm ein Xᵃ bekommen müssen – dann wäre er selbst krank.“</li>
+  <li>„Ein X-chromosomal-dominanter Erbgang ist <b>ausgeschlossen</b>, weil der kranke Sohn III-2 eine gesunde Mutter II-4 hat. Söhne erhalten ihr X-Chromosom nur von der Mutter.“</li>
+  <li>„Somit liegt ein <b>autosomal-rezessiver</b> Erbgang vor.“ – oder ehrlich: „Ein autosomal-rezessiver Erbgang kann nicht ausgeschlossen werden, ist aber unwahrscheinlich, weil dann alle eingeheirateten Personen Anlageträger sein müssten.“</li></ul>
+  <h3>Typische Fehler</h3><ul><li>Nur „es sind mehr Männer krank“ schreiben – das ist <b>kein Beweis</b>.</li><li>Begründen ohne Personennummern.</li><li>Einen Erbgang „ausschließen“, ohne eine Konstellation zu nennen.</li><li>Vergessen, dass Söhne ihr X <b>nur von der Mutter</b> haben.</li></ul>
+  <div class="merk"><span class="merk-label">Übe im Trainer</span>Unten prüfst du in <b>Schritt 1</b> jeden Erbgang einzeln (möglich oder ausgeschlossen) – der Trainer markiert dir die Beweis-Personen orange. In <b>Schritt 2</b> wählst du den Erbgang, in <b>Schritt 3</b> siehst du alle Genotypen.</div>`,
   widget:'bi_stamm'},
  {id:8,title:'Genotypen und Wahrscheinlichkeiten',short:'Punnett-Quadrat, Erbkrankheiten des Menschen',
   goals:['Genotypen im Stammbaum bestimmen','Wahrscheinlichkeiten für Nachkommen berechnen','Wichtige Erbkrankheiten ihrem Erbgang zuordnen'],
@@ -3295,6 +3308,9 @@ BI.STAMM=[
   <h3>Typische Fallen</h3><ul><li><b>2/3-Regel:</b> Ein <b>gesundes</b> Geschwisterkind eines autosomal-rezessiv kranken Kindes ist mit 2/3 Anlageträger (nicht 1/2), weil aa schon ausgeschlossen ist.</li><li>Jedes Kind ist ein <b>neues Ereignis</b>: Nach einem kranken Kind hat das nächste wieder 25 %.</li><li>Unabhängige Ereignisse werden <b>multipliziert</b>: Mukoviszidose bei zwei unbekannten Partnern: 1/25 × 1/25 × 1/4 = 1/2500.</li><li>Männer sind für X-Gene <b>hemizygot</b>, nicht homozygot.</li></ul>
   <h3>Aus dem Buch: Marfan-Syndrom (autosomal-dominant)</h3><ul><li>Rund 1000 autosomal-dominant vererbte Krankheiten sind bekannt; schon <b>ein</b> defektes Allel führt zur Erkrankung.</li><li>Ursache: mutiertes Allel auf <b>Chromosom 15</b> → defektes <b>Fibrillin</b> (Mikrofibrillen, Grundgerüst des Bindegewebes) → Bindegewebe zu elastisch.</li><li>Häufigkeit ca. <b>1 : 10 000</b>, unabhängig vom Geschlecht; bei ca. <b>25 %</b> entsteht es durch <b>Spontanmutation</b>.</li><li>Folgen in vielen Organen: Spinnenfingrigkeit, übermäßiges Längenwachstum, überdehnbare Gelenke, Linsenverlagerung, Kurzsichtigkeit, Herzklappenfehler, erweiterte Schlagadern. Ein Gen beeinflusst mehrere Merkmale = <b>Polyphänie</b>.</li><li><b>Variable Expressivität</b>: Die Ausprägung schwankt auch innerhalb einer Familie (mal Auge, mal Skelett stärker).</li><li><b>Vollständige Penetranz</b>: Jeder Träger des dominanten Allels erkrankt, keine Generation wird übersprungen.</li><li>Merkmale des Erbgangs: beide Geschlechter gleich betroffen; Betroffene haben (außer bei Spontanmutation) mindestens einen kranken Elternteil; Betroffene sind homozygot oder heterozygot.</li></ul>
   <h3>Aus dem Buch: Mukoviszidose (autosomal-rezessiv)</h3><ul><li>Autosomal-rezessive Erbleiden reichen von harmlos (Albinismus) bis lebensbedrohlich; meist <b>Stoffwechseldefekte</b> durch Ausfall eines Enzyms. Heterozygote haben meist genug Enzymaktivität und sind gesund, geben das Allel aber weiter – das Buch nennt sie <b>Konduktoren</b>.</li><li>Merkmale: beide Geschlechter gleich; gesunde Eltern können kranke Kinder haben; Kranke sind immer <b>homozygot</b>.</li><li>Häufigste rezessive Erbkrankheit in Europa: jeder <b>25.</b> ist Überträger, ca. <b>8000</b> Betroffene in Deutschland.</li><li>Genort <b>1989</b> auf <b>Chromosom 7</b> gefunden: Das Protein bildet einen durch ATP regulierten <b>Chlorid-Ionenkanal</b> in der Drüsenzellmembran.</li><li>Bei ca. <b>70 %</b> fehlen im Exon 10 <b>drei Nukleotide</b> → ein <b>Phenylalanin</b> fehlt in einer ATP-bindenden Einheit → Kanal falsch reguliert → zu wenig Chlorid im Sekret → bindet zu wenig Wasser → <b>zäher Schleim</b>.</li><li>Folgen: verstopfte Drüsen, v. a. Bronchien und Bauchspeicheldrüse; chronische Lungeninfektionen, Verdauungsstörungen. 80 % sterben an Lungenkomplikationen; mit Diät, Schleimlösern und Antibiotika stieg die Lebenserwartung von 15 auf ca. 40 Jahre.</li></ul>
+  <h3>Genotypen bestimmen – die Regeln</h3><ul><li><b>Rezessiv:</b> Kranke sind immer <b>aa</b>. Gesunde Eltern eines kranken Kindes sind <b>Aa</b>. Gesunde Kinder eines Kranken sind <b>Aa</b>. Alle anderen Gesunden: <b>A_</b> (AA oder Aa, nicht sicher).</li><li><b>Dominant:</b> Gesunde sind immer <b>aa</b>. Kranke mit einem gesunden Elternteil oder einem gesunden Kind sind <b>Aa</b>. Sonst <b>A_</b>.</li><li><b>X-chromosomal:</b> Männer sind am Phänotyp eindeutig (XᴬY oder XᵃY). Bei X-rezessiv ist die gesunde Mutter eines kranken Sohnes <b>XᴬXᵃ</b> (Konduktorin), jede Tochter eines kranken Vaters bekommt sein Xᵃ.</li></ul>
+  <h3>Rechenbeispiel Schritt für Schritt</h3><div class="expl"><p style="margin:0"><b>Aufgabe:</b> Lena ist gesund, ihr Bruder hat Mukoviszidose, die Eltern sind gesund. Lenas Partner Tom ist gesund, ohne Fälle in der Familie (Trägerhäufigkeit 1/25). Wie hoch ist das Risiko für ein krankes Kind?</p><ol style="margin:.5em 0 0"><li><b>Eltern von Lena:</b> gesund, aber ein krankes Kind → beide <b>Aa</b>.</li><li><b>Lena:</b> Aa × Aa ergibt AA, Aa, Aa, aa. Lena ist gesund, also fällt aa weg → von 3 Möglichkeiten sind 2 Aa → <b>2/3</b>.</li><li><b>Tom:</b> Anlageträger mit <b>1/25</b>.</li><li><b>Kind krank</b>, wenn beide Aa sind: Aa × Aa → aa mit <b>1/4</b>.</li><li><b>Multiplizieren</b> (alles muss zusammen eintreten): 2/3 × 1/25 × 1/4 = <b>2/300 = 1/150</b> ≈ 0,67 %.</li></ol></div>
+  <p>Oben im <b>Punnett-Quadrat</b> kannst du jede Kreuzung selbst einstellen und siehst sofort, wie viele Kinder krank, Träger oder gesund sind.</p>
   <h3>Erbkrankheiten</h3><div class="tbl"><table><tr><th>Krankheit</th><th>Erbgang</th><th>Info</th></tr>${BI.KRANK.map(k=>`<tr><th>${k[0]}</th><td>${k[1]}</td><td>${k[2]}</td></tr>`).join('')}</table></div>`,
   widget:'bi_ws'}];
  BI.QUESTIONS=[
@@ -3587,32 +3603,119 @@ function biPcr(root){
   const f=()=>{ const n=+root.querySelector('#bi-n').value; root.querySelector('#bi-nv').textContent=n+' Zyklen'; root.querySelector('#bi-ne').textContent=n; const v=Math.pow(2,n); root.querySelector('#bi-r').textContent=v<1e7?v.toLocaleString('de-DE'):(v/Math.pow(10,Math.floor(Math.log10(v)))).toFixed(2).replace('.',',')+' × 10^'+Math.floor(Math.log10(v)); };
   root.querySelector('#bi-n').oninput=f; f();
 }
-/* Stammbaum zeichnen (SVG) */
-function biPedSvg(s){
-  const X=58, G=92, R=13, off=30; const pos={}; s.p.forEach(p=>{ pos[p[0]]={x:off+p[3]*X,y:28+p[2]*G,s:p[1],a:p[4]}; });
-  const maxX=Math.max(...s.p.map(p=>p[3])), w=off*2+maxX*X, h=28+Math.max(...s.p.map(p=>p[2]))*G+40;
+/* Stammbaum zeichnen (SVG); opt.hl = hervorgehobene Personen, opt.geno = Genotyp-Beschriftung */
+function biPedSvg(s,opt){
+  opt=opt||{}; const hl=new Set(opt.hl||[]), geno=opt.geno||{};
+  const X=58, G=opt.geno?104:92, R=13, off=30; const pos={}; s.p.forEach(p=>{ pos[p[0]]={x:off+p[3]*X,y:28+p[2]*G,s:p[1],a:p[4]}; });
+  const maxX=Math.max(...s.p.map(p=>p[3])), w=off*2+maxX*X, h=28+Math.max(...s.p.map(p=>p[2]))*G+(opt.geno?54:40);
   let out='';
   s.c.forEach(([a,b,kids])=>{ const A=pos[a],B=pos[b]; const mx=(A.x+B.x)/2, y=A.y;
-    out+=`<line x1="${A.x+R}" y1="${y}" x2="${B.x-R}" y2="${y}" stroke="currentColor" stroke-width="1.6"/>`;
+    out+=`<line x1="${Math.min(A.x,B.x)+R}" y1="${y}" x2="${Math.max(A.x,B.x)-R}" y2="${y}" stroke="currentColor" stroke-width="1.6"/>`;
     const ky=pos[kids[0]].y, bar=ky-R-18; out+=`<line x1="${mx}" y1="${y}" x2="${mx}" y2="${bar}" stroke="currentColor" stroke-width="1.6"/>`;
     const xs=kids.map(k=>pos[k].x); out+=`<line x1="${Math.min(...xs,mx)}" y1="${bar}" x2="${Math.max(...xs,mx)}" y2="${bar}" stroke="currentColor" stroke-width="1.6"/>`;
     kids.forEach(k=>{ out+=`<line x1="${pos[k].x}" y1="${bar}" x2="${pos[k].x}" y2="${pos[k].y-R}" stroke="currentColor" stroke-width="1.6"/>`; }); });
   Object.entries(pos).forEach(([id,p])=>{ const fill=p.a?'currentColor':'var(--paper,#fff)';
+    if(hl.has(id)) out+=`<circle cx="${p.x}" cy="${p.y}" r="${R+7}" fill="none" stroke="#f08a24" stroke-width="3.5"/>`;
     out+=p.s==='m'?`<rect x="${p.x-R}" y="${p.y-R}" width="${2*R}" height="${2*R}" fill="${fill}" stroke="currentColor" stroke-width="1.8"/>`:`<circle cx="${p.x}" cy="${p.y}" r="${R}" fill="${fill}" stroke="currentColor" stroke-width="1.8"/>`;
-    out+=`<text x="${p.x}" y="${p.y+R+14}" font-size="11" text-anchor="middle" fill="currentColor">${id}</text>`; });
+    out+=`<text x="${p.x}" y="${p.y+R+14}" font-size="11" text-anchor="middle" fill="currentColor">${id}</text>`;
+    if(geno[id]) out+=`<text x="${p.x}" y="${p.y+R+29}" font-size="12" font-weight="700" text-anchor="middle" fill="#d0661a">${geno[id]}</text>`; });
   return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${w*1.25}px;color:var(--ink,#222)" role="img" aria-label="Stammbaum ${s.name}">${out}</svg>`;
+}
+/* Rechnet für einen Erbgang alle Genotyp-Belegungen durch, die zum Stammbaum passen (1 = Krankheits-Allel). */
+function biSolve(s,mode){
+  const X=mode[0]==='X', dom=mode.includes('dominant'), nm=new Set(s.nm||[]);
+  const sex={}, aff={}, par={}; s.p.forEach(p=>{ sex[p[0]]=p[1]; aff[p[0]]=!!p[4]; });
+  s.c.forEach(([a,b,kids])=>kids.forEach(k=>{ par[k]=sex[a]==='m'?[a,b]:[b,a]; }));
+  const order=s.p.slice().sort((x,y)=>x[2]-y[2]).map(p=>p[0]);
+  const all=id=>X&&sex[id]==='m'?['0','1']:['00','01','11'];
+  const ill=(id,g)=>{ const n=[...g].filter(c=>c==='1').length; return X&&sex[id]==='m'?g==='1':(dom?n>=1:n===2); };
+  const cand=(id,as)=>{ if(!par[id]||nm.has(id)) return all(id); const [f,m]=par[id], gf=as[f], gm=as[m], out=new Set();
+    if(!X){ for(const x of gf) for(const y of gm) out.add([x,y].sort().join('')); }
+    else if(sex[id]==='m'){ for(const y of gm) out.add(y); }
+    else { for(const y of gm) out.add([gf,y].sort().join('')); }
+    return [...out]; };
+  const res={}; order.forEach(id=>res[id]=new Set()); let ok=false, n=0;
+  const go=(k,as)=>{ if(n>40000) return; if(k===order.length){ ok=true; n++; order.forEach(id=>res[id].add(as[id])); return; }
+    const id=order[k]; for(const g of cand(id,as)){ if(ill(id,g)!==aff[id]) continue; as[id]=g; go(k+1,as); } delete as[id]; };
+  go(0,{});
+  const lab=(id,set)=>{ const A=dom?'A':'a', N=dom?'a':'A'; // Krankheits-Allel: bei dominant A, bei rezessiv a
+    const f=g=>X?(sex[id]==='m'?'X'+(g==='1'?(dom?'ᴬ':'ᵃ'):(dom?'ᵃ':'ᴬ'))+'Y':[...g].map(c=>c==='1'?(dom?'ᴬ':'ᵃ'):(dom?'ᵃ':'ᴬ')).sort().map(x=>'X'+x).join('')):[...g].map(c=>c==='1'?A:N).sort().join('');
+    const l=[...set].map(f); const u=[...new Set(l)];
+    if(u.length===1) return u[0];
+    if(!X&&u.length===2) return 'A_'; return u.join('/'); };
+  const geno={}; if(ok) order.forEach(id=>geno[id]=lab(id,res[id]));
+  return {ok,geno};
+}
+/* Sucht eine Konstellation, die den Erbgang ausschließt (für die Begründung) */
+function biWhy(s,mode){
+  const sex={}, aff={}; s.p.forEach(p=>{ sex[p[0]]=p[1]; aff[p[0]]=!!p[4]; }); const nm=new Set(s.nm||[]);
+  const dom=mode.includes('dominant'), X=mode[0]==='X';
+  for(const [a,b,kids] of s.c){ const f=sex[a]==='m'?a:b, m=f===a?b:a;
+    for(const k of kids){ if(nm.has(k)) continue; const kd=sex[k]==='f'?'Tochter':'Sohn';
+      if(dom&&!aff[f]&&!aff[m]&&aff[k]) return [`${f} und ${m} sind gesund, ihr ${kd==='Tochter'?'Kind':'Kind'} ${k} ist krank. Bei einem dominanten Erbgang müsste mindestens ein Elternteil krank sein.`,[f,m,k]];
+      if(!dom&&aff[f]&&aff[m]&&!aff[k]) return [`${f} und ${m} sind beide krank, ihr Kind ${k} ist gesund. Bei einem rezessiven Erbgang wären beide Eltern aa und könnten nur a weitergeben.`,[f,m,k]];
+      if(X&&!dom&&aff[k]&&sex[k]==='f'&&!aff[f]) return [`Die kranke Tochter ${k} hat einen gesunden Vater ${f}. Bei X-rezessiv müsste sie von ihm ein Xᵃ bekommen – dann wäre er selbst krank.`,[f,k]];
+      if(X&&!dom&&aff[m]&&sex[k]==='m'&&!aff[k]) return [`Die kranke Mutter ${m} hat einen gesunden Sohn ${k}. Bei X-rezessiv hätte sie nur Xᵃ und jeder Sohn wäre krank.`,[m,k]];
+      if(X&&dom&&aff[f]&&sex[k]==='f'&&!aff[k]) return [`Der kranke Vater ${f} hat eine gesunde Tochter ${k}. Bei X-dominant gibt er sein Xᴬ an jede Tochter weiter – sie müsste krank sein.`,[f,k]];
+      if(X&&dom&&aff[k]&&sex[k]==='m'&&!aff[m]) return [`Der kranke Sohn ${k} hat eine gesunde Mutter ${m}. Ein Sohn bekommt sein X nur von der Mutter – bei X-dominant müsste sie krank sein.`,[m,k]]; } }
+  return ['Es gibt keine Verteilung der Genotypen, die zu allen Personen passt.',[]];
 }
 function biStamm(root){
   let i=0;
-  const draw=()=>{ const s=BI.STAMM[i];
-    root.innerHTML=`<p class="muted" style="margin-top:0;font-size:.9rem">Stammbaum-Trainer (${i+1}/${BI.STAMM.length}): □ Mann, ○ Frau, ausgefüllt = krank. Welcher Erbgang liegt ${s.sicher?'vor':'am wahrscheinlichsten vor'}?</p>
-    <div style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center"><b>${s.name}</b><br>${biPedSvg(s)}</div>
-    <div class="opts" style="margin-top:10px">${BI.ERB.map(e=>`<button class="opt" type="button" data-e="${e}">${e}</button>`).join('')}</div><div class="bi-s-out"></div>`;
-    root.querySelector('.opts').onclick=e=>{ const b=e.target.closest('[data-e]'); if(!b) return;
-      root.querySelectorAll('[data-e]').forEach(x=>{ x.disabled=true; if(x.dataset.e===s.ans) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); });
-      root.querySelector('.bi-s-out').innerHTML=`<div class="expl">${b.dataset.e===s.ans?'✅ Richtig!':'❌ Nicht ganz.'}<ul style="margin:.4em 0 0">${s.why.map(w=>`<li>${w}</li>`).join('')}</ul></div><button class="btn small" type="button" style="margin-top:8px">Nächster Stammbaum</button>`;
-      root.querySelector('.bi-s-out button').onclick=()=>{ i=(i+1)%BI.STAMM.length; draw(); }; };
+  const draw=()=>{ const s=BI.STAMM[i]; const st={}; BI.ERB.forEach(e=>st[e]=null);
+    const sol={}; BI.ERB.forEach(e=>sol[e]=biSolve(s,e).ok);
+    root.innerHTML=`<p class="muted" style="margin-top:0;font-size:.9rem">Stammbaum-Trainer (${i+1}/${BI.STAMM.length}) · □ Mann, ○ Frau, ausgefüllt = krank${s.nm?' · '+s.nm.join(', ')+' = Spontanmutation':''}</p>
+    <div style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center"><b>${s.name}</b><div class="bi-ped">${biPedSvg(s)}</div></div>
+    <div class="bi-step" style="margin-top:12px"><b>Schritt 1:</b> Prüfe jeden Erbgang einzeln. Ist er möglich oder ausgeschlossen?
+      <div style="margin-top:8px">${BI.ERB.map(e=>`<div class="row" style="justify-content:space-between;align-items:center;gap:6px;margin:6px 0;flex-wrap:nowrap"><span style="font-size:.95rem">${e}</span><span style="display:flex;gap:6px"><button class="chip" type="button" data-m="${e}" data-v="1">möglich</button><button class="chip" type="button" data-m="${e}" data-v="0">ausgeschlossen</button></span></div><div class="bi-why" data-w="${e}"></div>`).join('')}</div>
+      <button class="btn small" type="button" data-check>Prüfen</button></div>
+    <div class="bi-step2"></div>`;
+    const ped=root.querySelector('.bi-ped');
+    root.onclick=e=>{ const c=e.target.closest('[data-m]');
+      if(c&&!root.dataset.done){ st[c.dataset.m]=c.dataset.v==='1'; root.querySelectorAll(`[data-m="${c.dataset.m}"]`).forEach(x=>x.setAttribute('aria-pressed',x===c)); return; }
+      if(e.target.closest('[data-check]')){ if(BI.ERB.some(x=>st[x]===null)){ toast('Bitte erst alle vier Erbgänge einschätzen.'); return; }
+        root.dataset.done='1'; let right=0, hl=[];
+        BI.ERB.forEach(m=>{ const ok=st[m]===sol[m]; if(ok) right++; const w=root.querySelector(`[data-w="${m}"]`);
+          if(!sol[m]){ const [t,h]=biWhy(s,m); hl=hl.concat(h); w.innerHTML=`<div class="expl" style="margin:0 0 6px;font-size:.88rem">${ok?'✅':'❌'} <b>ausgeschlossen:</b> ${t}</div>`; }
+          else w.innerHTML=`<div class="expl" style="margin:0 0 6px;font-size:.88rem">${ok?'✅':'❌'} <b>möglich:</b> Es gibt Genotypen, die zu allen Personen passen.</div>`; });
+        ped.innerHTML=biPedSvg(s,{hl:[...new Set(hl)]});
+        e.target.closest('[data-check]').remove();
+        root.querySelector('.bi-step2').innerHTML=`<p style="margin:10px 0 4px"><b>${right}/4 richtig.</b> Die markierten Personen (orange) sind die Beweise.</p><div class="bi-step"><b>Schritt 2:</b> Welcher Erbgang liegt ${s.sicher?'vor':'am wahrscheinlichsten vor'}?<div class="opts" style="margin-top:8px">${BI.ERB.map(x=>`<button class="opt" type="button" data-e="${x}">${x}</button>`).join('')}</div><div class="bi-s-out"></div></div>`;
+        return; }
+      const b=e.target.closest('[data-e]');
+      if(b&&!b.disabled){ root.querySelectorAll('[data-e]').forEach(x=>{ x.disabled=true; if(x.dataset.e===s.ans) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); });
+        root.querySelector('.bi-s-out').innerHTML=`<div class="expl">${b.dataset.e===s.ans?'✅ Richtig!':'❌ Nicht ganz.'}<ul style="margin:.4em 0 0">${s.why.map(w=>`<li>${w}</li>`).join('')}</ul></div><div class="row" style="gap:8px;margin-top:8px"><button class="btn small" type="button" data-geno>Schritt 3: Genotypen zeigen</button><button class="btn small" type="button" data-next>Nächster Stammbaum</button></div>`; return; }
+      if(e.target.closest('[data-geno]')){ const r=biSolve(s,s.ans); ped.innerHTML=biPedSvg(s,{geno:r.geno}); e.target.closest('[data-geno]').remove();
+        root.querySelector('.bi-s-out').insertAdjacentHTML('beforeend',`<p class="muted" style="font-size:.85rem;margin:.5em 0 0">Genotypen bei ${s.ans}. „A_“ heißt: AA oder Aa – aus dem Stammbaum nicht sicher bestimmbar.</p>`); return; }
+      if(e.target.closest('[data-next]')){ i=(i+1)%BI.STAMM.length; delete root.dataset.done; draw(); } };
   };
+  draw();
+}
+/* Punnett-Quadrat zum Selberbauen */
+function biPunnett(root){
+  const st={typ:'auto',dom:false,m:1,v:1};
+  const draw=()=>{
+    const X=st.typ==='x', K=st.dom?'A':'a', H=st.dom?'a':'A'; // K = Krankheits-Allel
+    const mOpts=X?[['XᴬXᴬ',['A','A']],['XᴬXᵃ',['A','a']],['XᵃXᵃ',['a','a']]]:[['AA',['A','A']],['Aa',['A','a']],['aa',['a','a']]];
+    const vOpts=X?[['XᴬY',['A','Y']],['XᵃY',['a','Y']]]:[['AA',['A','A']],['Aa',['A','a']],['aa',['a','a']]];
+    if(st.v>=vOpts.length) st.v=0;
+    const M=mOpts[st.m][1], V=vOpts[st.v][1];
+    const ill=(alle,sexM)=>{ const k=alle.filter(x=>x===K).length; if(X&&sexM) return alle.includes(K); return st.dom?k>=1:k===2; };
+    const show=g=>X?g.map(x=>x==='Y'?'Y':'X'+(x==='A'?'ᴬ':'ᵃ')).sort((a,b)=>a==='Y'?1:b==='Y'?-1:a.localeCompare(b)).join(''):g.slice().sort().join('');
+    let cells=[], cnt={k:0,t:0,g:0}, sx={m:{k:0,n:0},f:{k:0,n:0}};
+    const rows=V.map(v=>M.map(mm=>{ const g=[mm,v], male=X&&v==='Y', k=ill(g.filter(x=>x!=='Y'),male), tr=!k&&g.includes(K)&&!male;
+      if(k) cnt.k++; else if(tr) cnt.t++; else cnt.g++; if(X){ const o=male?sx.m:sx.f; o.n++; if(k) o.k++; } return {g,k,tr,male}; }));
+    const pct=n=>Math.round(n/4*100)+' %';
+    root.innerHTML=`<p class="muted" style="margin-top:0;font-size:.9rem">Punnett-Quadrat zum Ausprobieren: Erbgang und Eltern wählen.</p>
+    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="chip" type="button" data-p="typ:auto" aria-pressed="${!X}">autosomal</button><button class="chip" type="button" data-p="typ:x" aria-pressed="${X}">X-chromosomal</button><button class="chip" type="button" data-p="dom:0" aria-pressed="${!st.dom}">rezessiv</button><button class="chip" type="button" data-p="dom:1" aria-pressed="${st.dom}">dominant</button></div>
+    <div class="row" style="gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap"><span class="muted" style="font-size:.85rem;min-width:52px">Mutter:</span>${mOpts.map((o,j)=>`<button class="chip" type="button" data-p="m:${j}" aria-pressed="${st.m===j}">${o[0]}</button>`).join('')}</div>
+    <div class="row" style="gap:6px;margin-top:6px;align-items:center;flex-wrap:wrap"><span class="muted" style="font-size:.85rem;min-width:52px">Vater:</span>${vOpts.map((o,j)=>`<button class="chip" type="button" data-p="v:${j}" aria-pressed="${st.v===j}">${o[0]}</button>`).join('')}</div>
+    <p class="muted" style="font-size:.82rem;margin:.5em 0">Krankheits-Allel: <b>${X?'X'+(st.dom?'ᴬ':'ᵃ'):K}</b> (${st.dom?'dominant – schon eines macht krank':'rezessiv – krank nur ohne gesundes Allel'})</p>
+    <div class="tbl"><table style="text-align:center"><tr><th>♂ \\ ♀</th>${M.map(x=>`<th>${show([x]).replace('Y','')}</th>`).join('')}</tr>${rows.map((r,ri)=>`<tr><th>${V[ri]==='Y'?'Y':show([V[ri]])}</th>${r.map(c=>`<td style="background:${c.k?'rgba(220,70,60,.22)':c.tr?'rgba(240,170,40,.2)':'rgba(80,180,110,.18)'};font-weight:700">${show(c.g)}<br><span style="font-weight:400;font-size:.78rem">${c.k?'krank':c.tr?(X?'Konduktorin':'Träger'):'gesund'}</span></td>`).join('')}</tr>`).join('')}</table></div>
+    <div class="expl" style="margin-top:8px">${X?`<b>Söhne:</b> ${sx.m.n?Math.round(sx.m.k/sx.m.n*100):0} % krank · <b>Töchter:</b> ${sx.f.n?Math.round(sx.f.k/sx.f.n*100):0} % krank<br>`:''}<b>Alle Kinder:</b> ${pct(cnt.k)} krank · ${pct(cnt.t)} ${X?'Konduktorinnen':'gesunde Träger'} · ${pct(cnt.g)} gesund ohne Krankheits-Allel</div>`;
+  };
+  root.onclick=e=>{ const b=e.target.closest('[data-p]'); if(!b) return; const [k,v]=b.dataset.p.split(':'); if(k==='typ'){ st.typ=v; st.m=1; st.v=X0(); } else if(k==='dom') st.dom=v==='1'; else st[k]=+v; draw(); };
+  const X0=()=>st.typ==='x'?0:1;
   draw();
 }
 W.bi_pcr=root=>{ biPcr(root); biGel(biBox(root)); };
@@ -3622,7 +3725,7 @@ W.bi_gt=root=>{ root.appendChild(renderOrder(BI.ORDERS[1],()=>{})); const b=biBo
 W.bi_ins=root=>{ geSteck(root,[['Problem','Das menschliche Gen hat Introns, Bakterien können nicht spleißen'],['Gen','cDNA aus Insulin-mRNA (reverse Transkriptase) bzw. synthetische Gene'],['Schneiden','Plasmid und Gen mit demselben Restriktionsenzym'],['Kleben','DNA-Ligase → rekombinantes Plasmid'],['Einschleusen','Transformation von E. coli (CaCl₂, Hitzeschock)'],['Auswählen','Ampicillin-Agar + Blau-Weiß-Selektion (weiß)'],['Produzieren','Fermenter, Insulin gewinnen und reinigen'],['Meilensteine','1978 Genentech, 1982 Humulin zugelassen']],'Insulin aus Bakterien – Schritt für Schritt.'); };
 W.bi_rnai=root=>{ root.appendChild(renderOrder(BI.ORDERS[3],()=>{})); const b=biBox(root); b.innerHTML='<p class="muted" style="font-size:.9rem">siRNA, miRNA oder beide?</p><div></div>'; geSort(b.lastElementChild,BI.SM,['siRNA','miRNA','beide'],'siRNA, miRNA oder beide?'); };
 W.bi_stamm=root=>{ biStamm(root); };
-W.bi_ws=root=>{ geSort(root,BI.WS.map(w=>[w[0],w[1]]),['0 %','25 %','50 %','100 %','2/3','1/100','1/2500'],'Wie hoch ist die Wahrscheinlichkeit?'); };
+W.bi_ws=root=>{ biPunnett(root); const b=biBox(root); b.innerHTML='<p class="muted" style="font-size:.9rem">Und jetzt üben: Wie hoch ist die Wahrscheinlichkeit?</p><div></div>'; geSort(b.lastElementChild,BI.WS.map(w=>[w[0],w[1]]),['0 %','25 %','50 %','100 %','2/3','1/100','1/2500'],'Wie hoch ist die Wahrscheinlichkeit?'); };
 
 const EXAM=new Date('2026-11-10T11:30:00+01:00');
 const PLAN=[
@@ -3764,7 +3867,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.14';
+const APP_VERSION='5.15';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
