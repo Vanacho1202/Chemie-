@@ -3726,6 +3726,312 @@ W.bi_ins=root=>{ geSteck(root,[['Problem','Das menschliche Gen hat Introns, Bakt
 W.bi_rnai=root=>{ root.appendChild(renderOrder(BI.ORDERS[3],()=>{})); const b=biBox(root); b.innerHTML='<p class="muted" style="font-size:.9rem">siRNA, miRNA oder beide?</p><div></div>'; geSort(b.lastElementChild,BI.SM,['siRNA','miRNA','beide'],'siRNA, miRNA oder beide?'); };
 W.bi_stamm=root=>{ biStamm(root); };
 W.bi_ws=root=>{ biPunnett(root); const b=biBox(root); b.innerHTML='<p class="muted" style="font-size:.9rem">Und jetzt üben: Wie hoch ist die Wahrscheinlichkeit?</p><div></div>'; geSort(b.lastElementChild,BI.WS.map(w=>[w[0],w[1]]),['0 %','25 %','50 %','100 %','2/3','1/100','1/2500'],'Wie hoch ist die Wahrscheinlichkeit?'); };
+/* ================= Fach Religion 12: Klausurthemen laut Zettel (Belgien, Noah Klieger, AT-Gottesbild, Gen 1, Gott und Leid) ================= */
+const RE={};
+RE.EV=[
+ ['Mai 1940','Deutschland besetzt Belgien; eine deutsche Militärverwaltung regiert das Land.',1],
+ ['Okt. 1940','Erste antijüdische Verordnungen: Registrierung aller Juden, Stempel „Juif/Jood“ im Ausweis.',1],
+ ['April 1941','Pogrom in Antwerpen nach dem Hetzfilm „Der ewige Jude“: Synagogen und Geschäfte werden zerstört.',1],
+ ['Nov. 1941','Zwangsvereinigung AJB: alle Juden müssen der „Association des Juifs en Belgique“ beitreten.',1],
+ ['Juni 1942','Judenstern-Pflicht. Brüsseler Bürgermeister weigern sich, die Sterne zu verteilen.',1],
+ ['27.7.1942','Die Kaserne Dossin in Mechelen wird SS-Sammellager.',1],
+ ['4.8.1942','Erster Deportationszug von Mechelen nach Auschwitz-Birkenau.',1],
+ ['Sept. 1942','Gründung des „Comité de Défense des Juifs“ (CDJ): versteckt Tausende Kinder und Erwachsene.',1],
+ ['19.4.1943','Drei junge Widerstandskämpfer stoppen den 20. Transport; über 200 Menschen springen ab.',1],
+ ['Juli 1944','Letzter Deportationszug: insgesamt 28 Züge mit über 25.000 Juden.',1],
+ ['Sept. 1944','Befreiung Belgiens und des Lagers Mechelen.',1],
+ ['1925/26','Noah (Norbert) Klieger wird in Straßburg geboren; die Familie zieht nach Antwerpen.',2],
+ ['ab 13 Jahren','Noah hilft einer Untergrundgruppe, jüdische Kinder in die Schweiz zu schmuggeln.',2],
+ ['1942','Mit 16 verhaftet → Gestapo Brüssel → Sammellager Mechelen → Deportation nach Auschwitz.',2],
+ ['Ankunft Auschwitz','Er meldet sich als „Boxer“, obwohl er nie geboxt hat → Extrasuppe der Boxstaffel.',2],
+ ['Jan. 1945','Todesmärsche; er überlebt weitere Lager und die Befreiung, findet seine Eltern wieder.',2],
+ ['1947','Besatzungsmitglied der „Exodus“, die Holocaust-Überlebende nach Palästina bringen will.',2],
+ ['danach','In Israel Sportjournalist; berichtet bis ins hohe Alter als Zeitzeuge.',2],
+ ['2018','Noah Klieger stirbt in Israel.',2]];
+RE.STECK=[
+ ['Name','Norbert „Noah“ Klieger; auf der Flucht mit gefälschten Papieren und falschem Namen'],
+ ['Herkunft','geboren in Straßburg, Jugend in Antwerpen (Belgien), jüdische Familie'],
+ ['Charakter','ruhig, mutig, schlau (fotografisches Gedächtnis), listig, sprachbegabt (Deutsch, Französisch)'],
+ ['Gefühle','Hoffnung, optimistisch – auch in Auschwitz gibt er nicht auf'],
+ ['Verhalten gegenüber anderen','hilfsbereit: rettet jüdische Kinder, findet Verbündete im Lager'],
+ ['Konflikt / innere Spannung','Sorge um die Eltern; Frage, ob er die Zelle lebend verlässt; Wut auf die Täter'],
+ ['Werte','Respekt und Liebe zu den Eltern, Freiheit, Mut, Zusammenhalt, Erinnerung'],
+ ['Überzeugungen','Zionist: Juden brauchen einen eigenen, sicheren Staat; man muss handeln statt abwarten; die Welt darf nicht vergessen']];
+RE.BILD=[
+ ['Gott ist unverfügbar: Der Mensch kann ihn nicht festhalten oder benutzen.','passt'],
+ ['Gott ist der Befreier, der sein Volk aus der Sklaverei führt.','passt'],
+ ['Gott ist an einen heiligen Ort gebunden und nur dort zu finden.','passt nicht'],
+ ['Gott bindet sich an ein ganzes Volk als sein Gegenüber.','passt'],
+ ['Man soll Gott als goldenes Stierbild darstellen, damit er immer da ist.','passt nicht'],
+ ['Gott sagt seine Gegenwart zu, gibt aber keine Garantie.','passt'],
+ ['Gott ist nur der Familiengott einer einzelnen Sippe.','passt nicht'],
+ ['Gottes Name (JHWH) bleibt rätselhaft: „Ich bin, der ich bin / Ich werde sein, der ich sein werde.“','passt'],
+ ['Die Gebote sollen die Freiheit des Volkes schützen.','passt'],
+ ['Gott ist berechenbar, wenn man die richtigen Opfer bringt.','passt nicht'],
+ ['Sprachliche Bilder wie „Hirte“ oder „Fels“ sind erlaubt.','passt'],
+ ['Neben JHWH darf Israel weitere Götter verehren.','passt nicht']];
+RE.TAGE=[
+ ['1. Tag','Licht – Trennung von Tag und Nacht'],
+ ['2. Tag','Himmelsgewölbe – trennt die Wasser oben und unten'],
+ ['3. Tag','Land und Meer, Pflanzen und Bäume'],
+ ['4. Tag','Sonne, Mond und Sterne als „Lichter“'],
+ ['5. Tag','Wassertiere und Vögel'],
+ ['6. Tag','Landtiere und der Mensch als Mann und Frau, Gottes Ebenbild'],
+ ['7. Tag','Gott ruht – der Sabbat wird gesegnet']];
+RE.BEGR=[
+ ['Herrschaftsauftrag','Gen 1,28: „Macht euch die Erde untertan.“ Hebr. radah = herrschen wie ein guter König: Fürsorge und Schutz. Der Mensch ist Verwalter, nicht Ausbeuter → Bewahrungsauftrag.'],
+ ['Ebenbildlichkeit','Gen 1,27: Der Mensch ist Gottes Bild. Er hat eine besondere Stellung, ist vernunftbegabt, verantwortet sein Handeln und hat eine unantastbare Würde.'],
+ ['Verantwortung','Gen 1,28: Die Schöpfung ist dem Menschen anvertraut. Er soll sie bewahren, pflegen und nutzen – Mitwirken an Gottes Schöpfung. Freier Wille bedeutet enorme Verantwortung.'],
+ ['Geschöpflichkeit','Gen 1,27: Der Mensch ist selbst Geschöpf und Teil der Schöpfung, abhängig von Gott, sterblich und bedürftig (Essen, Schlaf).']];
+RE.THEO=[
+ ['Der Mensch hat einen freien Willen; viel Leid verursachen Menschen selbst.','Freiheit des Menschen'],
+ ['Leid ist eine Strafe für Schuld.','Strafe / Tun-Ergehen'],
+ ['Gott hat auf seine Allmacht verzichtet, um der Welt Freiheit zu geben.','Gott verzichtet auf Allmacht'],
+ ['Gott leidet mit den Menschen; am Kreuz ist er selbst im Leid.','Mitleidender Gott'],
+ ['Gottes Wege sind für Menschen nicht zu verstehen.','Unbegreiflichkeit Gottes'],
+ ['Man darf Gott anklagen und klagen: „Mein Gott, warum hast du mich verlassen?“','Klage und Protest'],
+ ['Weil es Leid gibt, kann es keinen guten und allmächtigen Gott geben.','Atheismus'],
+ ['Leid prüft und läutert den Glauben.','Prüfung / Erziehung']];
+RE.THEO_KAT=['Freiheit des Menschen','Strafe / Tun-Ergehen','Gott verzichtet auf Allmacht','Mitleidender Gott','Unbegreiflichkeit Gottes','Klage und Protest','Atheismus','Prüfung / Erziehung'];
+RE.BEL=[
+ ['Registrierung aller Juden und Stempel im Ausweis','Verfolgung'],
+ ['Brüsseler Bürgermeister verteilen den Judenstern nicht','Widerstand / Hilfe'],
+ ['Sammellager in der Kaserne Dossin in Mechelen','Verfolgung'],
+ ['Das CDJ versteckt Kinder bei Familien, in Klöstern und Internaten','Widerstand / Hilfe'],
+ ['Antwerpener Polizei hilft bei Razzien im August 1942','Verfolgung'],
+ ['Überfall auf den 20. Transport im April 1943','Widerstand / Hilfe'],
+ ['Berufsverbote, Enteignung jüdischer Geschäfte','Verfolgung'],
+ ['Gefälschte Papiere und Fluchthelfer in die Schweiz','Widerstand / Hilfe'],
+ ['Jüdische Kinder dürfen nicht mehr in öffentliche Schulen','Verfolgung'],
+ ['Viele Belgier verstecken Juden in ihren Wohnungen','Widerstand / Hilfe']];
+(function buildRE(){
+ const opts4=(right,pool)=>{ const o=[right]; shuffle(pool.filter(x=>x!==right)).forEach(x=>{ if(o.length<4&&!o.includes(x)) o.push(x); }); return o; };
+ RE.TOPICS=[
+ {id:1,title:'Judenverfolgung in Belgien zur NS-Zeit',short:'Besatzung, Verordnungen, Mechelen, Widerstand',
+  goals:['Die Situation der Juden in Belgien 1940–1944 beschreiben','Die Stufen der Verfolgung bis zur Deportation nennen','Erklären, warum in Belgien weniger Juden ermordet wurden als in den Niederlanden'],
+  html:`<h3>Ausgangslage</h3><ul><li><b>Mai 1940:</b> Die Wehrmacht besetzt Belgien. Eine <b>deutsche Militärverwaltung</b> regiert; die belgische Regierung geht ins Exil nach London.</li><li>1940 leben ca. <b>65.000–70.000 Juden</b> in Belgien, vor allem in <b>Antwerpen</b> und <b>Brüssel</b>. Die meisten haben <b>keinen belgischen Pass</b>: Sie sind Einwanderer oder Flüchtlinge aus Osteuropa, Deutschland und Österreich.</li></ul>
+  <h3>Stufen der Verfolgung</h3><ol><li><b>Erfassen (ab Okt. 1940):</b> Judenregister, Stempel „Juif/Jood“ im Ausweis.</li><li><b>Ausgrenzen und Ausplündern:</b> Berufsverbote, Enteignung („Arisierung“) jüdischer Betriebe, Ausgangssperre, Kinder raus aus öffentlichen Schulen. April 1941 <b>Pogrom in Antwerpen</b>.</li><li><b>Organisieren:</b> Ende 1941 Zwangsvereinigung <b>AJB</b> – alle Juden müssen Mitglied sein; die Deutschen nutzen sie für ihre Befehle.</li><li><b>Kennzeichnen (Juni 1942):</b> Judenstern. Die <b>Brüsseler Bürgermeister weigern sich</b>, die Sterne zu verteilen.</li><li><b>Deportieren:</b> „Arbeitseinsatzbefehle“, dann Razzien. Sammellager <b>Kaserne Dossin in Mechelen</b> (zwischen Antwerpen und Brüssel, gute Bahnverbindung). Vom <b>4.8.1942 bis Juli 1944</b> fahren <b>28 Züge</b> mit über <b>25.000 Juden</b> (und 353 Roma) vor allem nach <b>Auschwitz-Birkenau</b>. Nur wenige überleben.</li></ol>
+  <h3>Hilfe und Widerstand</h3><ul><li><b>Belgische Behörden</b> arbeiteten oft <b>bewusst nicht mit</b> (Brüssel). In <b>Antwerpen</b> dagegen half die Polizei bei Razzien.</li><li><b>CDJ</b> (Comité de Défense des Juifs, ab Sept. 1942): Juden und Nichtjuden fälschen Papiere, sammeln Geld und verstecken <b>Tausende Kinder</b> in Familien, Klöstern und Internaten.</li><li><b>19. April 1943:</b> Drei junge Widerstandskämpfer stoppen den <b>20. Transport</b> mit einer Laterne und einer Pistole. Über 200 Menschen springen ab – der einzige Überfall auf einen Deportationszug in Westeuropa.</li><li>Untergrundgruppen schmuggeln Kinder in neutrale Länder wie die <b>Schweiz</b> – hier macht <b>Noah Klieger</b> mit.</li></ul>
+  <h3>Bilanz und Vergleich</h3><p>In Belgien wurde etwa <b>4 von 10</b> Juden ermordet, in den <b>Niederlanden</b> dagegen <b>74–75 %</b> (deine Mitschrift). Gründe: viel Nichtkooperation von Behörden, starke Rettungsnetze, viele Verstecke, späte und unvollständige Erfassung.</p>
+  <div class="merk"><span class="merk-label">Aus deiner Mitschrift</span>Durch die <b>bewusste Nichtkooperation</b> von belgischen Behörden und <b>Rettungsorganisationen</b> fielen die Opferzahlen niedriger aus.</div>`,
+  widget:'re_bel'},
+ {id:2,title:'Noah Klieger: Charakter und Überzeugungen',short:'Buch „Noah“ (Takis Würger) und Steckbrief',
+  goals:['Noahs Lebensweg in Stationen wiedergeben','Seinen Charakter mit Textbelegen beschreiben','Seine Überzeugungen erklären und beurteilen'],
+  html:`<h3>Das Buch</h3><p><b>„Noah – Von einem, der überlebte“</b> von Takis Würger (2021). Würger hat Noah Klieger monatelang getroffen und seine Erinnerungen aufgeschrieben. Klieger wollte, dass seine Geschichte nicht vergessen wird. Der Stil ist knapp und nüchtern – gerade dadurch wirkt Auschwitz so hart.</p>
+  <h3>Lebensweg</h3><ol>${RE.EV.filter(e=>e[2]===2).map(e=>`<li><b>${e[0]}:</b> ${e[1]}</li>`).join('')}</ol>
+  <p>Im Lager trifft er u. a. den Boxer <b>Victor „Young“ Perez</b> (Weltmeister 1931). Er arbeitet in <b>Auschwitz III (Monowitz)</b>, stiehlt mit Verbündeten Kartoffeln, ein Arzt rettet ihm das Leben. Sein Vater ist ebenfalls in Auschwitz – beide überleben.</p>
+  <h3>Steckbrief (deine Version, ergänzt)</h3><div class="tbl"><table>${RE.STECK.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>
+  <h3>Innere Fragen (deine Mitschrift)</h3><p>Noah fragt sich in der Zelle, ob er sie jemals lebend verlässt. Er ist bereit, alles zu tun, um seine Familie wiederzusehen, und hofft, dass sie in Sicherheit ist – zugleich ahnt er, dass die Deutschen sie nicht verschonen.</p>
+  <h3>Überzeugungen – so begründest du sie</h3><ul><li><b>Handeln statt abwarten:</b> Schon als Jugendlicher schmuggelt er Kinder, obwohl er sich selbst in Gefahr bringt.</li><li><b>Überlebenswille und List:</b> Die Hand für die Boxstaffel hebt er spontan – Mut und Glück retten ihn.</li><li><b>Zionismus:</b> Juden brauchen einen eigenen, sicheren Staat → nach dem Krieg bringt er Überlebende auf Schiffe (Exodus 1947).</li><li><b>Erinnern:</b> Er will kein Mitleid, sondern dass die Menschen wissen, was passiert ist.</li><li><b>Familie:</b> Respekt und Liebe zu den Eltern sind sein Halt.</li></ul>
+  <div class="merk"><span class="merk-label">Klausur-Tipp</span>Charakter immer mit <b>Situation aus dem Buch</b> belegen: Eigenschaft → Textstelle/Situation → was sie über ihn zeigt.</div>`,
+  widget:'re_noah'},
+ {id:3,title:'Alttestamentlich-jüdisches Gottesbild',short:'Rede von Gott, Ex 3, Ex 20, Bilderverbot',
+  goals:['Die drei Probleme der Rede von Gott nennen','Das Gottesbild aus Ex 3 und Ex 20 erklären','Die Unverfügbarkeit Gottes und das Bilderverbot erläutern'],
+  html:`<h3>Rede von Gott – drei Probleme</h3><ol><li><b>Gibt es Gott überhaupt?</b> Weder Gläubige noch Atheisten können es beweisen.</li><li><b>Welcher Gott ist der richtige?</b> Religion hängt oft vom Geburtsort ab; nicht zu entscheiden, solange man jede Religion gleichberechtigt behandelt.</li><li><b>Kann man über Gott reden?</b> Ja, aber keine Aussage ist zu 100 % nachweisbar. Die Bibel spricht nicht <i>über</i> Gott wie über ein Forschungsobjekt, sondern erzählt <i>von</i> Erfahrungen mit Gott – bis zum Gespräch <i>mit</i> Gott (Psalmen).</li></ol><p>Fazit: Gott bleibt <b>unverfügbar</b>, aber Menschen erzählen überall von ihren Erfahrungen mit ihm.</p>
+  <h3>Warum glauben Menschen? (Tafelbild)</h3><ul><li>Angst → Erziehungsinstrument, Moralverständnis, Jenseitsvorstellung (Himmel)</li><li>Kultur, Elternhaus, Erziehung</li><li>Hoffnung, Trost, Sinn</li><li>Erklärung für Unerklärliches</li></ul>
+  <h3>Wie / Wer ist Gott? (Tafelbild)</h3><p>höheres Wesen · Hoffnungsgestalt · Anker · unendlich · unterstützend/helfend · allmächtig? · Leitperson · allgegenwärtig · Erklärung für Unerklärliches</p>
+  <h3>Ex 3,1–15: Moses Berufung am Dornbusch</h3><p>Mose wächst am Hof des Pharao auf, erschlägt einen ägyptischen Aufseher, flieht nach Midian. Aus dem brennenden Dornbusch beauftragt ihn Gott, Israel aus der Sklaverei in Ägypten ins Land Kanaan zu führen (zehn Plagen, Zug durchs Schilfmeer). Gottes Name <b>JHWH</b> (Tetragramm, in Bibeln „HERR“) kommt vom hebräischen Wort für „sein“: <b>„Ich bin, der ich bin“ / „Ich werde sein, der ich sein werde“</b>.</p><p><b>Vier Gründe, warum Ex 3 ein Schlüsseltext ist:</b></p><ol><li>Mose wird zum <b>Führer Israels</b> berufen.</li><li>JHWH ist <b>Gott eines ganzen Volkes</b> mit politischer Befreiungskraft – nicht nur Familiengott einer Sippe wie bei Abraham.</li><li>JHWH bindet sich an sein <b>auserwähltes Volk</b> als Gegenüber und ist <b>nicht ortsgebunden</b>.</li><li>Spannung zwischen <b>Rede von Gott</b> und <b>Unverfügbarkeit</b>: Gott sagt Hilfe zu, aber sein Name bleibt rätselhaft.</li></ol>
+  <h3>Ex 20,2–4: Präambel, Fremdgötter- und Bilderverbot</h3><ul><li><b>Präambel (V. 2):</b> „Ich bin der HERR, dein Gott, der dich aus Ägypten, aus der Sklaverei befreit hat.“ → Die Zehn Gebote sind <b>Gebote der Freiheit</b>: Sie bewahren vor neuen Abhängigkeiten. Gott ist Beschützer und Garant der Freiheit.</li><li><b>Fremdgötterverbot (V. 3):</b> keine anderen Götter neben JHWH.</li><li><b>Bilderverbot (V. 4):</b> Unterschied zu allen Nachbarreligionen (dort Götterstatuen im Zentrum). Sinn: Gottes <b>Freiheit und Unverfügbarkeit</b> bewahren; das Gottesbild bleibt für neue Erfahrungen offen. Sprachbilder (Hirte, Fels, Vater) sind erlaubt.</li><li><b>Ex 32 Goldenes Kalb:</b> Versuch, Gott handhabbar zu machen – er scheitert. Gott gibt ein Versprechen, aber keine Garantie; er ist größer als unsere Bilder.</li></ul>
+  <h3>Darstellung (Nike)</h3><p>Gott in der Mitte: <b>unverfügbar</b> · <b>Retter und Wundertäter</b> · nutzt <b>Mose als Werkzeug</b>, um Israel in Freiheit ins gelobte Land zu führen · Liebe zwischen Gott und Volk · das <b>Volk hat Priorität</b> · <b>nicht ortsgebunden</b>.</p>`,
+  widget:'re_gott'},
+ {id:4,title:'Beziehung Gott – Mensch (Gen 1,1–2,4a)',short:'Schöpfungserzählung, Ebenbild, Herrschaftsauftrag',
+  goals:['Den Aufbau der Schöpfungserzählung wiedergeben','Die vier theologischen Begriffe erklären','Das Verhältnis Gott – Mensch – Welt in einem Schaubild darstellen'],
+  html:`<h3>Die Erzählung</h3><p>Erste Schöpfungserzählung, entstanden ca. <b>520 v. Chr.</b> (Zeit des Babylonischen Exils). Gott erschafft durch sein <b>Wort</b> („Gott sprach …“) in sechs Tagen und ruht am siebten. Immer wieder: „Gott sah, dass es <b>gut</b> war“ – nach dem Menschen „<b>sehr gut</b>“. Sonne und Mond sind nur „Lichter“, keine Götter – ein Gegenbild zu den babylonischen Gestirngöttern.</p>
+  <div class="tbl"><table>${RE.TAGE.map(t=>`<tr><th>${t[0]}</th><td>${t[1]}</td></tr>`).join('')}</table></div>
+  <h3>Theologische Begriffe</h3><div class="tbl"><table>${RE.BEGR.map(b=>`<tr><th>${b[0]}</th><td>${b[1]}</td></tr>`).join('')}</table></div>
+  <h3>Schaubild Gott – Mensch – Welt (deine Version)</h3><ul><li><b>Gott → Welt:</b> Die Erde ist Gottes Schöpfung.</li><li><b>Gott ↔ Mensch:</b> Für Gott ist der Mensch sein Geschöpf; für den Menschen ist Gott Hoffnung. Gott gibt den <b>freien Willen</b> → Verantwortung. Die Beziehung ist eher <b>einseitig</b> (der Mensch betet an).</li><li><b>Mensch ↔ Welt:</b> Die Welt ist die <b>Heimat</b> der Menschen. Der Mensch ist Erhalter und Schützer und zugleich von ihr abhängig (Essen, Schlaf).</li></ul>
+  <h3>Antworten aus deinem Arbeitsblatt</h3><ul><li><b>Welche Beziehung?</b> Der Mensch betet Gott meist an; zudem ist er eine seiner Schöpfungen, die einen Bewahrungsauftrag gegenüber anderen Geschöpfen und der Welt hat.</li><li><b>Wie ist der Mensch geschaffen?</b> Als Wesen mit Vernunft und einer damit verbundenen Verantwortung.</li><li><b>Welche Rolle?</b> Bewahren und bewusst mit Verantwortung umgehen.</li><li><b>Allmacht Gottes:</b> Er ist Schöpfer, hat die Macht einzugreifen – oder es bewusst zu lassen –, und bleibt mit seiner Schöpfung verbunden.</li><li><b>Güte Gottes:</b> Gott empfindet Zuneigung für seine gesamte Schöpfung.</li></ul>
+  <div class="merk"><span class="merk-label">Wichtig</span>„Macht euch die Erde untertan“ heißt <b>nicht</b> ausbeuten. Herrschen wie ein guter König = sorgen und schützen.</div>`,
+  widget:'re_gen'},
+ {id:5,title:'Gütiger und allmächtiger Gott in Zeiten von Leid',short:'Theodizee, Moltmann, Mosche Löb',
+  goals:['Die Theodizee-Frage formulieren','Antwortversuche erklären und beurteilen','Moltmanns Erfahrung und Gottesverständnis wiedergeben'],
+  html:`<h3>Die Theodizee-Frage</h3><p>Wenn Gott <b>allmächtig</b> und <b>gütig</b> ist – warum gibt es dann Leid? Der Begriff <b>Theodizee</b> („Rechtfertigung Gottes“) stammt von Leibniz (1710). Das Problem ist ein Dreieck: allmächtig – gütig – Leid existiert. Nur zwei Ecken scheinen zusammenzupassen.</p>
+  <h3>Antwortversuche</h3><div class="tbl"><table><tr><th>Antwort</th><th>Idee</th><th>Kritik</th></tr>
+  <tr><th>Freiheit</th><td>Gott schenkt freien Willen; Menschen verursachen viel Leid selbst (Krieg, Holocaust).</td><td>Erklärt kein Naturleid (Krankheit, Erdbeben).</td></tr>
+  <tr><th>Strafe</th><td>Leid als Folge von Schuld (Tun-Ergehen-Zusammenhang).</td><td>Unschuldige Kinder leiden; das Buch Hiob widerspricht.</td></tr>
+  <tr><th>Prüfung</th><td>Leid prüft oder stärkt den Glauben.</td><td>Zynisch gegenüber Opfern (Auschwitz).</td></tr>
+  <tr><th>Verzicht auf Allmacht</th><td>Hans Jonas: Gott hat sich zurückgenommen, damit die Welt frei ist.</td><td>Ist ein machtloser Gott noch Gott?</td></tr>
+  <tr><th>Mitleidender Gott</th><td>Moltmann: Gott leidet am Kreuz mit; er ist im Leid an der Seite der Menschen.</td><td>Erklärt nicht, warum es Leid gibt.</td></tr>
+  <tr><th>Unbegreiflichkeit</th><td>Hiob: Gottes Wege übersteigen unser Verstehen.</td><td>Kann wie Ausweichen wirken.</td></tr>
+  <tr><th>Klage / Protest</th><td>Psalmen, Hiob, Jesus am Kreuz: Man darf Gott anklagen – Glaube hält die Frage aus.</td><td>Keine Lösung, aber ehrlich.</td></tr>
+  <tr><th>Atheismus</th><td>Büchner: Das Leid ist der „Fels des Atheismus“.</td><td>Leid wird dadurch nicht kleiner; Trost fehlt.</td></tr></table></div>
+  <h3>Jürgen Moltmann (Interview „Glaubenswege“)</h3><ul><li>Geboren <b>1926 in Hamburg</b>, aus einer nicht religiösen (atheistischen) Lehrerfamilie. Später Professor in Tübingen, Buch „Theologie der Hoffnung“ (1964).</li><li><b>Juli 1943, „Operation Gomorrha“:</b> Als Luftwaffenhelfer erlebt er das Bombeninferno in Hamburg; der Schulfreund neben ihm stirbt. Zum ersten Mal schreit er nach Gott: <b>„Mein Gott, wo bist du?“</b> Danach empfindet er jeden neuen Tag als Geschenk – sein Suchen nach Gott beginnt.</li><li><b>Kriegsgefangenschaft</b> in britischen Lagern: Depression, dann Wende durch freundliche Begegnungen und eine Bibel. In den <b>Klagepsalmen</b> und im Schrei Jesu „Mein Gott, warum hast du mich verlassen?“ (Markus-Passion) fühlt er sich verstanden: Da ist einer, der die gleiche Verlassenheit erlebt hat. Daraus wächst <b>Hoffnung</b>.</li><li><b>Gott ist ein Doppelgefühl:</b> <b>Gegenüber</b> (zu dem ich bete, schreie, danke) und <b>Umgebung</b>, die mich trägt (Psalm 139: „Von allen Seiten umgibst du mich“).</li><li><b>Hoffnung</b> ist sein Lebensthema: Eine gerechte Welt ist möglich. „Wir Menschen sind Gottes große Liebe.“ <b>Gott wartet auf uns</b> und hofft auf das Gelingen seiner Geschöpfe.</li><li>Es gibt keine naturwissenschaftlichen Beweise, aber <b>Zeugen</b> (Dietrich Bonhoeffer, Martin Luther King). Gott findet man im <b>Zwischenmenschlichen</b>: Liebe und Gerechtigkeit.</li><li><b>Vier Quellen des Glaubens</b> (nach G. Theißen): <b>Bibel, Tradition, Erfahrung, Vernunft</b>.</li></ul>
+  <h3>Deine Antworten zum Interview</h3><ul><li><b>Hoffnung für den Menschen:</b> einen Retter haben, Verbundenheit, Sinn, Vergebung.</li><li><b>Hoffnung Gottes:</b> dass seine Schöpfung ihr Bestmögliches erreicht und gedeiht.</li><li><b>Beziehung:</b> Gott ist für den Menschen nicht greifbar – aber die Liebe geht in beide Richtungen: Gott liebt den Menschen, der Mensch liebt Gott.</li></ul>
+  <h3>Die gute Gottesleugnung (Rabbi Mosche Löb)</h3><p>Wenn jemand dich um Hilfe bittet, sollst du ihn nicht fromm auf Gott vertrösten. Handle dann so, <b>als gäbe es keinen Gott</b> und nur du könntest helfen. → Glaube darf nie eine Ausrede für Untätigkeit sein; Leid fordert zum <b>Handeln</b> auf. (Passt zu Noah: Er wartet nicht ab, sondern rettet Kinder.)</p>
+  <div class="merk"><span class="merk-label">Stellungnahme-Tipp</span>Keinen Antwortversuch als „Lösung“ verkaufen. Besser: Stärken und Grenzen abwägen, dann eigene Position mit Begründung (z. B. Klage + mitleidender Gott + Handeln nach Mosche Löb).</div>`,
+  widget:'re_leid'}];
+ RE.QUESTIONS=[
+ {t:1,q:'Wann besetzte Deutschland Belgien?',o:['Mai 1940','September 1939','Juni 1941','Januar 1943'],a:0,e:'Mai 1940, danach deutsche Militärverwaltung.'},
+ {t:1,q:'Wo lag das Sammellager für die Deportationen aus Belgien?',o:['Kaserne Dossin in Mechelen','Westerbork','Theresienstadt','Drancy bei Paris'],a:0,e:'Mechelen, zwischen Antwerpen und Brüssel.'},
+ {t:1,q:'Wohin fuhren die meisten Deportationszüge aus Mechelen?',o:['Auschwitz-Birkenau','Dachau','Bergen-Belsen','Buchenwald'],a:0,e:'28 Züge, über 25.000 Juden.'},
+ {t:1,q:'Was war das CDJ?',o:['Eine Untergrundorganisation, die Juden versteckte','Die Zwangsvereinigung der Juden','Die deutsche Militärverwaltung','Ein Sammellager'],a:0,e:'Comité de Défense des Juifs, ab Sept. 1942.'},
+ {t:1,q:'Warum wurden in Belgien weniger Juden ermordet als in den Niederlanden?',o:['Nichtkooperation von Behörden und starke Rettungsnetze','Es gab keine Deportationen','Alle Juden flohen 1940','Belgien war neutral'],a:0,e:'Belgien ca. 40 %, Niederlande 74–75 %.'},
+ {t:1,q:'Was geschah am 19. April 1943?',o:['Widerstandskämpfer stoppten den 20. Deportationszug','Belgien wurde befreit','Der Judenstern wurde eingeführt','Das Lager Mechelen wurde eröffnet'],a:0,e:'Über 200 Menschen sprangen ab.'},
+ {t:1,q:'Wie verhielten sich die Brüsseler Bürgermeister beim Judenstern?',o:['Sie weigerten sich, die Sterne zu verteilen','Sie verteilten ihn besonders schnell','Sie führten ihn selbst ein','Sie schafften ihn 1943 ab'],a:0,e:'Beispiel für bewusste Nichtkooperation.'},
+ {t:2,q:'Wer hat das Buch „Noah – Von einem, der überlebte“ geschrieben?',o:['Takis Würger','Noah Klieger allein','Elie Wiesel','Anne Frank'],a:0,e:'Nach monatelangen Gesprächen mit Klieger.'},
+ {t:2,q:'Warum gab sich Noah in Auschwitz als Boxer aus?',o:['Die Boxstaffel bekam eine Extraration Suppe','Er war Profiboxer','Boxer wurden sofort freigelassen','Er wollte Wärter werden'],a:0,e:'Er hatte vorher nie geboxt.'},
+ {t:2,q:'Was tat Noah als Jugendlicher in Belgien?',o:['Er half, jüdische Kinder in die Schweiz zu schmuggeln','Er arbeitete für die Gestapo','Er war Soldat','Er floh nach England'],a:0,e:'Schon ab 13 im Untergrund.'},
+ {t:2,q:'Auf welchem Schiff war Noah 1947?',o:['Exodus','Titanic','St. Louis','Struma'],a:0,e:'Es sollte Überlebende nach Palästina bringen.'},
+ {t:2,q:'Welche Überzeugung prägt Noah nach dem Krieg besonders?',o:['Zionismus: ein eigener, sicherer Staat für Juden','Rückkehr nach Deutschland','Rache um jeden Preis','Verzicht auf jede Erinnerung'],a:0,e:'Er wurde in Israel Journalist und Zeitzeuge.'},
+ {t:2,q:'Welche Eigenschaft half Noah besonders zu überleben?',o:['Mut, List und Hoffnung','Gleichgültigkeit','Reichtum','Gute Beziehungen zur SS'],a:0,e:'Spontane Entscheidung zur Boxstaffel, Verbündete, Hoffnung.'},
+ {t:3,q:'Welche drei Probleme hat die Rede von Gott?',o:['Gibt es Gott? Welcher ist der richtige? Kann man über ihn reden?','Wo wohnt Gott? Wie alt ist er? Wie heißt er?','Ist Gott gut? Ist er stark? Ist er klug?','Wer schrieb die Bibel? Wann? Warum?'],a:0,e:'Text „Die Rede von Gott – Gott: Wer ist das?“.'},
+ {t:3,q:'Was bedeutet der Gottesname JHWH (Ex 3,14)?',o:['„Ich bin, der ich bin“ / „Ich werde sein, der ich sein werde“','„Der Allmächtige“','„Gott der Väter“','„Herr der Heerscharen“'],a:0,e:'Abgeleitet vom hebräischen Wort für „sein“.'},
+ {t:3,q:'Was unterscheidet JHWH in Ex 3 vom Gott Abrahams?',o:['Er ist Gott eines ganzen Volkes mit Befreiungskraft','Er ist nur ein Familiengott','Er wohnt in einem Tempel','Er hat eine Statue'],a:0,e:'Der Gott Abrahams war Familiengott einer Sippe.'},
+ {t:3,q:'Welchen Sinn hat das Bilderverbot?',o:['Gottes Freiheit und Unverfügbarkeit bewahren','Kunst allgemein verbieten','Geld für Statuen sparen','Gott unsichtbar für Fremde machen'],a:0,e:'Das Gottesbild bleibt offen für neue Erfahrungen.'},
+ {t:3,q:'Warum heißen die Zehn Gebote „Gebote der Freiheit“?',o:['Sie bewahren das befreite Volk vor neuen Abhängigkeiten','Man darf sie frei auslegen','Sie gelten nur für freie Bürger','Sie wurden in Freiheit geschrieben'],a:0,e:'Präambel Ex 20,2: Gott hat aus der Sklaverei befreit.'},
+ {t:3,q:'Was zeigt die Geschichte vom goldenen Kalb (Ex 32)?',o:['Der Versuch, Gott handhabbar zu machen, scheitert','Gott liebt Gold','Mose baut einen Tempel','Israel verlässt Ägypten'],a:0,e:'Gott bleibt frei und unverfügbar.'},
+ {t:3,q:'Was bedeutet „unverfügbar“?',o:['Der Mensch kann Gott nicht festhalten, besitzen oder benutzen','Gott ist nie erreichbar','Gott existiert nicht','Gott ist nur in Israel'],a:0,e:'Gott sagt Gegenwart zu, aber ohne Garantie.'},
+ {t:4,q:'Wann entstand die Schöpfungserzählung Gen 1,1–2,4a ungefähr?',o:['ca. 520 v. Chr.','ca. 30 n. Chr.','ca. 2000 v. Chr.','ca. 1500 n. Chr.'],a:0,e:'Laut deinem Arbeitsblatt, Zeit des Exils.'},
+ {t:4,q:'Was wird am 4. Tag erschaffen?',o:['Sonne, Mond und Sterne','Der Mensch','Pflanzen','Wassertiere und Vögel'],a:0,e:'Als „Lichter“, nicht als Götter.'},
+ {t:4,q:'Was bedeutet das hebräische „radah“ (herrschen) in Gen 1,28?',o:['Fürsorge und Schutz wie ein guter König','Ausbeuten und unterwerfen','Bauen und erfinden','Beten und opfern'],a:0,e:'Herrschaftsauftrag = Bewahrungsauftrag.'},
+ {t:4,q:'Was meint „Ebenbildlichkeit“?',o:['Der Mensch hat als Gottes Bild eine besondere Würde und Stellung','Der Mensch sieht aus wie Gott','Der Mensch ist Gott','Alle Tiere sind Gottes Ebenbild'],a:0,e:'Gen 1,27: vernunftbegabt, verantwortlich.'},
+ {t:4,q:'Was meint „Geschöpflichkeit“?',o:['Der Mensch ist Teil der Schöpfung und abhängig, sterblich, bedürftig','Der Mensch erschafft die Welt','Der Mensch ist unsterblich','Der Mensch ist kein Geschöpf'],a:0,e:'z. B. braucht er Essen und Schlaf.'},
+ {t:4,q:'Was geschieht am 7. Tag?',o:['Gott ruht und segnet den Tag','Gott erschafft den Menschen','Gott erschafft das Licht','Die Sintflut beginnt'],a:0,e:'Sabbat.'},
+ {t:5,q:'Was bedeutet „Theodizee“?',o:['Rechtfertigung Gottes angesichts des Leids','Lehre von der Schöpfung','Beweis für Gottes Existenz','Lehre vom Jenseits'],a:0,e:'Begriff von Leibniz (1710).'},
+ {t:5,q:'Welches Erlebnis führte Moltmann zum ersten Gebet?',o:['Die Bombennacht 1943 in Hamburg („Operation Gomorrha“)','Seine Taufe','Ein Studium in Tübingen','Eine Pilgerreise'],a:0,e:'Er schrie: „Mein Gott, wo bist du?“'},
+ {t:5,q:'Was gab Moltmann in der Kriegsgefangenschaft Hoffnung?',o:['Klagepsalmen und Jesu Schrei der Verlassenheit','Ein Brief von Hitler','Ein Fluchtplan','Naturwissenschaftliche Beweise'],a:0,e:'Er fühlte sich verstanden.'},
+ {t:5,q:'Wie beschreibt Moltmann Gott?',o:['Als Gegenüber und als Umgebung (Doppelgefühl)','Als fernen Richter','Als Naturgesetz','Als Erfindung der Menschen'],a:0,e:'Psalm 139.'},
+ {t:5,q:'Was sagt Rabbi Mosche Löb mit der „guten Gottesleugnung“?',o:['Hilf selbst, als gäbe es keinen Gott','Glaube nicht an Gott','Verweise Bedürftige auf Gott','Bete statt zu handeln'],a:0,e:'Glaube darf keine Ausrede für Untätigkeit sein.'},
+ {t:5,q:'Welche Antwort auf das Leid vertritt Hans Jonas?',o:['Gott hat auf seine Allmacht verzichtet','Leid ist Strafe','Es gibt keinen Gott','Leid ist eine Illusion'],a:0,e:'„Der Gottesbegriff nach Auschwitz“.'},
+ {t:5,q:'Welche vier Quellen des Glaubens nennt Theißen?',o:['Bibel, Tradition, Erfahrung, Vernunft','Kirche, Papst, Bibel, Gebet','Gefühl, Angst, Hoffnung, Liebe','Eltern, Schule, Freunde, Medien'],a:0,e:'Arbeitsauftrag zum Moltmann-Interview.'}];
+ RE.TF=[
+ [1,'Die meisten Juden in Belgien hatten 1940 die belgische Staatsangehörigkeit.',0,'Die meisten waren Einwanderer oder Flüchtlinge.'],
+ [1,'In Belgien wurde ein geringerer Anteil der Juden ermordet als in den Niederlanden.',1,'Ca. 40 % gegenüber 74–75 %.'],
+ [1,'Alle belgischen Behörden halfen eifrig bei der Verfolgung.',0,'Brüssel verweigerte z. B. die Verteilung des Sterns; Antwerpen half dagegen bei Razzien.'],
+ [1,'Das Sammellager Mechelen lag zwischen Antwerpen und Brüssel.',1,'Gute Bahnverbindung nach Osten.'],
+ [1,'Der Überfall auf den 20. Transport war der einzige dieser Art in Westeuropa.',1,'19. April 1943.'],
+ [2,'Noah Klieger war vor Auschwitz ein erfahrener Boxer.',0,'Er hatte nie geboxt.'],
+ [2,'Noah wurde in Straßburg geboren und wuchs in Belgien auf.',1,'In Antwerpen.'],
+ [2,'Noah verlor im Lager beide Eltern.',0,'Er fand seine Eltern nach dem Krieg wieder.'],
+ [2,'Noah war nach dem Krieg auf der Exodus.',1,'1947.'],
+ [2,'Noah wollte vor allem Mitleid erzeugen.',0,'Er wollte, dass man sich erinnert und nicht vergisst.'],
+ [3,'In der Bibel wird über Gott wie über einen Forschungsgegenstand berichtet.',0,'Sie erzählt von Erfahrungen mit Gott.'],
+ [3,'Das Bilderverbot verbietet auch sprachliche Bilder wie „Hirte“.',0,'Sprachbilder sind erlaubt.'],
+ [3,'JHWH ist an einen heiligen Ort gebunden.',0,'Er bindet sich an sein Volk, nicht an einen Ort.'],
+ [3,'Die Präambel der Zehn Gebote erinnert an die Befreiung aus Ägypten.',1,'Ex 20,2.'],
+ [3,'Gott gibt in Ex 3 eine Zusage, aber keine Garantie.',1,'Er bleibt unverfügbar.'],
+ [4,'Der Mensch wird am 6. Tag erschaffen.',1,'Zusammen mit den Landtieren.'],
+ [4,'„Macht euch die Erde untertan“ erlaubt Ausbeutung der Natur.',0,'Gemeint ist fürsorgliches Herrschen.'],
+ [4,'In Gen 1 erschafft Gott durch sein Wort.',1,'„Gott sprach …“'],
+ [4,'Sonne und Mond werden in Gen 1 als Götter dargestellt.',0,'Nur als „Lichter“ – Gegenbild zu Babylon.'],
+ [4,'Geschöpflichkeit heißt, dass der Mensch von Gott und der Welt abhängig ist.',1,'Er ist sterblich und bedürftig.'],
+ [5,'Die Theodizee-Frage fragt, warum ein guter und allmächtiger Gott Leid zulässt.',1,'Kernfrage.'],
+ [5,'Moltmann stammte aus einer sehr frommen Familie.',0,'Aus einer nicht religiösen Lehrerfamilie.'],
+ [5,'Für Moltmann ist Hoffnung das Zentrum des Glaubens.',1,'„Theologie der Hoffnung“ (1964).'],
+ [5,'Der freie Wille erklärt auch Naturkatastrophen.',0,'Nur das von Menschen verursachte Leid.'],
+ [5,'Mosche Löb fordert, Bedürftige auf Gott zu vertrösten.',0,'Er fordert selbst zu helfen.']];
+ RE.CARDS=[
+ ['Militärverwaltung','Deutsche Besatzungsverwaltung in Belgien ab 1940.',1],
+ ['AJB','Association des Juifs en Belgique: Zwangsvereinigung aller Juden ab Ende 1941.',1],
+ ['Kaserne Dossin','SS-Sammellager in Mechelen 1942–1944; von hier 28 Züge nach Auschwitz.',1],
+ ['CDJ','Comité de Défense des Juifs: Untergrund, versteckte Tausende Kinder und Erwachsene.',1],
+ ['20. Transport','19.4.1943 von drei Widerstandskämpfern gestoppt; über 200 Menschen fliehen.',1],
+ ['Nichtkooperation','Belgische Behörden (z. B. Brüssel) halfen bewusst nicht bei der Verfolgung → weniger Opfer.',1],
+ ['Pogrom in Antwerpen','April 1941: Gewalt gegen Juden, Synagogen und Geschäfte nach dem Film „Der ewige Jude“.',1],
+ ['Takis Würger','Autor von „Noah – Von einem, der überlebte“ (2021), nach Gesprächen mit Noah Klieger.',2],
+ ['Boxstaffel','Noah meldet sich in Auschwitz als Boxer – die Extrasuppe sichert sein Überleben.',2],
+ ['Monowitz','Auschwitz III, Arbeitslager, in dem Noah arbeiten muss.',2],
+ ['Exodus 1947','Schiff mit Holocaust-Überlebenden auf dem Weg nach Palästina; Noah war in der Crew.',2],
+ ['Zionismus','Bewegung für einen eigenen jüdischen Staat; prägt Noahs Überzeugungen.',2],
+ ['Zeitzeuge','Noah berichtete bis ins Alter von Auschwitz, damit niemand vergisst.',2],
+ ['Unverfügbarkeit','Gott lässt sich nicht festhalten, besitzen oder benutzen.',3],
+ ['JHWH / Tetragramm','Gottesname aus Ex 3: „Ich bin, der ich bin“ / „Ich werde sein, der ich sein werde“.',3],
+ ['Exodus','2. Buch Mose, „Auszug“ Israels aus der Sklaverei in Ägypten.',3],
+ ['Präambel Ex 20,2','„Ich bin der HERR, dein Gott, der dich aus der Sklaverei befreit hat.“',3],
+ ['Bilderverbot','Ex 20,4: kein Gottesbild – Gottes Freiheit bleibt gewahrt.',3],
+ ['Goldenes Kalb','Ex 32: Versuch, Gott handhabbar zu machen – scheitert.',3],
+ ['Gebote der Freiheit','Die Zehn Gebote bewahren vor neuen Abhängigkeiten.',3],
+ ['Herrschaftsauftrag','Gen 1,28: herrschen = Fürsorge und Schutz, Bewahrungsauftrag.',4],
+ ['Ebenbildlichkeit','Gen 1,27: Mensch als Gottes Bild → Würde, Vernunft, Verantwortung.',4],
+ ['Verantwortung (Gen 1)','Die Schöpfung ist dem Menschen anvertraut; Mitwirken an Gottes Schöpfung.',4],
+ ['Geschöpflichkeit','Mensch ist Teil der Schöpfung, abhängig, sterblich, bedürftig.',4],
+ ['Sabbat','7. Tag: Gott ruht und segnet den Tag.',4],
+ ['Schöpfung durch das Wort','„Gott sprach …“ – Gott erschafft ohne Kampf, nur durch sein Wort.',4],
+ ['Theodizee','Frage, wie ein allmächtiger und gütiger Gott Leid zulassen kann (Leibniz 1710).',5],
+ ['Operation Gomorrha','Bombardierung Hamburgs Juli 1943; Moltmann ruft zum ersten Mal nach Gott.',5],
+ ['Doppelgefühl (Moltmann)','Gott ist Gegenüber im Gebet und Umgebung, die trägt (Psalm 139).',5],
+ ['Theologie der Hoffnung','Moltmanns Hauptwerk (1964): Hoffnung als Zentrum des christlichen Glaubens.',5],
+ ['Mitleidender Gott','Gott leidet am Kreuz mit; er steht im Leid an der Seite der Menschen.',5],
+ ['Gute Gottesleugnung','Mosche Löb: Hilf, als gäbe es keinen Gott und nur du könntest helfen.',5],
+ ['Hiob','Biblischer Gerechter, der unschuldig leidet und klagt – widerlegt „Leid = Strafe“.',5],
+ ['Vier Quellen des Glaubens','Nach Theißen: Bibel, Tradition, Erfahrung, Vernunft.',5]];
+ RE.TASKS=[
+ {t:1,afb:'Beschreiben',q:'<b>Beschreiben Sie</b> die Situation der Juden in Belgien während der deutschen Besatzung 1940–1944.',ctx:'Noah Klieger wächst in Antwerpen auf. Als er 1942 verhaftet wird, ist die Verfolgung der Juden in Belgien in vollem Gang.',umfang:'ca. eine Seite',
+  steps:['Einleitung: Besatzung Mai 1940, Militärverwaltung, ca. 65.000–70.000 Juden (meist ohne belgischen Pass).','Stufen der Verfolgung der Reihe nach: Erfassen → Ausgrenzen/Enteignen → AJB → Stern → Deportation.','Mechelen nennen: 28 Züge, über 25.000 Menschen, Ziel Auschwitz.','Hilfe und Widerstand: Nichtkooperation, CDJ, 20. Transport.','Abschluss: Bilanz im Vergleich zu den Niederlanden.'],
+  sol:()=>`<p>Im <b>Mai 1940</b> besetzte Deutschland Belgien; eine Militärverwaltung regierte. Von den ca. 65.000–70.000 Juden hatten die meisten keinen belgischen Pass. Ab <b>Oktober 1940</b> wurden sie registriert und im Ausweis gekennzeichnet, dann aus Berufen und Schulen gedrängt und enteignet; 1941 kam es in Antwerpen zu einem Pogrom. Ende 1941 mussten alle der Zwangsvereinigung <b>AJB</b> beitreten, ab <b>Juni 1942</b> den Stern tragen. Ab Juli 1942 wurden sie im Sammellager <b>Kaserne Dossin in Mechelen</b> gesammelt; bis 1944 fuhren <b>28 Züge</b> mit über <b>25.000 Juden</b> nach Auschwitz. Gleichzeitig gab es viel <b>Hilfe</b>: Brüsseler Bürgermeister verweigerten die Sternverteilung, das <b>CDJ</b> versteckte Tausende Kinder, am 19.4.1943 wurde der 20. Transport gestoppt. Deshalb wurden „nur“ rund 40 % der Juden ermordet – in den Niederlanden 74–75 %.</p>`},
+ {t:1,afb:'Erläutern',q:'<b>Erläutern Sie</b>, warum in Belgien ein geringerer Anteil der Juden ermordet wurde als in den Niederlanden.',ctx:'In den Niederlanden wurden 74–75 % der jüdischen Bevölkerung ermordet, in Belgien deutlich weniger.',umfang:'ca. eine halbe Seite',
+  steps:['These: Nichtkooperation und Rettungsnetze senkten die Opferzahl.','Beispiel Behörden: Brüssel verteilt den Stern nicht (Gegenbeispiel Antwerpen).','Beispiel Untergrund: CDJ, Verstecke in Familien und Klöstern, gefälschte Papiere, Fluchthilfe (Noah).','Beispiel Widerstand: 20. Transport.','Schluss: Trotzdem wurden über 25.000 Menschen deportiert – Hilfe war nicht genug.'],
+  sol:()=>`<p>Ein wichtiger Grund ist die <b>bewusste Nichtkooperation</b> vieler belgischer Behörden: Die Brüsseler Bürgermeister weigerten sich z. B., den Judenstern zu verteilen (in Antwerpen half die Polizei dagegen bei Razzien). Dazu kamen starke <b>Rettungsorganisationen</b> wie das CDJ, das Tausende Kinder in Familien, Klöstern und Internaten versteckte und Papiere fälschte; andere Gruppen schmuggelten Kinder in die Schweiz – wie Noah Klieger. Der Überfall auf den <b>20. Transport</b> zeigt, dass es auch aktiven Widerstand gab. Trotzdem wurden über 25.000 Menschen deportiert.</p>`},
+ {t:2,afb:'Charakterisieren',q:'<b>Charakterisieren Sie</b> Noah Klieger auf der Grundlage des Buches „Noah“.',ctx:'Takis Würger erzählt in „Noah – Von einem, der überlebte“ das Leben Noah Kliegers: Fluchthelfer in Belgien, Häftling in Auschwitz, Crewmitglied der Exodus.',umfang:'ca. eine Seite',
+  steps:['Einleitung: Wer ist Noah (Herkunft, Buch, Autor)?','Eigenschaft 1 mit Situation: Mut – Kinder schmuggeln mit 13–16 Jahren.','Eigenschaft 2 mit Situation: List/Schlauheit – Boxstaffel, Kartoffeln stehlen, Sprachen.','Eigenschaft 3 mit Situation: Hoffnung/Optimismus – auch im Lager.','Innere Spannung: Sorge um die Eltern, Angst um das eigene Leben.','Werte und Überzeugungen: Familie, Freiheit, Zionismus, Erinnerung.','Fazit: Was macht ihn als Figur aus?'],
+  sol:()=>`<p>Noah (eigentlich Norbert) Klieger wird in Straßburg geboren und wächst in Antwerpen auf. Er ist <b>mutig</b>: Schon als Jugendlicher schmuggelt er jüdische Kinder in die Schweiz, obwohl er dabei selbst in Lebensgefahr ist. Er ist <b>schlau und listig</b>: In Auschwitz hebt er die Hand, als Boxer gesucht werden, obwohl er nie geboxt hat – die Extrasuppe rettet ihn; er findet Verbündete und spricht Deutsch und Französisch. Er bleibt <b>hoffnungsvoll und optimistisch</b>. Seine größte innere Spannung ist die <b>Sorge um seine Eltern</b> und die Frage, ob er selbst überlebt. Ihm sind <b>Respekt und Liebe zu den Eltern</b>, Freiheit und Zusammenhalt wichtig. Nach dem Krieg folgt er seiner <b>zionistischen Überzeugung</b> (Exodus 1947) und wird Zeitzeuge, damit niemand vergisst. Insgesamt ein unerschrockener, hilfsbereiter Überlebenskämpfer.</p>`},
+ {t:2,afb:'Beurteilen',q:'<b>Beurteilen Sie</b>, ob Noahs Handeln im Sinne der „guten Gottesleugnung“ von Rabbi Mosche Löb verstanden werden kann.',ctx:'Rabbi Mosche Löb: Wenn jemand Hilfe braucht, soll man ihn nicht auf Gott vertrösten, sondern handeln, als wäre da kein Gott und nur man selbst könnte helfen.',umfang:'ca. eine halbe bis eine Seite',
+  steps:['Mosche Löbs Aussage in eigenen Worten wiedergeben.','Noahs Handeln beschreiben (Fluchthilfe, Hilfe im Lager, Exodus).','Gemeinsamkeiten zeigen: handeln statt abwarten.','Grenzen: Es ist nicht klar, ob Noah religiös motiviert war; Überleben hing auch von Glück ab.','Eigenes, begründetes Urteil.'],
+  sol:()=>`<p>Mosche Löb fordert, Not nicht fromm zu verwalten, sondern <b>selbst zu helfen</b>. Noah tut genau das: Er wartet nicht auf Rettung, sondern schmuggelt Kinder, hilft im Lager Verbündeten und bringt nach dem Krieg Überlebende auf Schiffe nach Palästina. Insofern passt sein Handeln sehr gut zur „guten Gottesleugnung“. Einschränkung: Sein Handeln ist eher von Mut, Familie und Zionismus geprägt als von einer religiösen Begründung – und sein Überleben hing auch von Glück ab. <b>Urteil:</b> Noahs Handeln lässt sich gut als gelebte „gute Gottesleugnung“ deuten, auch wenn er sie nicht bewusst religiös begründet.</p>`},
+ {t:3,afb:'Erläutern',q:'<b>Erläutern Sie</b> das alttestamentlich-jüdische Gottesbild anhand von Ex 3 und Ex 20,2–4.',ctx:'Der Gott Israels unterscheidet sich deutlich von den Göttern der Nachbarvölker, die in Statuen verehrt wurden.',umfang:'ca. eine Seite',
+  steps:['Ex 3: Situation (Mose, Dornbusch, Auftrag zur Befreiung).','Gottesname JHWH erklären und deuten.','Die vier Gründe für Ex 3 als Schlüsseltext.','Ex 20: Präambel (Befreier, Gebote der Freiheit).','Fremdgötter- und Bilderverbot und ihr Sinn (Unverfügbarkeit, Ex 32).','Fazit: Gott ist nahe und zugleich frei.'],
+  sol:()=>`<p>In <b>Ex 3</b> beruft Gott Mose aus dem Dornbusch, um Israel aus der Sklaverei in Ägypten zu befreien. Er nennt seinen Namen <b>JHWH</b> – „Ich bin, der ich bin / Ich werde sein, der ich sein werde“: eine Zusage der Gegenwart, die zugleich rätselhaft bleibt. Gott ist <b>Gott eines ganzen Volkes</b> mit politischer Befreiungskraft, bindet sich an Israel als Gegenüber und ist <b>nicht ortsgebunden</b>. In <b>Ex 20,2</b> stellt er sich als Befreier vor; die Gebote sind <b>Gebote der Freiheit</b>. Das <b>Fremdgötterverbot</b> sichert die exklusive Beziehung, das <b>Bilderverbot</b> schützt Gottes <b>Freiheit und Unverfügbarkeit</b> – der Versuch mit dem goldenen Kalb (Ex 32) scheitert. Fazit: Gott ist nah und hilft, bleibt aber frei und größer als jedes Bild.</p>`},
+ {t:3,afb:'Darstellen',q:'<b>Stellen Sie</b> das Gottesbild des Alten Testaments in einem eigenen Schaubild <b>dar</b> und erläutern Sie es kurz.',ctx:'Im Unterricht entstanden eigene Darstellungen (z. B. von Nike) mit Gott in der Mitte und seinen Beziehungen zu Mose und zum Volk.',umfang:'Schaubild + kurze Erläuterung',
+  steps:['Gott in die Mitte, Eigenschaft „unverfügbar“ dazu.','Pfeil zu Mose: Werkzeug/Beauftragter.','Pfeil zum Volk: Befreiung, Liebe, Volk hat Priorität, nicht ortsgebunden.','Weitere Merkmale: Retter, Wundertäter, Befreier, eifersüchtig (keine anderen Götter).','Zwei bis drei Sätze Erläuterung.'],
+  sol:()=>`<p><b>Mitte:</b> Gott (JHWH) – unverfügbar, nicht ortsgebunden, kein Bild. <b>→ Mose:</b> beruft ihn als Werkzeug. <b>→ Volk Israel:</b> befreit es aus Ägypten (Retter, Wundertäter), führt es ins gelobte Land, liebt es, das Volk hat Priorität. <b>Volk → Gott:</b> Vertrauen, Gebote halten, keine anderen Götter, kein Bild. Erläuterung: Gott zeigt sich in seinem Handeln (Befreiung), bleibt aber frei – man kann ihn nicht besitzen.</p>`},
+ {t:4,afb:'Darstellen',q:'<b>Stellen Sie</b> das Verhältnis von Gott, Mensch und Welt nach Gen 1,1–2,4a in einem Schaubild <b>dar</b> und erläutern Sie die Beziehungen.',ctx:'Gen 1,27f.: „Gott schuf den Menschen als sein Bild … Seid fruchtbar und mehrt euch, füllt die Erde und macht sie euch untertan …“',umfang:'Schaubild + ca. eine halbe Seite',
+  steps:['Drei Symbole: Gott oben, Mensch und Welt darunter.','Gott → Welt: Schöpfung durch das Wort, „sehr gut“.','Gott ↔ Mensch: Ebenbild, freier Wille, Verantwortung; Mensch betet an (eher einseitig).','Mensch ↔ Welt: Heimat, Herrschaftsauftrag als Bewahrungsauftrag, Abhängigkeit.','Nähe und Distanz begründen.'],
+  sol:()=>`<p><b>Gott → Welt:</b> Die Erde ist Gottes Schöpfung, durch sein Wort geschaffen und „gut“. <b>Gott ↔ Mensch:</b> Der Mensch ist Gottes <b>Ebenbild</b> mit Vernunft und freiem Willen – deshalb trägt er Verantwortung; Gott ist für den Menschen Hoffnung, der Mensch betet ihn an (die Beziehung ist eher einseitig, Gott bleibt größer). <b>Mensch ↔ Welt:</b> Die Welt ist Heimat des Menschen; er soll sie wie ein guter König pflegen und schützen (<b>Herrschaftsauftrag = Bewahrungsauftrag</b>), ist aber als <b>Geschöpf</b> selbst von ihr abhängig (Essen, Schlaf).</p>`},
+ {t:4,afb:'Erklären',q:'<b>Erklären Sie</b> die Begriffe Herrschaftsauftrag, Ebenbildlichkeit, Verantwortung und Geschöpflichkeit und ihre Bedeutung für das Menschenbild.',ctx:'Gen 1,26–28 gilt als Grundlage des jüdisch-christlichen Menschenbildes, auf das sich Juden und Christen bis heute beziehen.',umfang:'ca. eine Seite',
+  steps:['Jeden Begriff mit Bibelstelle nennen.','Erklären, was er über den Menschen sagt.','Zusammenhang: Ebenbild → Würde → Verantwortung; Geschöpf → Grenzen.','Missverständnis „untertan machen“ klären (radah).','Bedeutung heute (z. B. Umweltschutz, Menschenwürde).'],
+  sol:()=>`<ul>${RE.BEGR.map(b=>`<li><b>${b[0]}:</b> ${b[1]}</li>`).join('')}</ul><p>Zusammen: Der Mensch hat eine <b>besondere Würde</b>, aber keine Allmacht – er ist Verwalter, nicht Besitzer der Welt. Heute begründet das z. B. Menschenwürde und Verantwortung für Umwelt und Klima.</p>`},
+ {t:5,afb:'Wiedergeben + Erläutern',q:'<b>Geben Sie</b> Moltmanns Glaubensweg <b>wieder</b> und <b>erläutern Sie</b> seine Vorstellung von Gott und Hoffnung.',ctx:'Interview „Glaubenswege“ mit dem Theologen Jürgen Moltmann (geb. 1926 in Hamburg).',umfang:'ca. eine Seite',
+  steps:['Herkunft: nicht religiöse Lehrerfamilie.','Schlüsselerlebnis 1943: Bombennacht, Freund stirbt, erster Schrei nach Gott.','Gefangenschaft: Depression, Bibel, Klagepsalmen, Jesu Schrei → Hoffnung.','Gottesbild: Gegenüber und Umgebung (Psalm 139).','Hoffnung: gerechte Welt möglich, Gott wartet auf uns, Zeugen statt Beweise, Gott im Zwischenmenschlichen.'],
+  sol:()=>`<p>Moltmann wuchs in einer nicht religiösen Familie auf. Im Juli 1943 überlebte er als Luftwaffenhelfer die Bombennacht in Hamburg, während sein Schulfreund neben ihm starb; zum ersten Mal schrie er: „Mein Gott, wo bist du?“. In der Kriegsgefangenschaft fand er über die <b>Klagepsalmen</b> und Jesu Schrei „Mein Gott, warum hast du mich verlassen?“ zu neuer <b>Hoffnung</b>: Einer hat dieselbe Verlassenheit erlebt. Gott ist für ihn ein <b>Doppelgefühl</b> aus Gegenüber im Gebet und tragender Umgebung (Psalm 139). Hoffnung heißt: Eine gerechte Welt ist möglich, <b>Gott wartet auf uns</b> und hofft auf das Gelingen seiner Geschöpfe. Beweise gibt es nicht, aber Zeugen (Bonhoeffer, King); Gott begegnet in <b>Liebe und Gerechtigkeit</b> zwischen Menschen.</p>`},
+ {t:5,afb:'Stellung nehmen',q:'„Wenn Gott gut und allmächtig wäre, gäbe es kein Leid.“ <b>Nehmen Sie</b> zu dieser Aussage <b>Stellung</b>.',ctx:'Die Frage stellt sich besonders angesichts von Auschwitz – und auch Noah Klieger fragt sich in seiner Zelle, ob er sie jemals lebend verlässt.',umfang:'ca. eine bis eineinhalb Seiten',
+  steps:['Einleitung: Theodizee-Frage erklären (Dreieck allmächtig – gütig – Leid).','Pro (Aussage stimmt): Atheismus, Unschuldige leiden, Auschwitz, Naturleid.','Contra: freier Wille, mitleidender Gott (Moltmann), Gott verzichtet auf Allmacht (Jonas), Klage als Glaubensform.','Jeweils Grenzen der Antworten nennen.','Eigenes Urteil mit Begründung, gern mit Mosche Löb (Handeln).'],
+  sol:()=>`<p><b>Einleitung:</b> Die Aussage formuliert die Theodizee-Frage: Allmacht, Güte und Leid scheinen nicht zusammenzupassen. <b>Für die Aussage</b> spricht, dass unschuldige Menschen leiden (Kinder, Opfer von Auschwitz) und Naturkatastrophen niemandem nützen; Büchner nennt das Leid den „Fels des Atheismus“. <b>Dagegen:</b> Viel Leid kommt aus dem <b>freien Willen</b> der Menschen – Gott müsste die Freiheit abschaffen, um es zu verhindern. Hans Jonas meint, Gott habe auf Allmacht <b>verzichtet</b>. Moltmann sieht einen <b>mitleidenden Gott</b>, der im Leid an der Seite der Menschen ist; die Klage („Mein Gott, warum …?“) gehört zum Glauben. Grenzen: Naturleid bleibt unerklärt, ein machtloser Gott wirft neue Fragen auf. <b>Urteil (Beispiel):</b> Die Aussage ist logisch stark, aber sie erfasst nicht, wie Glaubende mit Leid leben. Ich halte die Klage und die Hoffnung (Moltmann) zusammen mit dem Auftrag, selbst zu helfen (Mosche Löb), für die überzeugendste Antwort – eine vollständige Lösung gibt es nicht.</p>`}];
+ RE.ORDERS=[
+ {t:1,title:'Ordne die Stufen der Verfolgung in Belgien.',parts:['Besetzung Belgiens im Mai 1940','Registrierung und Stempel im Ausweis','Berufsverbote und Enteignung','Zwangsvereinigung AJB','Judenstern ab Juni 1942','Sammellager Mechelen und Deportation nach Auschwitz']},
+ {t:2,title:'Ordne Noahs Lebensweg.',parts:['Geburt in Straßburg, Jugend in Antwerpen','Fluchthelfer für jüdische Kinder','Verhaftung mit 16 Jahren','Sammellager Mechelen','Auschwitz: Boxstaffel und Monowitz','Todesmärsche und Befreiung','Exodus 1947','Journalist und Zeitzeuge in Israel']},
+ {t:4,title:'Ordne die Schöpfungstage (Gen 1).',parts:RE.TAGE.map(t=>t[0]+': '+t[1])},
+ {t:5,title:'Baue eine Stellungnahme zur Theodizee.',parts:['Theodizee-Frage erklären','Argumente für die Aussage (Leid widerlegt Gott)','Gegenargumente (freier Wille, mitleidender Gott)','Grenzen der Antworten','Eigenes begründetes Urteil']}];
+ const cardQ=t=>{ const c=pick(RE.CARDS.filter(x=>x[2]===t)); return {t,q:'Was bedeutet „'+c[0]+'“?',o:opts4(c[1],RE.CARDS.map(x=>x[1])),a:0,e:c[0]+': '+c[1]}; };
+ const evQ=t=>{ const e=pick(RE.EV.filter(x=>x[2]===t)); return {t,q:'Wann? '+e[1],o:opts4(e[0],RE.EV.filter(x=>x[2]===t).map(x=>x[0])),a:0,e:e[0]+': '+e[1]}; };
+ RE.GEN={
+ 1:[evQ.bind(null,1),()=>{ const x=pick(RE.BEL), o=['Verfolgung','Widerstand / Hilfe']; return {t:1,q:'Verfolgung oder Hilfe? '+x[0],o,a:o.indexOf(x[1]),e:x[0]+' → '+x[1]+'.'}; },cardQ.bind(null,1)],
+ 2:[evQ.bind(null,2),()=>{ const s=pick(RE.STECK); return {t:2,q:'Steckbrief Noah – was gehört zu „'+s[0]+'“?',o:opts4(s[1],RE.STECK.map(x=>x[1])),a:0,e:s[0]+': '+s[1]}; },cardQ.bind(null,2)],
+ 3:[()=>{ const x=pick(RE.BILD), o=['passt','passt nicht']; return {t:3,q:'Passt das zum alttestamentlich-jüdischen Gottesbild? '+x[0],o,a:o.indexOf(x[1]),e:x[1]==='passt'?'Ja.':'Nein – das widerspricht Ex 3 / Ex 20.'}; },cardQ.bind(null,3)],
+ 4:[()=>{ const d=pick(RE.TAGE); return {t:4,q:'Was wird am '+d[0]+' erschaffen?',o:opts4(d[1],RE.TAGE.map(x=>x[1])),a:0,e:d[0]+': '+d[1]+'.'}; },()=>{ const b=pick(RE.BEGR); return {t:4,q:'Welcher Begriff passt? '+b[1].replace(/^Gen 1,2[78]: /,''),o:RE.BEGR.map(x=>x[0]),a:RE.BEGR.indexOf(b),e:b[0]+'.'}; },cardQ.bind(null,4)],
+ 5:[()=>{ const x=pick(RE.THEO); return {t:5,q:'Welcher Antwortversuch auf das Leid ist das? '+x[0],o:opts4(x[1],RE.THEO_KAT),a:0,e:x[1]+'.'}; },cardQ.bind(null,5)]};
+ RE.MATCH_KINDS={
+  begriffe:{label:'Begriffe',topic:3,make:()=>shuffle(RE.CARDS.filter(c=>c[1].length<110)).slice(0,5).map(c=>({k:c[0],a:c[0],b:`<span style="font-size:.82rem;line-height:1.3">${c[1]}</span>`,t:c[2]}))},
+  belgien:{label:'Belgien 1940–44',topic:1,make:()=>shuffle(RE.EV.filter(e=>e[2]===1)).slice(0,5).map(e=>({k:e[0],a:e[0],b:`<span style="font-size:.8rem;line-height:1.3">${e[1]}</span>`,t:1}))},
+  noah:{label:'Noahs Leben',topic:2,make:()=>shuffle(RE.EV.filter(e=>e[2]===2)).slice(0,5).map(e=>({k:e[0],a:e[0],b:`<span style="font-size:.8rem;line-height:1.3">${e[1]}</span>`,t:2}))},
+  schoepfung:{label:'Schöpfungstage',topic:4,make:()=>shuffle(RE.TAGE).slice(0,5).map(d=>({k:d[0],a:d[0],b:`<span style="font-size:.85rem">${d[1]}</span>`,t:4}))},
+  theodizee:{label:'Antworten auf Leid',topic:5,make:()=>shuffle(RE.THEO).slice(0,4).map(x=>({k:x[1],a:`<span style="font-size:.85rem">${x[1]}</span>`,b:`<span style="font-size:.8rem;line-height:1.3">${x[0]}</span>`,t:5}))}};
+ const YT='yt:';
+ RE.VIDEOS={
+ 1:[['YouTube','Holocaust in Belgien – Kazerne Dossin',YT+'Kazerne Dossin Mechelen Holocaust Belgien'],['YouTube','Der Überfall auf den 20. Transport',YT+'20. Transport Mechelen Überfall 1943']],
+ 2:[['YouTube','Noah Klieger – Zeitzeuge',YT+'Noah Klieger Zeitzeuge Auschwitz Boxer'],['YouTube','Takis Würger über „Noah“',YT+'Takis Würger Noah Buch Interview']],
+ 3:[['YouTube','Mose und der brennende Dornbusch',YT+'Mose Dornbusch Exodus 3 erklärt'],['YouTube','Zehn Gebote und Bilderverbot',YT+'Zehn Gebote Bilderverbot erklärt Religion']],
+ 4:[['YouTube','Schöpfungserzählung Genesis 1',YT+'Schöpfungsbericht Genesis 1 erklärt Religionsunterricht'],['YouTube','Herrschaftsauftrag und Ebenbildlichkeit',YT+'Gottebenbildlichkeit Herrschaftsauftrag erklärt']],
+ 5:[['YouTube','Theodizee einfach erklärt',YT+'Theodizee einfach erklärt'],['YouTube','Jürgen Moltmann: Hoffnung',YT+'Jürgen Moltmann Theologie der Hoffnung']]};
+ RE.PLAN=[
+ {when:'Di 1.12.',sub:'heute · 45 Min',topics:[1,2],extra:'Belgien und Noah (Steckbrief abdecken und abfragen)'},
+ {when:'Mi 2.12.',sub:'45 Min',topics:[3,4],extra:'Gottesbild und Genesis 1 (Schaubild zeichnen)'},
+ {when:'Do 3.12.',sub:'60 Min',topics:[5],extra:'<a class="pill" href="#aufgaben">Aufgaben: Charakterisierung und Stellungnahme</a><a class="pill" href="#klausur">Probeklausur</a>'},
+ {when:'Fr 4.12.',sub:'morgens · 15 Min',topics:[],extra:'<a class="pill" href="#spick">Spickzettel lesen</a>'}];
+ RE.BOT_SUGGEST=['Wie erging es Juden in Belgien in der NS-Zeit?','Charakterisiere Noah Klieger','Was bedeutet das Bilderverbot?','Hilf mir bei einer Stellungnahme zur Theodizee'];
+ RE.SPICK=[
+  ['Belgien 1940–44',['Mai 1940 Besetzung · Militärverwaltung · ca. 65–70 Tsd. Juden, meist ohne belgischen Pass','Registrierung → Berufsverbote/Enteignung → AJB → Stern (Juni 1942)','Kaserne Dossin Mechelen · 4.8.1942–Juli 1944 · 28 Züge · >25.000 nach Auschwitz','Hilfe: Brüssel verweigert Sternverteilung · CDJ versteckt Kinder · 19.4.1943 20. Transport gestoppt','Ca. 40 % ermordet vs. Niederlande 74–75 % → Nichtkooperation + Rettungsnetze']],
+  ['Noah Klieger',['Buch „Noah – Von einem, der überlebte“ (Takis Würger, 2021)','Straßburg → Antwerpen · ab 13 Fluchthelfer (Kinder in die Schweiz) · falscher Name/Papiere','Mit 16 verhaftet → Mechelen → Auschwitz · „Boxer“ für Extrasuppe · Monowitz','Todesmärsche, Befreiung, Eltern wiedergefunden · Exodus 1947 · Journalist, Zeitzeuge','Charakter: ruhig, mutig, schlau, hoffnungsvoll, hilfsbereit · Konflikt: Sorge um Eltern · Werte: Familie, Freiheit, Erinnerung, Zionismus']],
+  ['Gottesbild AT',['3 Probleme: Gibt es Gott? Welcher? Kann man über ihn reden? → von Gott erzählen, nicht über ihn','Ex 3: Dornbusch, JHWH „Ich bin, der ich bin / werde sein“ · Volksgott, Befreier, nicht ortsgebunden, unverfügbar','Ex 20,2 Präambel → Gebote der Freiheit · V. 3 keine anderen Götter · V. 4 Bilderverbot','Bilderverbot = Gottes Freiheit schützen · Ex 32 goldenes Kalb scheitert · Zusage ohne Garantie']],
+  ['Genesis 1',['ca. 520 v. Chr. · Schöpfung durch das Wort · 6 Tage + Sabbat · „sehr gut“','Herrschaftsauftrag (1,28, radah = Fürsorge) · Ebenbild (1,27, Würde, Vernunft)','Verantwortung (Schöpfung anvertraut, freier Wille) · Geschöpflichkeit (abhängig, sterblich)','Schaubild: Gott → Welt (Schöpfung) · Gott ↔ Mensch (Hoffnung, eher einseitig) · Mensch ↔ Welt (Heimat, Bewahren, Abhängigkeit)']],
+  ['Gott und Leid',['Theodizee (Leibniz): allmächtig + gütig + Leid?','Antworten: freier Wille · Strafe (Hiob widerspricht) · Prüfung · Jonas: Verzicht auf Allmacht · Moltmann: mitleidender Gott · Unbegreiflichkeit · Klage · Atheismus (Büchner)','Moltmann: 1943 Hamburg „Mein Gott, wo bist du?“ · Gefangenschaft, Klagepsalmen, Jesu Schrei → Hoffnung · Gott = Gegenüber + Umgebung (Ps 139)','Mosche Löb: Hilf, als gäbe es keinen Gott · Theißen: Bibel, Tradition, Erfahrung, Vernunft']]];
+})();
+/* ---------- Widgets Reli ---------- */
+function reBox(root){ const d=document.createElement('div'); d.style.marginTop='16px'; root.appendChild(d); return d; }
+W.re_bel=root=>{ root.appendChild(renderOrder(RE.ORDERS[0],()=>{})); const b=reBox(root); b.innerHTML='<p class="muted" style="font-size:.9rem">Verfolgung oder Hilfe?</p><div></div>'; geSort(b.lastElementChild,RE.BEL,['Verfolgung','Widerstand / Hilfe'],'Verfolgung oder Hilfe?'); };
+W.re_noah=root=>{ geSteck(root,RE.STECK,'Steckbrief Noah Klieger.'); const b=reBox(root); b.appendChild(renderOrder(RE.ORDERS[1],()=>{})); };
+W.re_gott=root=>{ geSort(root,RE.BILD,['passt','passt nicht'],'Passt das zum alttestamentlich-jüdischen Gottesbild?'); };
+W.re_gen=root=>{ geSteck(root,RE.BEGR,'Die vier theologischen Begriffe.'); const b=reBox(root); b.appendChild(renderOrder(RE.ORDERS[2],()=>{})); };
+W.re_leid=root=>{ geSort(root,RE.THEO,RE.THEO_KAT,'Welcher Antwortversuch auf das Leid ist das?'); const b=reBox(root); b.appendChild(renderOrder(RE.ORDERS[3],()=>{})); };
 
 const EXAM=new Date('2026-11-10T11:30:00+01:00');
 const PLAN=[
@@ -3867,7 +4173,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.15';
+const APP_VERSION='5.16';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
@@ -4090,6 +4396,7 @@ const SHOP=[
  ...[['petri',120],['pille',150],['spritze',180],['wurm',200],['bakterie',250],['familie',300],['mikroskop',400],['dna',800]].map(([id,p])=>({id:'e_'+id,kind:'emote',key:id,price:p,label:EMOTE[id],fach:'bio'})),
  ...[['fadenwurm',250],['virus',400],['doktor',700],['genetikerin',1000]].map(([id,p])=>({id:'a_'+id,kind:'avatar',key:id,price:p,label:AVATAR[id],fach:'bio'})),
  ...[['Primer-Profi',250],['Gel-Leser',300],['Plasmid-Bastler',350],['Ligase-Kleber',400],['Dicer-Schnipsler',450],['Stammbaum-Detektiv',500],['Konduktoren-Kenner',600],['Taq-Thermostat',700],['Klon-Meister',900],['Gentechnik-Genie',1200],['Nobelpreisträger',2000]].map(([t,p])=>({id:'t_'+t,kind:'title',key:t,price:p,label:t,fach:'bio'})),
+ ...[['Dornbusch-Deuter',250],['Steckbrief-Profi',300],['Schöpfungs-Kenner',350],['Bilderverbots-Wächter',400],['Ebenbild',450],['Hoffnungsträger',600],['Theodizee-Denker',800],['Mosche-Löb-Schüler',1000],['Religions-Legende',2000]].map(([t,p])=>({id:'t_'+t,kind:'title',key:t,price:p,label:t,fach:'reli'})),
  ...[['globus',120],['koffer',150],['mikro',180],['pass',200],['euro',250],['bruecke',300],['taube',400],['eu',800]].map(([id,p])=>({id:'e_'+id,kind:'emote',key:id,price:p,label:EMOTE[id],fach:'powi'})),
  ...[['dolmetscher',250],['lobbyist',400],['diplomat',700],['kommissarin',1000]].map(([id,p])=>({id:'a_'+id,kind:'avatar',key:id,price:p,label:AVATAR[id],fach:'powi'})),
  ...[['Europa-Einsteiger',250],['Vertrags-Kenner',300],['Organe-Profi',350],['Spill-over-Fan',400],['Binnenmarkt-Profi',450],['Subsidiaritäts-Hüter',500],['Trilog-Taktiker',600],['Leitbild-Denker',700],['Kommissionsmitglied',900],['Ratspräsident',1200],['Vater Europas',2000]].map(([t,p])=>({id:'t_'+t,kind:'title',key:t,price:p,label:t,fach:'powi'})),
@@ -4606,7 +4913,7 @@ function initBot(){ drawChat();
 
 function wrongQs(){ const w=S.wrong||{}; return QUESTIONS.filter(q=>w[q.q]); }
 function viewSpick(){
-  if(FACH.id!=='chemie'){ const SP=({deutsch:DE,geschichte:GE,powi:PW,bio:BI})[FACH.id].SPICK; app.innerHTML=`<div class="topbar"><a class="back" href="#start" style="text-decoration:none">← Plan</a><span class="eyebrow">${FACH.spickWhen}</span></div><header><h1>Spickzettel</h1><p class="muted" style="margin:.3em 0 0">Alles Wichtige auf einen Blick. Vorher einmal durchlesen.</p></header>`+SP.map(([h,items],i)=>`<section class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:1.1rem">${i+1} · ${h}</h2><a href="#thema-${i+1}" class="muted mono" style="font-size:.8rem">${i<TOPICS.length?'Thema →':''}</a></div><ul style="margin-bottom:0">${items.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join(''); return; }
+  if(FACH.id!=='chemie'){ const SP=({deutsch:DE,geschichte:GE,powi:PW,bio:BI,reli:RE})[FACH.id].SPICK; app.innerHTML=`<div class="topbar"><a class="back" href="#start" style="text-decoration:none">← Plan</a><span class="eyebrow">${FACH.spickWhen}</span></div><header><h1>Spickzettel</h1><p class="muted" style="margin:.3em 0 0">Alles Wichtige auf einen Blick. Vorher einmal durchlesen.</p></header>`+SP.map(([h,items],i)=>`<section class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:1.1rem">${i+1} · ${h}</h2><a href="#thema-${i+1}" class="muted mono" style="font-size:.8rem">${i<TOPICS.length?'Thema →':''}</a></div><ul style="margin-bottom:0">${items.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join(''); return; }
   const B=(t,items)=>`<section class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:1.1rem">${t.id} · ${t.title}</h2><a href="#thema-${t.id}" class="muted mono" style="font-size:.8rem">Thema →</a></div><ul style="margin-bottom:0">${items.map(i=>`<li>${i}</li>`).join('')}</ul></section>`;
   const T=TOPICS;
   app.innerHTML=`<div class="topbar"><a class="back" href="#start" style="text-decoration:none">← Plan</a><span class="eyebrow">Dienstag früh</span></div>
@@ -4852,7 +5159,14 @@ const FACHER={
   examIntro:'15 Fragen aus allen 8 Themen: je eine Frage pro Thema und sieben zusätzliche, die jedes Mal neu erzeugt werden. Gelbilder, Stammbäume und Rechnungen übst du zusätzlich in den Themen und bei den Aufgaben.',
   examTips:'<li><b>Erläutern</b> heißt: jeden Schritt mit Fachbegriff <b>und</b> „weil …“ – sonst ist es nur Beschreiben (z. B. Insulin: cDNA, <b>weil</b> Bakterien keine Introns entfernen können).</li><li><b>Stammbaum:</b> erst dominant/rezessiv, dann autosomal/X – jeden Ausschluss mit Personennummern belegen.</li><li><b>Wahrscheinlichkeiten:</b> Rechenweg zeigen, an die 2/3-Regel denken, unabhängige Ereignisse multiplizieren.</li><li><b>Gelbild:</b> Marker nutzen, Mutterbanden beim Kind abhaken, dann begründet schlussfolgern.</li><li>Fallen: DNA wandert zur <b>Anode (+)</b>; kleine Fragmente laufen weiter; weiß = Insert; RNAi verändert die DNA nicht.</li>',
   ops:'<li><b>Nennen</b>: ohne Erläuterung aufzählen</li><li><b>Beschreiben</b>: strukturiert und fachsprachlich wiedergeben</li><li><b>Skizzieren / Zeichnen</b>: Schema mit Beschriftung</li><li><b>Erläutern</b>: veranschaulichen und mit zusätzlichen Informationen verständlich machen</li><li><b>Auswerten</b>: Daten (z. B. Gelbild) in Zusammenhang stellen und Schlüsse ziehen</li><li><b>Bestimmen / Berechnen</b>: Lösungsweg zeigen, Ergebnis angeben (z. B. Genotypen)</li><li><b>Erklären</b>: auf Ursachen und Zusammenhänge zurückführen</li><li><b>Analysieren</b>: Material untersuchen, Beziehungen darstellen (z. B. Stammbaum)</li><li><b>Begründen</b>: auf Regeln und Kausalität zurückführen</li><li><b>Beurteilen / Bewerten</b>: begründete Einschätzung (Bewerten: mit Werten und eigener Position)</li>',
-  trMatch:t=>({1:'begriffe',2:'bakterium',3:'begriffe',4:pick(['enzyme','begriffe']),5:'begriffe',6:'enzyme',7:'erbgaenge',8:'krankheiten'})[t]||null}};
+  trMatch:t=>({1:'begriffe',2:'bakterium',3:'begriffe',4:pick(['enzyme','begriffe']),5:'begriffe',6:'enzyme',7:'erbgaenge',8:'krankheiten'})[t]||null},
+ reli:{id:'reli',name:'Religion',emoji:'🕊️',sub:'Gott, Mensch und Leid · Klausur Fr 4.12.',eyebrow:'Religion 12 · Freie Waldorfschule',title:'Gott, Mensch und Leid',exam:'2026-12-04T08:00:00+01:00',examLabel:'Fr 4.12.26',
+  planIntro:'So schaffst du alle 5 Themen vom Klausurzettel bis Freitag, 4.12. Ein Thema gilt als gelernt, wenn du im Check am Ende mindestens 4 von 5 richtig hast.',
+  botDesc:'Erklärt dir die Judenverfolgung in Belgien, Noah Klieger, das alttestamentliche Gottesbild, Genesis 1 und die Frage nach Gott und Leid, hilft bei Charakterisierung und Stellungnahme und erstellt dir Karteikarten',botPh:'Frag einfach, z. B. Was bedeutet das Bilderverbot?',matchLink:'Zuordnen-Spiel: Begriffe, Belgien, Noahs Leben, Schöpfungstage, Antworten auf Leid',spickWhen:'Freitag früh',
+  examIntro:'11 Fragen aus allen 5 Themen: je eine Frage pro Thema und sechs zusätzliche, die jedes Mal neu erzeugt werden. Charakterisierung, Schaubild und Stellungnahme übst du bei den Aufgaben.',
+  examTips:'<li><b>Charakterisieren</b>: Eigenschaft → Situation aus dem Buch → was sie über Noah zeigt.</li><li><b>Darstellen (Schaubild)</b>: Gott, Mensch, Welt als Symbole, jede Beziehung beschriften, Nähe/Distanz begründen.</li><li><b>Erläutern</b>: Bibelstelle nennen (Ex 3, Ex 20,2–4, Gen 1,27f.) und mit „weil“ erklären.</li><li><b>Stellung nehmen</b>: Frage erklären → Pro → Contra → Grenzen → eigenes begründetes Urteil.</li><li>Fallen: „untertan machen“ heißt nicht ausbeuten; Bilderverbot betrifft keine Sprachbilder; Belgien ≠ Niederlande (ca. 40 % vs. 74–75 %).</li>',
+  ops:'<li><b>Nennen</b>: ohne Erklärung aufzählen</li><li><b>Beschreiben / Wiedergeben</b>: Inhalt geordnet in eigenen Worten</li><li><b>Darstellen</b>: Zusammenhang strukturiert zeigen, z. B. als Schaubild</li><li><b>Charakterisieren</b>: Eigenschaften einer Person mit Belegen herausarbeiten</li><li><b>Erklären</b>: Ursachen und Zusammenhänge verständlich machen</li><li><b>Erläutern</b>: erklären und mit Beispielen oder Bibelstellen veranschaulichen</li><li><b>Vergleichen</b>: Gemeinsamkeiten und Unterschiede</li><li><b>Beurteilen</b>: Sachurteil mit Kriterien</li><li><b>Stellung nehmen / Erörtern</b>: Pro und Contra abwägen, eigenes begründetes Urteil</li>',
+  trMatch:t=>({1:'belgien',2:'noah',3:'begriffe',4:'schoepfung',5:'theodizee'})[t]||null}};
 // Fächer verschwinden 2 Tage nach ihrer Klausur aus der Auswahl (Inhalte und Fortschritt bleiben im Code und im Spielstand)
 const FACH_GRACE=2*864e5;
 const fachActive=f=>!!f&&Date.now()<new Date(f.exam).getTime()+FACH_GRACE;
@@ -4869,7 +5183,7 @@ function replaceArr(a,b){ a.splice(0,a.length,...b); }
 function replaceObj(o,b){ Object.keys(o).forEach(k=>delete o[k]); Object.assign(o,b); }
 function applyFachData(id){
   if(!CHEM_SNAP) CHEM_SNAP={TOPICS:TOPICS.slice(),QUESTIONS:QUESTIONS.slice(),TF:TF.slice(),CARDS:CARDS.slice(),TASKS:TASKS.slice(),ORDERS:ORDERS.slice(),GEN:Object.assign({},GEN),MATCH_KINDS:Object.assign({},MATCH_KINDS),VIDEOS:Object.assign({},VIDEOS),PLAN:PLAN.slice(),BOT_SUGGEST:BOT_SUGGEST.slice()};
-  const D=id==='deutsch'?DE:id==='geschichte'?GE:id==='powi'?PW:id==='bio'?BI:CHEM_SNAP;
+  const D=id==='deutsch'?DE:id==='geschichte'?GE:id==='powi'?PW:id==='bio'?BI:id==='reli'?RE:CHEM_SNAP;
   ['TOPICS','QUESTIONS','TF','CARDS','TASKS','ORDERS','PLAN','BOT_SUGGEST'].forEach(k=>replaceArr({TOPICS,QUESTIONS,TF,CARDS,TASKS,ORDERS,PLAN,BOT_SUGGEST}[k],D[k]));
   replaceObj(GEN,D.GEN); replaceObj(MATCH_KINDS,D.MATCH_KINDS); replaceObj(VIDEOS,D.VIDEOS);
   FACH=FACHER[id]; EXAM.setTime(new Date(FACH.exam).getTime());
