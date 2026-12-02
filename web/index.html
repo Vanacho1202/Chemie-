@@ -4097,7 +4097,14 @@ function trWeights(){ const w={}; const wrong=S.wrong||{}; const st=S.trs||{};
     w[t]=1 + (S.done[t]?0:1) + 3*(1-rate) + QUESTIONS.filter(q=>q.t===t&&wrong[q.q]).length*0.7; }
   return w; }
 function trPickTopic(){ if(tr.topic) return tr.topic; const w=trWeights(); let sum=0; for(const t in w) sum+=w[t]; let x=Math.random()*sum; for(const t in w){ x-=w[t]; if(x<=0) return +t; } return TOPICS[TOPICS.length-1].id; }
-function trNext(){ const t=trPickTopic(); const r=Math.random();
+let trRecent=[];
+function trKey(x){ return x.order?'o:'+x.order.title:x.match?'m:'+x.match:(x.q||'')+'|'+((x.o||[])[x.a]||''); }
+function trNext(){ const pool=Math.max(8,Math.min(60,Math.round((QUESTIONS.length+TF.length+CARDS.length)*0.6)));
+  let best=null;
+  let bi=1e9; for(let k=0;k<30;k++){ const c=trNext1(); const i=trRecent.lastIndexOf(trKey(c)); if(i<0){ best=c; break; } if(i<bi){ bi=i; best=c; } }
+  trRecent.push(trKey(best)); while(trRecent.length>pool) trRecent.shift();
+  return best; }
+function trNext1(){ const t=trPickTopic(); const r=Math.random();
   if(r<0.12){ const os=ORDERS.filter(o=>o.t===t); if(os.length) return {order:pick(os)}; }
   if(r<0.20){ const mk=FACH.trMatch(t); if(mk&&MATCH_KINDS[mk]) return {match:mk}; }
   if(r<0.62) return genQ(t);
@@ -4173,7 +4180,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.16';
+const APP_VERSION='5.17';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
