@@ -3726,7 +3726,7 @@ W.bi_ins=root=>{ geSteck(root,[['Problem','Das menschliche Gen hat Introns, Bakt
 W.bi_rnai=root=>{ root.appendChild(renderOrder(BI.ORDERS[3],()=>{})); const b=biBox(root); b.innerHTML='<p class="muted" style="font-size:.9rem">siRNA, miRNA oder beide?</p><div></div>'; geSort(b.lastElementChild,BI.SM,['siRNA','miRNA','beide'],'siRNA, miRNA oder beide?'); };
 W.bi_stamm=root=>{ biStamm(root); };
 W.bi_ws=root=>{ biPunnett(root); const b=biBox(root); b.innerHTML='<p class="muted" style="font-size:.9rem">Und jetzt üben: Wie hoch ist die Wahrscheinlichkeit?</p><div></div>'; geSort(b.lastElementChild,BI.WS.map(w=>[w[0],w[1]]),['0 %','25 %','50 %','100 %','2/3','1/100','1/2500'],'Wie hoch ist die Wahrscheinlichkeit?'); };
-/* ================= Fach Religion 12: Klausurthemen laut Zettel (Belgien, Noah Klieger, AT-Gottesbild, Gen 1, Gott und Leid) ================= */
+/* ================= Fach Religion 12: Klausur 16.12. (Belgien, Noah Klieger mit innerem Monolog, Schaubild Gott – Welt – Mensch) ================= */
 const RE={};
 RE.EV=[
  ['Mai 1940','Deutschland besetzt Belgien; eine deutsche Militärverwaltung regiert das Land.',1],
@@ -4024,13 +4024,154 @@ RE.BEL=[
   ['Gottesbild AT',['3 Probleme: Gibt es Gott? Welcher? Kann man über ihn reden? → von Gott erzählen, nicht über ihn','Ex 3: Dornbusch, JHWH „Ich bin, der ich bin / werde sein“ · Volksgott, Befreier, nicht ortsgebunden, unverfügbar','Ex 20,2 Präambel → Gebote der Freiheit · V. 3 keine anderen Götter · V. 4 Bilderverbot','Bilderverbot = Gottes Freiheit schützen · Ex 32 goldenes Kalb scheitert · Zusage ohne Garantie']],
   ['Genesis 1',['ca. 520 v. Chr. · Schöpfung durch das Wort · 6 Tage + Sabbat · „sehr gut“','Herrschaftsauftrag (1,28, radah = Fürsorge) · Ebenbild (1,27, Würde, Vernunft)','Verantwortung (Schöpfung anvertraut, freier Wille) · Geschöpflichkeit (abhängig, sterblich)','Schaubild: Gott → Welt (Schöpfung) · Gott ↔ Mensch (Hoffnung, eher einseitig) · Mensch ↔ Welt (Heimat, Bewahren, Abhängigkeit)']],
   ['Gott und Leid',['Theodizee (Leibniz): allmächtig + gütig + Leid?','Antworten: freier Wille · Strafe (Hiob widerspricht) · Prüfung · Jonas: Verzicht auf Allmacht · Moltmann: mitleidender Gott · Unbegreiflichkeit · Klage · Atheismus (Büchner)','Moltmann: 1943 Hamburg „Mein Gott, wo bist du?“ · Gefangenschaft, Klagepsalmen, Jesu Schrei → Hoffnung · Gott = Gegenüber + Umgebung (Ps 139)','Mosche Löb: Hilf, als gäbe es keinen Gott · Theißen: Bibel, Tradition, Erfahrung, Vernunft']]];
+ /* ---- Neuer Zuschnitt (Klausur 16.12.): nur Belgien, Noah Klieger (innerer Monolog), Schaubild Gott – Welt – Mensch ---- */
+ const MAP={1:1,2:2,4:3};
+ const keep=t=>t in MAP;
+ RE.TOPICS=RE.TOPICS.filter(x=>keep(x.id)).map(x=>Object.assign(x,{id:MAP[x.id]}));
+ RE.QUESTIONS=RE.QUESTIONS.filter(q=>keep(q.t)).map(q=>Object.assign(q,{t:MAP[q.t]}));
+ RE.TF=RE.TF.filter(x=>keep(x[0])).map(x=>[MAP[x[0]],x[1],x[2],x[3]]);
+ RE.CARDS=RE.CARDS.filter(x=>keep(x[2])).map(x=>[x[0],x[1],MAP[x[2]]]);
+ RE.TASKS=RE.TASKS.filter(x=>keep(x.t)&&!/Mosche/.test(x.q)).map(x=>Object.assign(x,{t:MAP[x.t]}));
+ RE.ORDERS=RE.ORDERS.filter(x=>keep(x.t)).map(x=>Object.assign(x,{t:MAP[x.t]}));
+ const G={}; for(const k in RE.GEN) if(keep(k)) G[MAP[k]]=(k==4?RE.GEN[k].slice(0,-1):RE.GEN[k]).map(f=>()=>{ const q=f(); q.t=MAP[k]; return q; }); G[3].push(cardQ.bind(null,3)); RE.GEN=G;
+ const V={}; for(const k in RE.VIDEOS) if(keep(k)) V[MAP[k]]=RE.VIDEOS[k]; RE.VIDEOS=V;
+ RE.MATCH_KINDS={belgien:RE.MATCH_KINDS.belgien,noah:RE.MATCH_KINDS.noah,schoepfung:Object.assign(RE.MATCH_KINDS.schoepfung,{topic:3})};
+ RE.SPICK=RE.SPICK.filter(x=>['Belgien 1940–44','Noah Klieger','Genesis 1'].includes(x[0]));
+ /* Innerer Monolog */
+ RE.MONO=[
+  ['Ich-Form und Präsens („Ich sitze hier …“)','gehört rein'],
+  ['Gedanken direkt, ohne „dachte er“ oder „sagte er“','gehört rein'],
+  ['Fragen, Ausrufe, Zweifel („Was, wenn sie Vater auch haben?“)','gehört rein'],
+  ['Unvollständige Sätze, Gedankensprünge, Gedankenstriche …','gehört rein'],
+  ['Gefühle zeigen: Angst, Wut, Hoffnung, Sehnsucht','gehört rein'],
+  ['Erinnerungen und Pläne der Figur','gehört rein'],
+  ['Konkrete Details aus der Textstelle (Ort, Personen, Geräusche)','gehört rein'],
+  ['Sprache und Wissen passen zu Noah in genau diesem Moment','gehört rein'],
+  ['Er-Form und Präteritum („Noah saß in der Zelle“)','gehört nicht rein'],
+  ['Die Handlung einfach nacherzählen','gehört nicht rein'],
+  ['Wissen, das Noah noch nicht haben kann („Ich werde ja überleben“)','gehört nicht rein'],
+  ['Dialoge mit anderen Figuren','gehört nicht rein'],
+  ['Moderne Jugendsprache („Digga, voll cringe“)','gehört nicht rein'],
+  ['Eigene Meinung des Schreibers über Noah','gehört nicht rein']];
+ RE.SZENEN=[
+  ['In der Zelle nach der Verhaftung (Brüssel, 1942)','Angst um die Eltern, Frage ob er die Zelle lebend verlässt, Stolz auf die Rettungsarbeit, Wut auf die Gestapo, Hoffnung'],
+  ['Im Sammellager Mechelen vor dem Transport','Ungewissheit über das Ziel, Gerüchte über den Osten, Menschenmenge, Kinder, Entschluss stark zu bleiben'],
+  ['Ankunft in Auschwitz: „Wer ist Boxer?“','Schreck, Hunger, blitzschnelle Entscheidung, Angst aufzufliegen, List als Überlebensstrategie'],
+  ['Im Ring der Boxstaffel','Schmerz, Angst vor Schlägen, Gedanke an die Extrasuppe, Mut, Scham, Wille zu überleben'],
+  ['Auf dem Todesmarsch 1945','Erschöpfung, Kälte, Tote am Wegrand, Hoffnung auf das Kriegsende, Gedanken an die Familie'],
+  ['Wiedersehen mit den Eltern','Unglaube, Erleichterung, Trauer um die Ermordeten, Frage: Wie weiterleben?']];
+ RE.REL=[
+  ['Gott → Welt','Gott erschafft die Welt durch sein Wort und nennt sie „gut“ (Gen 1).'],
+  ['Gott → Mensch','Gott schafft den Menschen als sein Ebenbild, segnet ihn, gibt freien Willen und Auftrag (Gen 1,27f.).'],
+  ['Mensch → Gott','Der Mensch antwortet mit Vertrauen, Gebet und Anbetung; Gott ist seine Hoffnung.'],
+  ['Mensch → Welt','Herrschaftsauftrag = Bewahrungsauftrag: pflegen, schützen, verantwortlich nutzen (Gen 1,28).'],
+  ['Welt → Mensch','Die Welt ist Heimat und Lebensgrundlage (Nahrung, Gen 1,29); der Mensch ist von ihr abhängig.'],
+  ['Mensch in der Welt','Geschöpflichkeit: Der Mensch ist selbst Teil der Schöpfung, kein Gott.']];
+ RE.SB_ORDER={t:3,title:'Ordne die Schritte für ein gutes Schaubild.',parts:['Überschrift mit Bibelstelle (Gen 1,1–2,4a)','Gott, Welt und Mensch als Kästen oder Symbole anordnen','Anordnung mit Bedeutung: Gott oben, Mensch in/neben der Welt','Pfeile mit Richtung einzeichnen (einseitig oder beidseitig)','Jeden Pfeil kurz beschriften (Verb + Vers)','Legende für Pfeilarten und Symbole','Schaubild in ganzen Sätzen erklären bzw. verdeutlichen']};
+ RE.MO_ORDER={t:2,title:'Ordne den Aufbau eines inneren Monologs.',parts:['Textstelle kurz einordnen (wer, wo, wann, was passiert)','Einstieg mitten in der Situation: Sinneseindrücke','Gedanken und Gefühle der Figur','Erinnerung oder Rückblick','Fragen, Zweifel, Ängste','Entscheidung, Hoffnung oder offenes Ende']};
+ const T2=RE.TOPICS.find(x=>x.id===2), T3=RE.TOPICS.find(x=>x.id===3);
+ T2.title='Noah Klieger: Charakter und innerer Monolog'; T2.short='Buch „Noah“, Steckbrief, inneren Monolog schreiben';
+ T2.goals=['Noahs Lebensweg in Stationen wiedergeben','Seinen Charakter mit Textbelegen beschreiben','Einen inneren Monolog zu einer Textstelle schreiben'];
+ T2.html+=`<h2 style="margin-top:22px">Inneren Monolog schreiben</h2>
+  <p>Ein innerer Monolog gibt die <b>Gedanken und Gefühle einer Figur</b> in einem bestimmten Moment wieder – so, als könnte man in ihren Kopf schauen. In der Klausur bekommst du eine <b>Textstelle aus „Noah“</b> und schreibst, was Noah genau in diesem Moment denkt.</p>
+  <h3>Merkmale</h3><div class="tbl"><table><tr><th>Gehört rein</th><th>Gehört nicht rein</th></tr>
+  <tr><td>Ich-Form, Präsens</td><td>Er-Form, Präteritum</td></tr>
+  <tr><td>Gedanken direkt, ohne „dachte er“</td><td>Handlung nacherzählen</td></tr>
+  <tr><td>Fragen, Ausrufe, Zweifel</td><td>Dialoge mit anderen</td></tr>
+  <tr><td>unvollständige Sätze, Gedankensprünge, „…“ und „–“</td><td>Wissen, das Noah noch nicht hat (z. B. dass er überlebt)</td></tr>
+  <tr><td>Gefühle, Erinnerungen, Pläne</td><td>moderne Jugendsprache</td></tr>
+  <tr><td>konkrete Details der Textstelle</td><td>deine eigene Meinung über Noah</td></tr></table></div>
+  <h3>So gehst du vor</h3><ol><li><b>Textstelle einordnen</b> (2–3 Sätze, falls verlangt): Wo ist Noah, wann, was ist gerade passiert?</li><li><b>Stichpunkte sammeln:</b> Was sieht, hört, fühlt er? Woran denkt er (Eltern, Freunde, Kinder, die er gerettet hat)? Wovor hat er Angst, worauf hofft er?</li><li><b>Charakter einbauen:</b> mutig, schlau, hoffnungsvoll, Sorge um die Eltern – das muss man im Monolog spüren.</li><li><b>Schreiben:</b> Einstieg mitten in der Situation → Gedanken und Gefühle → Erinnerung → Fragen und Zweifel → Entscheidung oder Hoffnung.</li><li><b>Prüfen:</b> Ich-Form? Präsens? Passt jedes Detail zur Textstelle und zu Noahs Wissen in diesem Moment?</li></ol>
+  <h3>Beispiel: In der Zelle nach der Verhaftung</h3><div class="expl"><p style="margin:0;font-style:italic">Kalt. Der Boden ist so kalt, und dieses Licht hört nie auf zu flackern. Wie lange sitze ich schon hier – Stunden? Einen Tag? … Sie haben mich. Nach all den Fahrten, all den falschen Papieren. Haben sie die anderen auch? Hoffentlich hat keiner geredet. Und die Kinder – sind sie über die Grenze gekommen? Wenigstens das. Wenigstens das hat sich gelohnt. Mutter. Was, wenn sie jetzt auch vor der Tür stehen? Vater hat immer gesagt, ich soll vorsichtig sein. War ich doch! Oder? Werde ich diese Zelle jemals lebend verlassen? … Nein. Nicht so denken. Ich bin sechzehn, ich bin nicht dumm, ich finde einen Weg. Ich muss sie wiedersehen. Ich muss.</p></div>
+  <p class="muted" style="font-size:.88rem">Achte darauf: kurze Sätze, Fragen, Wiederholung („Wenigstens das“, „Ich muss“), Gefühle, Bezug auf Eltern und Rettungsarbeit, offenes Ende mit Hoffnung – passt zu seinem Charakter.</p>
+  <h3>Mögliche Textstellen und was Noah fühlen könnte</h3><div class="tbl"><table>${RE.SZENEN.map(s=>`<tr><th>${s[0]}</th><td>${s[1]}</td></tr>`).join('')}</table></div>
+  <div class="merk"><span class="merk-label">Klausur-Tipp</span>Nicht nur Gefühle aufzählen („Ich habe Angst“). <b>Zeigen</b>: „Meine Hände zittern, ich kriege kaum Luft.“</div>`;
+ T3.title='Schaubild: Beziehung Gott – Welt – Mensch'; T3.short='Gen 1,1–2,4a darstellen, erklären, verdeutlichen';
+ T3.goals=['Ein deutliches Schaubild zur Beziehung Gott – Welt – Mensch erstellen','Die Anordnung und die Pfeile begründen','Das Schaubild mit Gen 1 erklären und verdeutlichen'];
+ T3.html=`<h3>Was die Aufgabe will</h3><ul><li><b>Darstellen / Schaubild erstellen:</b> Gott, Welt und Mensch und ihre Beziehungen grafisch zeigen.</li><li><b>Erklären:</b> Warum hängen die Teile so zusammen? Mit Bibelstellen begründen.</li><li><b>Verdeutlichen:</b> An Beispielen oder am Schaubild anschaulich machen, was gemeint ist.</li><li><b>Deutlichkeit:</b> klar, übersichtlich, wenige Wörter pro Pfeil, gut lesbar, mit Legende.</li></ul>
+  <h3>Beispiel-Schaubild</h3>
+  <svg viewBox="0 0 360 330" style="width:100%;max-width:440px;display:block;margin:8px auto" font-family="inherit" font-size="11">
+   <defs><marker id="reA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+   <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <rect x="135" y="10" width="90" height="40" rx="8"/>
+    <rect x="10" y="160" width="340" height="160" rx="14" stroke-dasharray="5 4"/>
+    <rect x="200" y="230" width="100" height="40" rx="8" stroke-width="2.6"/>
+    <path d="M150 50 L60 158" marker-end="url(#reA)"/>
+    <path d="M215 50 L260 228" marker-end="url(#reA)" stroke-width="2.6"/>
+    <path d="M225 228 L190 52" marker-end="url(#reA)" stroke-width="1" stroke-dasharray="3 3"/>
+    <path d="M198 250 L70 250" marker-end="url(#reA)" marker-start="url(#reA)"/>
+   </g>
+   <g fill="currentColor" text-anchor="middle">
+    <text x="180" y="34" font-weight="700" font-size="13">GOTT</text>
+    <text x="250" y="255" font-weight="700" font-size="13">MENSCH</text>
+    <text x="55" y="185" font-weight="700" font-size="12" text-anchor="start">WELT</text>
+    <text x="70" y="96">erschafft,</text><text x="70" y="108">„gut“ (1,1–31)</text>
+    <text x="300" y="120">Ebenbild,</text><text x="300" y="132">Segen, Auftrag</text><text x="300" y="144">(1,27f.)</text>
+    <text x="204" y="196" text-anchor="end">vertraut,</text><text x="204" y="208" text-anchor="end">betet an</text>
+    <text x="134" y="242">bewahrt (1,28)</text><text x="134" y="268">nährt (1,29)</text>
+    <text x="250" y="300" font-size="10">Mensch = Teil der Welt</text>
+   </g></svg>
+  <p class="muted" style="font-size:.88rem">Dicker Pfeil = starke, von Gott ausgehende Beziehung · gestrichelter Pfeil = Antwort des Menschen (schwächer, eher einseitig) · Doppelpfeil = gegenseitige Abhängigkeit · gestrichelter Rahmen = die Welt, in der der Mensch lebt.</p>
+  <h3>Anordnung bewusst wählen und begründen</h3><ul><li><b>Gott oben:</b> Er ist Schöpfer, steht über allem und ist nicht Teil der Welt.</li><li><b>Mensch innerhalb der Welt:</b> Er ist Geschöpf (Geschöpflichkeit), aber <b>hervorgehoben</b> (dicker Rahmen) als Gottes Ebenbild.</li><li><b>Pfeilrichtung:</b> Von Gott geht die Beziehung aus; der Mensch antwortet. Darum ist sie eher einseitig.</li><li><b>Beschriftung:</b> ein Verb und die Bibelstelle – mehr nicht. Erklärt wird im Text.</li></ul>
+  <h3>Die Beziehungen</h3><div class="tbl"><table>${RE.REL.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>`
+  +T3.html.slice(T3.html.indexOf('<h3>Die Erzählung</h3>')).replace('<h3>Schaubild Gott – Mensch – Welt (deine Version)</h3>','<h3>Dein Schaubild aus dem Unterricht</h3>')
+  +`<h3>Formulierungshilfen für die Erklärung</h3><ul><li>„Ich habe Gott <b>oben</b> angeordnet, weil er als Schöpfer über der Welt steht (Gen 1,1).“</li><li>„Der Pfeil von Gott zum Menschen ist <b>dicker</b>, weil Gott ihn als sein <b>Ebenbild</b> schafft und ihm einen Auftrag gibt (Gen 1,27f.).“</li><li>„Der Doppelpfeil zwischen Mensch und Welt <b>verdeutlicht</b>, dass der Mensch die Welt bewahren soll, aber auch von ihr lebt (Gen 1,28f.).“</li><li>„Der Mensch steht <b>innerhalb</b> der Welt, weil er selbst Geschöpf ist.“</li></ul>`;
+ RE.QUESTIONS.push(
+  {t:2,q:'In welcher Form schreibt man einen inneren Monolog?',o:['Ich-Form, Präsens','Er-Form, Präteritum','Wir-Form, Futur','Du-Form, Perfekt'],a:0,e:'Man denkt als Noah, im Moment der Textstelle.'},
+  {t:2,q:'Was gehört NICHT in einen inneren Monolog zu Noah in der Zelle?',o:['Wissen, dass er später überlebt','Angst um seine Eltern','Fragen und Zweifel','Erinnerungen an die geretteten Kinder'],a:0,e:'Er kann in diesem Moment nicht wissen, wie es ausgeht.'},
+  {t:2,q:'Woran erkennt man einen gelungenen inneren Monolog?',o:['Gedanken und Gefühle werden gezeigt, passend zu Figur und Textstelle','Die Handlung wird genau nacherzählt','Es gibt viele Dialoge','Er endet immer mit einem Happy End'],a:0,e:'Zeigen statt erzählen.'},
+  {t:2,q:'Welcher Satz passt am besten in einen inneren Monolog?',o:['„Mutter … ob sie noch zu Hause ist? Bitte nicht.“','„Noah dachte an seine Mutter.“','„Er saß lange in der Zelle.“','„Später wurde Noah Journalist.“'],a:0,e:'Ich-Perspektive, direkte Gedanken, Fragen.'},
+  {t:3,q:'Warum steht Gott im Schaubild meist oben?',o:['Er ist Schöpfer und steht über der Welt','Weil er am wichtigsten für die Optik ist','Weil der Mensch ihn erschaffen hat','Weil er im Himmel wohnt und sonst nichts tut'],a:0,e:'Gen 1,1: Gott schafft Himmel und Erde.'},
+  {t:3,q:'Warum zeichnet man den Menschen innerhalb der Welt?',o:['Er ist selbst Geschöpf und Teil der Schöpfung','Weil er die Welt besitzt','Weil Gott nicht in der Welt ist','Weil Tiere wichtiger sind'],a:0,e:'Geschöpflichkeit.'},
+  {t:3,q:'Was bedeutet der Operator „verdeutlichen“?',o:['Etwas an Beispielen oder einem Schaubild anschaulich machen','Nur aufzählen','Eine eigene Meinung bilden','Einen Text abschreiben'],a:0,e:'Erklären + anschaulich machen.'},
+  {t:3,q:'Was macht ein Schaubild deutlich?',o:['Klare Anordnung, beschriftete Pfeile, Legende, wenige Wörter','Möglichst viel Text in jedem Kasten','Viele Farben ohne Bedeutung','Keine Pfeile'],a:0,e:'Übersicht ist alles.'});
+ RE.TF.push(
+  [2,'Ein innerer Monolog steht in der Ich-Form.',1,'Man schreibt aus Noahs Sicht.'],
+  [2,'Im inneren Monolog schreibt man „dachte Noah“ vor jeden Gedanken.',0,'Gedanken stehen direkt, ohne Redebegleitsatz.'],
+  [2,'Unvollständige Sätze und Gedankensprünge sind im inneren Monolog erlaubt.',1,'Sie machen das Denken lebendig.'],
+  [2,'Noah darf im Monolog in der Zelle schon wissen, dass er Auschwitz überlebt.',0,'Nur sein Wissen in diesem Moment.'],
+  [3,'Im Schaubild sollten die Pfeile beschriftet sein.',1,'Kurz: Verb + Vers.'],
+  [3,'Die Beziehung Gott – Mensch ist in Gen 1 völlig gleichrangig.',0,'Sie geht von Gott aus; der Mensch antwortet.'],
+  [3,'Der Doppelpfeil Mensch – Welt zeigt Bewahren und Abhängigkeit.',1,'Gen 1,28f.']);
+ RE.CARDS.push(
+  ['Innerer Monolog','Gedanken und Gefühle einer Figur in Ich-Form und Präsens, direkt und ohne Redebegleitsatz.',2],
+  ['Zeigen statt sagen','Gefühle über Körper und Details zeigen („Meine Hände zittern“) statt „Ich habe Angst“.',2],
+  ['Wissensstand','Die Figur weiß nur, was sie in diesem Moment wissen kann – keine Zukunft verraten.',2],
+  ['Schaubild','Grafische Darstellung von Gott, Welt und Mensch mit beschrifteten Pfeilen und Legende.',3],
+  ['Verdeutlichen','Etwas an Beispielen oder am Schaubild anschaulich machen.',3],
+  ['Erklären','Zusammenhänge verständlich machen und begründen, z. B. mit Bibelstellen.',3]);
+ RE.TASKS.push(
+  {t:2,afb:'Innerer Monolog',q:'<b>Verfassen Sie</b> einen inneren Monolog Noahs zu der Textstelle, in der er nach seiner Verhaftung allein in der Zelle sitzt.',ctx:'Noah wurde mit 16 Jahren in Brüssel verhaftet, weil er jüdischen Kindern zur Flucht verholfen hat. Er weiß nicht, wo seine Eltern sind und was mit ihm geschehen wird.',umfang:'ca. eine Seite',
+   steps:['Textstelle in 2–3 Sätzen einordnen.','Stichpunkte: Was sieht, hört, fühlt er? Woran denkt er (Eltern, Kinder, Mitstreiter)?','Charakter einbauen: mutig, schlau, hoffnungsvoll, Sorge um die Eltern.','Schreiben in Ich-Form und Präsens: Einstieg → Gefühle → Erinnerung → Fragen → Entscheidung/Hoffnung.','Prüfen: kein Wissen aus der Zukunft, keine Er-Form, Gefühle zeigen statt nennen.'],
+   sol:()=>`<p><i>Einordnung:</i> Noah wurde 1942 in Brüssel von der Gestapo verhaftet und sitzt allein in einer Zelle. Er weiß nicht, was mit ihm und seiner Familie geschieht.</p><p style="font-style:italic">Kalt. Der Boden ist so kalt, und dieses Licht hört nie auf zu flackern. Wie lange sitze ich schon hier – Stunden? Einen Tag? … Sie haben mich. Nach all den Fahrten, all den falschen Papieren. Haben sie die anderen auch? Hoffentlich hat keiner geredet. Und die Kinder – sind sie über die Grenze gekommen? Wenigstens das. Mutter. Was, wenn sie jetzt auch vor der Tür stehen? Vater hat immer gesagt, ich soll vorsichtig sein. War ich doch! Werde ich diese Zelle jemals lebend verlassen? … Nein. Nicht so denken. Ich bin nicht dumm, ich finde einen Weg. Ich muss sie wiedersehen. Ich muss.</p>`},
+  {t:2,afb:'Innerer Monolog',q:'<b>Verfassen Sie</b> einen inneren Monolog Noahs in dem Moment, als bei der Ankunft in Auschwitz nach Boxern gefragt wird.',ctx:'Nach der Ankunft in Auschwitz fragt ein SS-Mann, wer Boxer sei. Noah hat nie geboxt – er hebt trotzdem die Hand.',umfang:'ca. eine Seite',
+   steps:['Situation kurz einordnen.','Sinneseindrücke: Lärm, Hunde, Rufe, Kälte, Hunger.','Blitzentscheidung zeigen: Zögern, Risiko abwägen, Hand heben.','Gefühle: Angst aufzufliegen, Hoffnung auf Essen, Gedanke an die Eltern.','Ende offen: Was passiert jetzt?'],
+   sol:()=>`<p style="font-style:italic">Diese Hunde. Dieses Schreien – „Schneller!“ – und überall dieser Geruch … Wo bin ich hier? Wo ist Vater? „Wer ist Boxer?“ Boxer? Ich habe nie geboxt. Nie. Aber – wer sich meldet, bekommt vielleicht etwas. Essen. Eine Chance. Wenn er merkt, dass ich lüge … Egal. Nicht nachdenken. Hand hoch. Jetzt! … Er schaut mich an. Bleib ruhig, Noah. Schau ihm in die Augen. Du hast schon ganz andere Leute getäuscht. Bitte, lass es klappen. Bitte.</p>`},
+  {t:3,afb:'Schaubild + Erklären',q:'<b>Erstellen Sie</b> ein Schaubild zur Beziehung zwischen Gott, Welt und Mensch nach Gen 1,1–2,4a und <b>erklären Sie</b> es.',ctx:'Gen 1,27f.: „Gott schuf den Menschen als sein Bild … Seid fruchtbar und mehrt euch, füllt die Erde und macht sie euch untertan …“',umfang:'Schaubild + ca. eine Seite',
+   steps:['Überschrift mit Bibelstelle.','Gott oben, Welt als Rahmen, Mensch in der Welt (hervorgehoben).','Pfeile: Gott → Welt (erschafft), Gott → Mensch (Ebenbild, Auftrag), Mensch → Gott (Antwort), Mensch ↔ Welt (bewahrt / nährt).','Legende für Pfeilarten.','Erklärung: jede Anordnung und jeden Pfeil mit Gen 1 begründen (Herrschaftsauftrag, Ebenbildlichkeit, Verantwortung, Geschöpflichkeit).'],
+   sol:()=>`<p><b>Schaubild:</b> wie im Beispiel oben (Gott oben, Welt als Rahmen, Mensch hervorgehoben darin, beschriftete Pfeile, Legende).</p><p><b>Erklärung:</b> Gott steht oben, weil er als Schöpfer über der Welt steht und sie durch sein Wort erschafft (Gen 1,1). Der Mensch steht innerhalb der Welt, weil er selbst Geschöpf ist (<b>Geschöpflichkeit</b>), ist aber hervorgehoben, weil Gott ihn als sein <b>Ebenbild</b> schafft (1,27). Der dicke Pfeil von Gott zum Menschen zeigt Segen und Auftrag; der gestrichelte Pfeil zurück zeigt, dass der Mensch mit Vertrauen und Gebet antwortet – die Beziehung geht also von Gott aus. Der Doppelpfeil zwischen Mensch und Welt <b>verdeutlicht</b> den <b>Herrschaftsauftrag</b> als Bewahrungsauftrag (1,28): Der Mensch soll die Welt wie ein guter König schützen, lebt aber auch von ihr (1,29). Daraus folgt seine <b>Verantwortung</b>.</p>`},
+  {t:3,afb:'Verdeutlichen',q:'<b>Verdeutlichen Sie</b> an einem aktuellen Beispiel, was der Herrschaftsauftrag (Gen 1,28) für den Umgang des Menschen mit der Welt bedeutet.',ctx:'„Macht euch die Erde untertan“ wurde lange als Erlaubnis zur Ausbeutung verstanden.',umfang:'ca. eine halbe Seite',
+   steps:['Herrschaftsauftrag erklären (radah = Fürsorge wie ein guter König).','Missverständnis Ausbeutung nennen.','Beispiel wählen: Klima, Massentierhaltung, Plastik im Meer, Regenwald.','Am Beispiel zeigen, wie verantwortliches Herrschen aussähe.','Rückbezug auf Ebenbildlichkeit und Verantwortung.'],
+   sol:()=>`<p>Der Herrschaftsauftrag meint kein Ausbeuten: Das hebräische <i>radah</i> beschreibt ein Herrschen wie ein guter König, der für sein Land sorgt. Am <b>Klimawandel</b> wird deutlich, was das heißt: Wer die Erde nur ausnutzt, zerstört die Lebensgrundlage aller Geschöpfe. Verantwortliches Herrschen wäre z. B. sparsamer Energieverbrauch, Schutz von Wäldern und Meeren. Weil der Mensch als Gottes Ebenbild Vernunft hat, trägt er diese Verantwortung.</p>`});
+ RE.ORDERS.push(RE.SB_ORDER,RE.MO_ORDER);
+ RE.GEN[2].push(()=>{ const x=pick(RE.MONO), o=['gehört rein','gehört nicht rein']; return {t:2,q:'Innerer Monolog – gehört das rein? '+x[0],o,a:o.indexOf(x[1]),e:x[1]==='gehört rein'?'Ja, typisch für den inneren Monolog.':'Nein – das passt nicht zum inneren Monolog.'}; });
+ RE.GEN[3].push(()=>{ const r=pick(RE.REL); const o=opts4(r[0],RE.REL.map(x=>x[0])); return {t:3,q:'Welcher Pfeil im Schaubild ist das? '+r[1],o,a:0,e:r[0]+': '+r[1]}; });
+ RE.MATCH_KINDS.schaubild={label:'Schaubild-Pfeile',topic:3,make:()=>shuffle(RE.REL).slice(0,5).map(r=>({k:r[0],a:r[0],b:`<span style="font-size:.8rem;line-height:1.3">${r[1]}</span>`,t:3}))};
+ RE.MATCH_KINDS.monolog={label:'Monolog-Szenen',topic:2,make:()=>shuffle(RE.SZENEN).slice(0,4).map(s=>({k:s[0],a:`<span style="font-size:.82rem">${s[0]}</span>`,b:`<span style="font-size:.78rem;line-height:1.3">${s[1]}</span>`,t:2}))};
+ RE.VIDEOS[2]=(RE.VIDEOS[2]||[]).concat([['YouTube','Inneren Monolog schreiben',YT+'inneren Monolog schreiben Schritt für Schritt']]);
+ RE.VIDEOS[3]=[['YouTube','Schöpfungserzählung Genesis 1',YT+'Schöpfungsbericht Genesis 1 erklärt Religionsunterricht'],['YouTube','Gott, Mensch und Welt in Gen 1',YT+'Gottebenbildlichkeit Herrschaftsauftrag erklärt']];
+ RE.PLAN=[
+  {when:'Di 15.12.',sub:'heute Abend · 60 Min',topics:[1,2,3],extra:'Belgien lesen · Monolog-Merkmale üben · Schaubild einmal selbst zeichnen<a class="pill" href="#aufgaben">Aufgaben: innerer Monolog und Schaubild</a>'},
+  {when:'Mi 16.12.',sub:'morgens · 15 Min',topics:[],extra:'<a class="pill" href="#spick">Spickzettel lesen</a>'}];
+ RE.BOT_SUGGEST=['Wie erging es Juden in Belgien in der NS-Zeit?','Prüf meinen inneren Monolog zu Noah','Wie baue ich das Schaubild Gott – Welt – Mensch?','Was ist der Unterschied zwischen erklären und verdeutlichen?'];
+ RE.SPICK=RE.SPICK.map(x=>x[0]==='Noah Klieger'?[x[0],x[1].concat(['Innerer Monolog: Ich-Form, Präsens, Gedanken direkt · Fragen, Ausrufe, Gedankensprünge, „…“ · Gefühle zeigen statt sagen · nur Noahs Wissen im Moment · Aufbau: Einordnen → Situation → Gefühle → Erinnerung → Zweifel → Hoffnung'])]:x[0]==='Genesis 1'?['Schaubild Gott – Welt – Mensch',x[1].concat(['Schaubild: Gott oben · Welt als Rahmen · Mensch darin, hervorgehoben · Pfeile beschriftet (Verb + Vers) · Legende · danach jeden Pfeil erklären','Erklären = begründen mit Gen 1 · Verdeutlichen = an Beispiel/Schaubild anschaulich machen'])]:x);
 })();
 /* ---------- Widgets Reli ---------- */
 function reBox(root){ const d=document.createElement('div'); d.style.marginTop='16px'; root.appendChild(d); return d; }
 W.re_bel=root=>{ root.appendChild(renderOrder(RE.ORDERS[0],()=>{})); const b=reBox(root); b.innerHTML='<p class="muted" style="font-size:.9rem">Verfolgung oder Hilfe?</p><div></div>'; geSort(b.lastElementChild,RE.BEL,['Verfolgung','Widerstand / Hilfe'],'Verfolgung oder Hilfe?'); };
-W.re_noah=root=>{ geSteck(root,RE.STECK,'Steckbrief Noah Klieger.'); const b=reBox(root); b.appendChild(renderOrder(RE.ORDERS[1],()=>{})); };
+W.re_noah=root=>{ geSteck(root,RE.STECK,'Steckbrief Noah Klieger.'); const b=reBox(root); b.innerHTML='<p class="muted" style="font-size:.9rem">Innerer Monolog: gehört das rein?</p><div></div>'; geSort(b.lastElementChild,RE.MONO,['gehört rein','gehört nicht rein'],'Gehört das in einen inneren Monolog?'); const c=reBox(root); c.appendChild(renderOrder(RE.MO_ORDER,()=>{})); const d=reBox(root); d.appendChild(renderOrder(RE.ORDERS[1],()=>{})); };
 W.re_gott=root=>{ geSort(root,RE.BILD,['passt','passt nicht'],'Passt das zum alttestamentlich-jüdischen Gottesbild?'); };
-W.re_gen=root=>{ geSteck(root,RE.BEGR,'Die vier theologischen Begriffe.'); const b=reBox(root); b.appendChild(renderOrder(RE.ORDERS[2],()=>{})); };
+W.re_gen=root=>{ geSteck(root,RE.REL,'Schaubild: Welche Beziehung zeigt welcher Pfeil?'); const a=reBox(root); a.appendChild(renderOrder(RE.SB_ORDER,()=>{})); const b=reBox(root); geSteck(b,RE.BEGR,'Die vier theologischen Begriffe.'); const c=reBox(root); c.appendChild(renderOrder(RE.ORDERS[2],()=>{})); };
 W.re_leid=root=>{ geSort(root,RE.THEO,RE.THEO_KAT,'Welcher Antwortversuch auf das Leid ist das?'); const b=reBox(root); b.appendChild(renderOrder(RE.ORDERS[3],()=>{})); };
 
 const EXAM=new Date('2026-11-10T11:30:00+01:00');
@@ -4072,7 +4213,7 @@ function viewStart(){
 function viewTopic(id){
   const t=TOPICS.find(x=>x.id===id); if(!t) return viewStart();
   const qs=shuffle(shuffle(QUESTIONS.filter(q=>q.t===id)).slice(0,3).concat([genQ(id),genQ(id)]));
-  app.innerHTML=`<div class="topbar"><a class="back" href="#start" style="text-decoration:none">← Plan</a><span class="eyebrow">Thema ${id} von 7</span></div>
+  app.innerHTML=`<div class="topbar"><a class="back" href="#start" style="text-decoration:none">← Plan</a><span class="eyebrow">Thema ${id} von ${TOPICS.length}</span></div>
   <header><h1>${t.title}</h1></header>
   <section class="card"><div class="sec-label">Das musst du können</div><ul class="goals">${t.goals.map(g=>`<li>${g}</li>`).join('')}</ul></section>
   <section class="card prose" style="max-width:none"><div class="sec-label">Erklärung</div><div class="prose">${t.html}</div></section>
@@ -4180,7 +4321,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.17';
+const APP_VERSION='5.18';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
@@ -4949,7 +5090,7 @@ function viewExam(){
     $('#ex-start').addEventListener('click',()=>{
       const ids=TOPICS.map(t=>t.id), per=ids.map(t=>shuffle(QUESTIONS.filter(q=>q.t===t)));
       let items=ids.length>7 ? per.map(a=>a[0]).filter(Boolean).concat(shuffle(ids).slice(0,7).map(genQ))
-        : per.map(a=>a[0]).filter(Boolean).concat(ids.map(genQ),FACH.id==='chemie'?[namingQuestion()]:[genQ(5)]);
+        : per.map(a=>a[0]).filter(Boolean).concat(ids.map(genQ),FACH.id==='chemie'?[namingQuestion()]:Array.from({length:Math.max(1,11-2*ids.length)},()=>genQ(pick(ids))));
       exam={items:shuffle(items),i:0,res:[]}; viewExam(); });
     const wb=$('#ex-wrong'); if(wb) wb.addEventListener('click',()=>{ exam={items:shuffle(wrongQs()),i:0,res:[],drill:true}; viewExam(); });
     return;
@@ -5167,13 +5308,13 @@ const FACHER={
   examTips:'<li><b>Erläutern</b> heißt: jeden Schritt mit Fachbegriff <b>und</b> „weil …“ – sonst ist es nur Beschreiben (z. B. Insulin: cDNA, <b>weil</b> Bakterien keine Introns entfernen können).</li><li><b>Stammbaum:</b> erst dominant/rezessiv, dann autosomal/X – jeden Ausschluss mit Personennummern belegen.</li><li><b>Wahrscheinlichkeiten:</b> Rechenweg zeigen, an die 2/3-Regel denken, unabhängige Ereignisse multiplizieren.</li><li><b>Gelbild:</b> Marker nutzen, Mutterbanden beim Kind abhaken, dann begründet schlussfolgern.</li><li>Fallen: DNA wandert zur <b>Anode (+)</b>; kleine Fragmente laufen weiter; weiß = Insert; RNAi verändert die DNA nicht.</li>',
   ops:'<li><b>Nennen</b>: ohne Erläuterung aufzählen</li><li><b>Beschreiben</b>: strukturiert und fachsprachlich wiedergeben</li><li><b>Skizzieren / Zeichnen</b>: Schema mit Beschriftung</li><li><b>Erläutern</b>: veranschaulichen und mit zusätzlichen Informationen verständlich machen</li><li><b>Auswerten</b>: Daten (z. B. Gelbild) in Zusammenhang stellen und Schlüsse ziehen</li><li><b>Bestimmen / Berechnen</b>: Lösungsweg zeigen, Ergebnis angeben (z. B. Genotypen)</li><li><b>Erklären</b>: auf Ursachen und Zusammenhänge zurückführen</li><li><b>Analysieren</b>: Material untersuchen, Beziehungen darstellen (z. B. Stammbaum)</li><li><b>Begründen</b>: auf Regeln und Kausalität zurückführen</li><li><b>Beurteilen / Bewerten</b>: begründete Einschätzung (Bewerten: mit Werten und eigener Position)</li>',
   trMatch:t=>({1:'begriffe',2:'bakterium',3:'begriffe',4:pick(['enzyme','begriffe']),5:'begriffe',6:'enzyme',7:'erbgaenge',8:'krankheiten'})[t]||null},
- reli:{id:'reli',name:'Religion',emoji:'🕊️',sub:'Gott, Mensch und Leid · Klausur Fr 4.12.',eyebrow:'Religion 12 · Freie Waldorfschule',title:'Gott, Mensch und Leid',exam:'2026-12-04T08:00:00+01:00',examLabel:'Fr 4.12.26',
-  planIntro:'So schaffst du alle 5 Themen vom Klausurzettel bis Freitag, 4.12. Ein Thema gilt als gelernt, wenn du im Check am Ende mindestens 4 von 5 richtig hast.',
-  botDesc:'Erklärt dir die Judenverfolgung in Belgien, Noah Klieger, das alttestamentliche Gottesbild, Genesis 1 und die Frage nach Gott und Leid, hilft bei Charakterisierung und Stellungnahme und erstellt dir Karteikarten',botPh:'Frag einfach, z. B. Was bedeutet das Bilderverbot?',matchLink:'Zuordnen-Spiel: Begriffe, Belgien, Noahs Leben, Schöpfungstage, Antworten auf Leid',spickWhen:'Freitag früh',
-  examIntro:'11 Fragen aus allen 5 Themen: je eine Frage pro Thema und sechs zusätzliche, die jedes Mal neu erzeugt werden. Charakterisierung, Schaubild und Stellungnahme übst du bei den Aufgaben.',
-  examTips:'<li><b>Charakterisieren</b>: Eigenschaft → Situation aus dem Buch → was sie über Noah zeigt.</li><li><b>Darstellen (Schaubild)</b>: Gott, Mensch, Welt als Symbole, jede Beziehung beschriften, Nähe/Distanz begründen.</li><li><b>Erläutern</b>: Bibelstelle nennen (Ex 3, Ex 20,2–4, Gen 1,27f.) und mit „weil“ erklären.</li><li><b>Stellung nehmen</b>: Frage erklären → Pro → Contra → Grenzen → eigenes begründetes Urteil.</li><li>Fallen: „untertan machen“ heißt nicht ausbeuten; Bilderverbot betrifft keine Sprachbilder; Belgien ≠ Niederlande (ca. 40 % vs. 74–75 %).</li>',
-  ops:'<li><b>Nennen</b>: ohne Erklärung aufzählen</li><li><b>Beschreiben / Wiedergeben</b>: Inhalt geordnet in eigenen Worten</li><li><b>Darstellen</b>: Zusammenhang strukturiert zeigen, z. B. als Schaubild</li><li><b>Charakterisieren</b>: Eigenschaften einer Person mit Belegen herausarbeiten</li><li><b>Erklären</b>: Ursachen und Zusammenhänge verständlich machen</li><li><b>Erläutern</b>: erklären und mit Beispielen oder Bibelstellen veranschaulichen</li><li><b>Vergleichen</b>: Gemeinsamkeiten und Unterschiede</li><li><b>Beurteilen</b>: Sachurteil mit Kriterien</li><li><b>Stellung nehmen / Erörtern</b>: Pro und Contra abwägen, eigenes begründetes Urteil</li>',
-  trMatch:t=>({1:'belgien',2:'noah',3:'begriffe',4:'schoepfung',5:'theodizee'})[t]||null}};
+ reli:{id:'reli',name:'Religion',emoji:'🕊️',sub:'Belgien, Noah, Schaubild · Klausur Mi 16.12.',eyebrow:'Religion 12 · Freie Waldorfschule',title:'Noah, Belgien und Gen 1',exam:'2026-12-16T08:00:00+01:00',examLabel:'Mi 16.12.26',
+  planIntro:'Die 3 Klausurthemen bis Mittwoch, 16.12.: Juden in Belgien zur NS-Zeit, Noah Klieger mit innerem Monolog, Schaubild Gott – Welt – Mensch. Ein Thema gilt als gelernt, wenn du im Check am Ende mindestens 4 von 5 richtig hast.',
+  botDesc:'Erklärt dir die Judenverfolgung in Belgien, Noah Klieger und das Schaubild Gott – Welt – Mensch (Gen 1), prüft deinen inneren Monolog und erstellt dir Karteikarten',botPh:'Frag einfach, z. B. Prüf meinen inneren Monolog',matchLink:'Zuordnen-Spiel: Belgien, Noahs Leben, Monolog-Szenen, Schöpfungstage, Schaubild-Pfeile',spickWhen:'Mittwoch früh',
+  examIntro:'11 Fragen aus allen 3 Themen, jedes Mal neu gemischt. Inneren Monolog und Schaubild übst du bei den Aufgaben.',
+  examTips:'<li><b>Innerer Monolog</b>: Ich-Form, Präsens, Gedanken direkt, Fragen und Gedankensprünge, Gefühle zeigen – nur Noahs Wissen in diesem Moment.</li><li><b>Schaubild erstellen</b>: Gott oben, Welt als Rahmen, Mensch darin hervorgehoben, Pfeile beschriften, Legende – deutlich und mit wenig Text.</li><li><b>Erklären</b>: jede Anordnung und jeden Pfeil mit Gen 1 begründen (1,27 Ebenbild, 1,28 Herrschaftsauftrag).</li><li><b>Verdeutlichen</b>: an einem Beispiel oder am Schaubild anschaulich machen.</li><li>Belgien: ca. 40 % ermordet vs. Niederlande 74–75 % – Nichtkooperation und Rettungsnetze.</li>',
+  ops:'<li><b>Nennen</b>: ohne Erklärung aufzählen</li><li><b>Beschreiben</b>: Inhalt geordnet in eigenen Worten</li><li><b>Darstellen / Schaubild erstellen</b>: Zusammenhang grafisch und übersichtlich zeigen</li><li><b>Erklären</b>: Zusammenhänge verständlich machen und begründen</li><li><b>Verdeutlichen</b>: an Beispielen oder am Schaubild anschaulich machen</li><li><b>Charakterisieren</b>: Eigenschaften einer Person mit Belegen herausarbeiten</li><li><b>Inneren Monolog verfassen</b>: Gedanken und Gefühle einer Figur in Ich-Form und Präsens zu einer Textstelle</li>',
+  trMatch:t=>({1:'belgien',2:'noah',3:'schaubild'})[t]||null}};
 // Fächer verschwinden 2 Tage nach ihrer Klausur aus der Auswahl (Inhalte und Fortschritt bleiben im Code und im Spielstand)
 const FACH_GRACE=2*864e5;
 const fachActive=f=>!!f&&Date.now()<new Date(f.exam).getTime()+FACH_GRACE;
