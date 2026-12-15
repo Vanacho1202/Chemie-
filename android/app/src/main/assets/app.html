@@ -4071,7 +4071,7 @@ RE.BEL=[
  RE.MO_ORDER={t:2,title:'Ordne den Aufbau eines inneren Monologs.',parts:['Textstelle kurz einordnen (wer, wo, wann, was passiert)','Einstieg mitten in der Situation: Sinneseindrücke','Gedanken und Gefühle der Figur','Erinnerung oder Rückblick','Fragen, Zweifel, Ängste','Entscheidung, Hoffnung oder offenes Ende']};
  const T2=RE.TOPICS.find(x=>x.id===2), T3=RE.TOPICS.find(x=>x.id===3);
  T2.title='Noah Klieger: Charakter und innerer Monolog'; T2.short='Buch „Noah“, Steckbrief, inneren Monolog schreiben';
- T2.goals=['Noahs Lebensweg in Stationen wiedergeben','Seinen Charakter mit Textbelegen beschreiben','Einen inneren Monolog zu einer Textstelle schreiben'];
+ T2.goals=['Noahs Lebensweg und Charakter mit Textbelegen beschreiben','Noahs Ausrichtung erklären und am Schaubild verdeutlichen','Einen (kurzen) inneren Monolog zu einer Textstelle schreiben'];
  T2.html+=`<h2 style="margin-top:22px">Inneren Monolog schreiben</h2>
   <p>Ein innerer Monolog gibt die <b>Gedanken und Gefühle einer Figur</b> in einem bestimmten Moment wieder – so, als könnte man in ihren Kopf schauen. In der Klausur bekommst du eine <b>Textstelle aus „Noah“</b> und schreibst, was Noah genau in diesem Moment denkt.</p>
   <h3>Merkmale</h3><div class="tbl"><table><tr><th>Gehört rein</th><th>Gehört nicht rein</th></tr>
@@ -4164,7 +4164,32 @@ RE.BEL=[
   {when:'Di 15.12.',sub:'heute Abend · 60 Min',topics:[1,2,3],extra:'Belgien lesen · Monolog-Merkmale üben · Schaubild einmal selbst zeichnen<a class="pill" href="#aufgaben">Aufgaben: innerer Monolog und Schaubild</a>'},
   {when:'Mi 16.12.',sub:'morgens · 15 Min',topics:[],extra:'<a class="pill" href="#spick">Spickzettel lesen</a>'}];
  RE.BOT_SUGGEST=['Wie erging es Juden in Belgien in der NS-Zeit?','Prüf meinen inneren Monolog zu Noah','Wie baue ich das Schaubild Gott – Welt – Mensch?','Was ist der Unterschied zwischen erklären und verdeutlichen?'];
- RE.SPICK=RE.SPICK.map(x=>x[0]==='Noah Klieger'?[x[0],x[1].concat(['Innerer Monolog: Ich-Form, Präsens, Gedanken direkt · Fragen, Ausrufe, Gedankensprünge, „…“ · Gefühle zeigen statt sagen · nur Noahs Wissen im Moment · Aufbau: Einordnen → Situation → Gefühle → Erinnerung → Zweifel → Hoffnung'])]:x[0]==='Genesis 1'?['Schaubild Gott – Welt – Mensch',x[1].concat(['Schaubild: Gott oben · Welt als Rahmen · Mensch darin, hervorgehoben · Pfeile beschriftet (Verb + Vers) · Legende · danach jeden Pfeil erklären','Erklären = begründen mit Gen 1 · Verdeutlichen = an Beispiel/Schaubild anschaulich machen'])]:x);
+ /* Noahs Ausrichtung am Schaubild Gott – Welt – Mensch */
+ RE.AUS=[
+  ['Noah → Menschen','Er rettet jüdische Kinder, hilft Mitgefangenen, findet Verbündete: Verantwortung für den Nächsten.'],
+  ['Noah → Welt','Er will eine sichere Heimat für Juden (Zionismus, Exodus 1947) und dass die Welt nicht vergisst (Zeitzeuge).'],
+  ['Noah ↔ Gott','Gott steht im Buch nicht im Mittelpunkt: Noah wartet nicht auf Rettung, sondern handelt selbst.'],
+  ['NS-Täter → Menschen','Sie zerstören die Würde der Menschen und machen sie zu Nummern – das Gegenteil der Ebenbildlichkeit.'],
+  ['Noah → sich selbst','Er bewahrt seine Würde: Hoffnung, Mut und List statt Aufgeben.']];
+ T2.html+=`<h2 style="margin-top:22px">Noahs Ausrichtung – erklärt und verdeutlicht am Schaubild</h2>
+  <p>„Ausrichtung“ heißt: Woran orientiert sich Noah? Wofür setzt er sich ein? Das kannst du mit dem Schaubild <b>Gott – Welt – Mensch</b> aus Thema 3 <b>verdeutlichen</b>: Setze Noah als Mensch hinein und zeichne seine Pfeile.</p>
+  <div class="tbl"><table>${RE.AUS.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>
+  <h3>Verbindung zu Gen 1</h3><ul><li><b>Ebenbildlichkeit (1,27):</b> Jeder Mensch hat Würde. Die Nationalsozialisten sprechen Juden diese Würde ab – Noah verteidigt sie, indem er Kinder rettet und sich selbst nicht aufgibt.</li><li><b>Verantwortung / Herrschaftsauftrag (1,28):</b> Der Mensch soll schützen und bewahren. Noah übernimmt Verantwortung für andere – schon mit 13 Jahren.</li><li><b>Gott – Mensch:</b> Die Beziehung geht in Gen 1 von Gott aus. Bei Noah ist sie im Buch kaum sichtbar: Er handelt selbst und vertraut auf Mut und Freunde. Schau in euren Textstellen nach, wie Noah über Gott und Glauben spricht, und nutze das als Beleg.</li></ul>
+  <h3>Formulierungshilfen</h3><ul><li>„Noahs Ausrichtung zeigt sich vor allem in seinem Verhältnis zu den <b>Mitmenschen</b>: …“</li><li>„Im Schaubild <b>verdeutlicht</b> der dicke Pfeil von Noah zu den Menschen, dass …“</li><li>„Das entspricht dem Auftrag aus Gen 1,28, weil …“</li><li>„Im Gegensatz dazu zerstören die Täter …“</li></ul>
+  <div class="merk"><span class="merk-label">Kurz-Monolog</span>Wenn in der Klausur nur ein <b>kurzer</b> innerer Monolog verlangt ist (ca. eine halbe Seite): lieber wenige, starke Gedanken als alles zu erzählen. Einstieg – zwei, drei Gefühle oder Fragen – ein Schlusssatz mit Hoffnung oder Entscheidung.</div>`;
+ RE.QUESTIONS.push(
+  {t:2,q:'Was meint „Noahs Ausrichtung“?',o:['Woran er sich orientiert und wofür er sich einsetzt','Seine Körperhaltung im Boxring','Die Himmelsrichtung seiner Flucht','Seinen Schulabschluss'],a:0,e:'Seine Haltung zu Menschen, Welt und Gott.'},
+  {t:2,q:'Wie zeigt sich Noahs Ausrichtung zu den Mitmenschen?',o:['Er rettet Kinder und hilft Mitgefangenen','Er verrät andere, um selbst zu überleben','Er hält sich aus allem heraus','Er arbeitet mit der Gestapo zusammen'],a:0,e:'Verantwortung für den Nächsten (vgl. Gen 1,28).'},
+  {t:2,q:'Welcher Begriff aus Gen 1 passt dazu, dass Noah die Würde der Menschen verteidigt?',o:['Ebenbildlichkeit','Sabbat','Schöpfung durch das Wort','Himmelsgewölbe'],a:0,e:'Gen 1,27: Jeder Mensch ist Gottes Bild und hat Würde.'});
+ RE.CARDS.push(['Noahs Ausrichtung','Woran Noah sich orientiert: Verantwortung für Mitmenschen, Würde, Heimat für Juden, Erinnerung; handelt selbst statt abzuwarten.',2]);
+ RE.TASKS.push(
+  {t:2,afb:'Erklären + Verdeutlichen',q:'<b>Erklären Sie</b> Noah Kliegers Ausrichtung und <b>verdeutlichen Sie</b> sie mithilfe des Schaubilds zur Beziehung Gott – Welt – Mensch.',ctx:'Noah rettet als Jugendlicher jüdische Kinder, überlebt Auschwitz mit Mut und List, bringt nach dem Krieg Überlebende nach Palästina und berichtet bis ins Alter als Zeitzeuge.',umfang:'Schaubild + ca. eine Seite',
+   steps:['Ausrichtung erklären: Woran orientiert sich Noah? (Mitmenschen, Familie, Freiheit, Heimat, Erinnerung) – mit Buchsituationen.','Schaubild zeichnen: Gott oben, Welt als Rahmen, Noah als Mensch darin, dazu die anderen Menschen und die Täter.','Pfeile: Noah → Menschen (rettet, hilft), Noah → Welt (Heimat, Erinnerung), Täter → Menschen (Würde zerstört), Noah ↔ Gott (im Buch kaum sichtbar).','Verdeutlichen: Bezug zu Gen 1 (Ebenbildlichkeit, Verantwortung).','Kurzes Fazit.'],
+   sol:()=>`<p>Noahs <b>Ausrichtung</b> gilt vor allem den <b>Mitmenschen</b>: Schon als Jugendlicher schmuggelt er jüdische Kinder in die Schweiz, im Lager sucht er Verbündete, nach dem Krieg bringt er Überlebende auf der Exodus nach Palästina. Er orientiert sich an Familie, Freiheit und daran, dass die Welt nicht vergisst. <b>Im Schaubild</b> steht Noah als Mensch innerhalb der Welt. Ein dicker Pfeil zu den anderen Menschen verdeutlicht seine Verantwortung – das entspricht dem Auftrag aus <b>Gen 1,28</b>, die Schöpfung zu schützen. Ein Gegenpfeil der Täter zeigt, wie die Nationalsozialisten die Würde der Menschen zerstören, die nach <b>Gen 1,27</b> jedem als Gottes Ebenbild zukommt; Noah verteidigt diese Würde. Die Beziehung zu Gott ist im Buch kaum sichtbar: Noah wartet nicht auf Rettung, sondern handelt selbst. <b>Fazit:</b> Noah lebt das, was Gen 1 vom Menschen erwartet – Verantwortung und Achtung der Würde –, auch in der unmenschlichsten Situation.</p>`},
+  {t:2,afb:'Innerer Monolog (kurz)',q:'<b>Verfassen Sie</b> einen kurzen inneren Monolog Noahs zu der Textstelle, in der er im Sammellager Mechelen auf den Transport wartet.',ctx:'Noah ist im Sammellager in der Kaserne Dossin in Mechelen. Gerüchte gehen um, dass die Züge „in den Osten“ fahren. Niemand weiß, was dort wartet.',umfang:'ca. eine halbe Seite',
+   steps:['Einstieg mitten in der Situation (Menschenmenge, Lärm, Kinder).','Zwei bis drei starke Gedanken: Ungewissheit, Eltern, Gerüchte.','Ein Schluss mit Entscheidung oder Hoffnung.','Ich-Form, Präsens, Fragen, kurze Sätze – kein Zukunftswissen.'],
+   sol:()=>`<p style="font-style:italic">So viele Menschen. Kinder, die weinen, Alte auf ihren Koffern. Und alle fragen dasselbe: Wohin? „Arbeit im Osten“, sagen sie. Arbeit … Warum nehmen sie dann die Kinder mit? Ich darf nicht daran denken. Ob Mutter und Vater noch frei sind? Bitte. Wenigstens sie. Ich habe so viele Kinder über die Grenze gebracht – jetzt sitze ich selbst hier. Egal. Ich bleibe wach, ich bleibe stark. Irgendwie komme ich durch.</p>`});
+ RE.SPICK=RE.SPICK.map(x=>x[0]==='Noah Klieger'?[x[0],x[1].concat(['Ausrichtung: Verantwortung für Mitmenschen, Würde (Gen 1,27), Heimat, Erinnerung – im Schaubild als Pfeile Noah → Menschen/Welt verdeutlichen','Innerer Monolog (auch kurz: ½ Seite): Ich-Form, Präsens, Gedanken direkt · Fragen, Ausrufe, Gedankensprünge, „…“ · Gefühle zeigen statt sagen · nur Noahs Wissen im Moment · Aufbau: Einordnen → Situation → Gefühle → Erinnerung → Zweifel → Hoffnung'])]:x[0]==='Genesis 1'?['Schaubild Gott – Welt – Mensch',x[1].concat(['Schaubild: Gott oben · Welt als Rahmen · Mensch darin, hervorgehoben · Pfeile beschriftet (Verb + Vers) · Legende · danach jeden Pfeil erklären','Erklären = begründen mit Gen 1 · Verdeutlichen = an Beispiel/Schaubild anschaulich machen'])]:x);
 })();
 /* ---------- Widgets Reli ---------- */
 function reBox(root){ const d=document.createElement('div'); d.style.marginTop='16px'; root.appendChild(d); return d; }
@@ -4321,7 +4346,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.18';
+const APP_VERSION='5.19';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
