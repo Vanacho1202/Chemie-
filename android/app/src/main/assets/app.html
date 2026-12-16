@@ -4634,7 +4634,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.27';
+const APP_VERSION='5.28';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
@@ -5372,7 +5372,7 @@ const VOICE_CAN_REC=!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.m
 const VOICE_WV=/; wv\)/.test(navigator.userAgent);
 const VOICE={native:!!window.AndroidVoice, rec:(window.AndroidVoice||(!VOICE_WV&&(VOICE_CAN_REC||window.SpeechRecognition||window.webkitSpeechRecognition)))?true:null, api:window.SpeechRecognition||window.webkitSpeechRecognition||null, tts:'speechSynthesis' in window, r:null, on:false, talk:false};
 const STT_URL=BOT_URL.replace(/\/ask$/,'/stt');
-function voiceUseRec(){ if(!VOICE_CAN_REC) return false; if(!VOICE.api) return true; try{ if(localStorage.getItem('alkane-micmode')==='rec') return true; }catch(e){} return /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent); }
+function voiceUseRec(){ return VOICE_CAN_REC; }
 function voiceClean(t){ return String(t||'').replace(/\*\*|__|`/g,'').replace(/^\s*[-•]\s+/gm,'').replace(/<[^>]+>/g,'').replace(/e\^\(([^)]*)\)/g,'e hoch $1').replace(/\^/g,' hoch ').replace(/′/g,' Strich').replace(/√/g,'Wurzel ').replace(/·/g,' mal ').replace(/→/g,', also ').replace(/[≈]/g,' ungefähr ').replace(/\s+/g,' ').trim(); }
 function voiceSpeak(text,done){ if(!VOICE.tts){ done&&done(); return; } try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(voiceClean(text)); u.lang='de-DE'; u.rate=1.05; const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang)); if(v) u.voice=v; u.onend=()=>done&&done(); u.onerror=()=>done&&done(); speechSynthesis.speak(u); }catch(e){ done&&done(); } }
 function voiceOff(){ try{ localStorage.setItem('alkane-nomic','true'); }catch(e){} VOICE.rec=null; const m=$('#chat-mic'); if(m){ const f=$('#chat-form'); m.remove(); if(f&&!$('#chat-mhint')) { f.insertAdjacentHTML('afterend','<p class="muted" id="chat-mhint" style="font-size:.82rem;margin:6px 0 0">Das Mikrofon ist hier gesperrt. Nutze die 🎤-Taste deiner Tastatur. Oder erlaube das Mikrofon in den Einstellungen (Chrome: Schloss-Symbol neben der Adresse → Berechtigungen → Mikrofon; iPad: Einstellungen → Apps → Safari → Mikrofon) und tippe dann <button class="xlink" type="button" id="chat-mretry">🎤 nochmal versuchen</button>.</p>'); const rt=$('#chat-mretry'); if(rt) rt.addEventListener('click',()=>{ try{ localStorage.removeItem('alkane-nomic'); }catch(e){} location.reload(); }); } } toast('Nutze die 🎤-Taste deiner Tastatur'); }
@@ -5388,11 +5388,12 @@ async function voiceRecord(){
   try{ ac=new (window.AudioContext||window.webkitAudioContext)(); an=ac.createAnalyser(); an.fftSize=1024; ac.createMediaStreamSource(stream).connect(an); }catch(e){ an=null; }
   const stop=()=>{ clearTimeout(tm); if(rec.state!=='inactive') rec.stop(); };
   const loop=()=>{ if(rec.state==='inactive') return; if(an){ an.getByteTimeDomainData(buf); let mx=0; for(let k=0;k<buf.length;k++){ const v=Math.abs(buf[k]-128); if(v>mx) mx=v; } if(mx>12){ heard=true; lastLoud=Date.now(); } }
-    const now=Date.now(); if((an&&heard&&now-lastLoud>1700)||now-t0>30000||(an&&!heard&&now-t0>10000)) stop(); else tm=setTimeout(loop,100); };
+    const now=Date.now(), sec=Math.floor((now-t0)/1000), mb=$('#chat-mic'); if(mb) mb.textContent='⏹ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+    if(now-t0>120000) stop(); else tm=setTimeout(loop,200); };
   let manual=false; VOICE.stopRec=()=>{ manual=true; stop(); };
   rec.onstop=async()=>{ stream.getTracks().forEach(t=>t.stop()); try{ ac&&ac.close(); }catch(e){} voiceStop();
     const type=(rec.mimeType||mt||'audio/webm'); const blob=new Blob(chunks,{type});
-    if(blob.size<1200||(an&&!heard&&!manual)){ toast('Nichts gehört – nochmal 🎤'); return; }
+    if(blob.size<1200||(an&&!heard)){ toast('Nichts gehört – nochmal 🎤'); return; }
     const i=$('#chat-q'), m=$('#chat-mic'); if(i) i.placeholder='Alki schreibt mit …'; if(m){ m.disabled=true; m.textContent='⏳'; }
     try{ const b64=await new Promise((ok,bad)=>{ const fr=new FileReader(); fr.onload=()=>ok(String(fr.result).split(',')[1]||''); fr.onerror=bad; fr.readAsDataURL(blob); });
       const r=await fetch(STT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({audio:b64,mime:type})});
@@ -5400,7 +5401,7 @@ async function voiceRecord(){
       if(j.text){ botAskVoice(j.text); } else toast(r.ok?'Nichts verstanden – nochmal 🎤':'Spracheingabe gerade nicht möglich'); }
     catch(e){ toast('Keine Verbindung – Server wacht evtl. gerade auf, gleich nochmal'); }
     finally{ const m2=$('#chat-mic'); if(m2){ m2.disabled=false; m2.textContent='🎤'; } const i2=$('#chat-q'); if(i2) i2.placeholder=FACH.botPh; } };
-  rec.start(); VOICE.on=true; const m=$('#chat-mic'); if(m){ m.classList.add('rec'); m.textContent='⏹'; } toast('Sprich jetzt – ⏹ wenn fertig'); loop(); }
+  rec.start(); VOICE.on=true; const m=$('#chat-mic'); if(m){ m.classList.add('rec'); m.textContent='⏹'; } toast('Sprich jetzt – Pausen sind okay. Fertig? ⏹ drücken'); loop(); }
 function voiceListen(again){ if(!VOICE.rec) return; if(VOICE.native){ try{ window.AndroidVoice.start(); }catch(e){ toast('Spracheingabe geht nicht'); } return; }
   if(voiceUseRec()) return voiceRecord();
   if(VOICE.on){ try{ VOICE.r.stop(); }catch(e){ voiceStop(); } return; }
