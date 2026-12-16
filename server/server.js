@@ -591,18 +591,27 @@ const server = http.createServer((req, res) => {
         const f = fachIn(m.fach);
         const VOC = { mathe: 'Ableitung, Produktregel, Kettenregel, e-Funktion, e hoch, ln, Logarithmus, Wurzel, Extrempunkt, Hochpunkt, Tiefpunkt, Sattelpunkt, Tangente, Normale, Steigung, Stammfunktion, Integral, lineare Substitution, Formansatz, Koeffizientenvergleich, Funktionenschar, Parameter, Fläche zwischen zwei Graphen, Schnittstelle, Grenzwert, f Strich von x', bio: 'PCR, Gelelektrophorese, Plasmid, Restriktionsenzym, Insulin, RNA-Interferenz, Stammbaum, autosomal, X-chromosomal, rezessiv, dominant, Genotyp, Punnett', reli: 'Noah Klieger, Belgien, Mechelen, Kaserne Dossin, innerer Monolog, Schaubild, Genesis, Ebenbildlichkeit, Herrschaftsauftrag, Geschöpflichkeit, JHWH', powi: 'EU, Rat, Kommission, Parlament, Binnenmarkt, Lobbyismus, Integration, Supranationalismus', geschichte: 'Bismarck, Emser Depesche, Reichsgründung, Einigungskriege, Industrialisierung', deutsch: 'Szenenanalyse, Auftritt, Figur, Monolog', chemie: 'Alkane, Isomere, Polarität, Van-der-Waals' }[f] || '';
         const prompt = `Transkribiere diese Sprachaufnahme eines Schülers (Fach: ${FACH_NAME[f] || f}) wörtlich und korrekt auf Deutsch. Nachdenkpausen, „ähm“ und Wiederholungen lässt du weg. WICHTIG: Schreibe ausschließlich Wörter, die in der Aufnahme wirklich gesprochen werden – erfinde niemals etwas dazu und ergänze keine Sätze. Ist keine menschliche Sprache zu hören (nur Töne, Piepen, Rauschen, Musik oder Stille), antworte exakt LEER. Die folgenden Fachbegriffe sind nur eine Hilfe für die richtige Schreibweise, falls sie tatsächlich gesagt werden: ${VOC}. Schreibe Formeln so, wie ein Schüler sie tippen würde (z. B. x², e^(0,5x), f'(x)). Gib nur den gesprochenen Text aus, ohne Anführungszeichen und ohne Kommentar. Wenn nichts Verständliches gesagt wird, gib genau LEER aus.`;
-        for (const model of [SMART_MODEL, GEMINI_MODEL, ...MODEL_CANDIDATES].filter((x, i, a) => x && a.indexOf(x) === i)) {
+        const stt = async (model, text) => {
           const generationConfig = { temperature: 0, maxOutputTokens: 400 };
           if (thinkingSupported) generationConfig.thinkingConfig = thinkCfg(model);
-          const r = await httpsReq(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ inline_data: { mime_type: mime, data: audio } }, { text: prompt }] }], generationConfig }), timeout: 30000 });
+          const r = await httpsReq(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ inline_data: { mime_type: mime, data: audio } }, { text }] }], generationConfig }), timeout: 30000 });
           const raw = await readAll(r);
-          if (r.statusCode !== 200) { console.log('STT', model, r.statusCode, raw.slice(0, 200)); continue; }
-          let text = ''; try { text = (JSON.parse(raw).candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('').trim(); } catch {}
-          if (/^LEER\.?$/i.test(text)) text = '';
-          console.log('STT:', text.length, 'Zeichen in', Date.now() - t0, 'ms');
-          return json(200, { text: text.slice(0, 500) });
-        }
-        json(502, { error: 'ai_failed' });
+          if (r.statusCode !== 200) { console.log('STT', model, r.statusCode, raw.slice(0, 200)); return null; }
+          let out = ''; try { out = (JSON.parse(raw).candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('').trim(); } catch {}
+          return /^LEER\.?$/i.test(out) ? '' : out;
+        };
+        // 1) schnelles Modell prüft nüchtern, ob überhaupt gesprochen wird (verhindert erfundene Sätze)
+        const gate = 'Transkribiere die gesprochenen Wörter dieser Aufnahme wörtlich auf Deutsch. Ist keine menschliche Sprache zu hören (nur Töne, Rauschen, Stille), antworte exakt LEER. Nur der Text, kein Kommentar.';
+        let first = null;
+        for (const model of [GEMINI_MODEL, ...MODEL_CANDIDATES].filter((x, i, a) => a.indexOf(x) === i)) { first = await stt(model, gate); if (first !== null) break; }
+        if (first === null) return json(502, { error: 'ai_failed' });
+        if (!first) { console.log('STT: keine Sprache', Date.now() - t0, 'ms'); return json(200, { text: '' }); }
+        // 2) stärkeres Modell schreibt sauber mit Fachbegriffen ab
+        let best = null;
+        if (SMART_MODEL && SMART_MODEL !== GEMINI_MODEL) best = await stt(SMART_MODEL, prompt + ` Eine schnelle Erstabschrift lautete: „${first.slice(0, 400)}“ – nutze sie nur als Hinweis und korrigiere Hörfehler anhand der Aufnahme.`);
+        const text = (best || first).slice(0, 500);
+        console.log('STT:', text.length, 'Zeichen in', Date.now() - t0, 'ms');
+        json(200, { text });
       } catch (e) { console.log('STT-Fehler:', e.message); json(502, { error: 'ai_failed' }); }
     });
     return;
