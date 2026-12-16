@@ -575,6 +575,36 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+  if (req.method === 'POST' && req.url.startsWith('/stt')) {
+    // Spracheingabe: Audio (base64) → Text über Gemini
+    let body = '';
+    req.on('data', c => { body += c; if (body.length > 3000000) req.destroy(); });
+    req.on('end', async () => {
+      if (!GEMINI_KEY) return json(503, { error: 'no_key' });
+      const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0];
+      if (limited('stt:' + ip, 40)) return json(429, { error: 'Zu viele Aufnahmen. Warte kurz.' });
+      let m; try { m = JSON.parse(body); } catch { return json(400, { error: 'bad_json' }); }
+      const audio = String(m.audio || ''), mime = String(m.mime || 'audio/webm').split(';')[0].toLowerCase();
+      if (!/^audio\/(webm|mp4|m4a|ogg|wav|mpeg|aac|x-aac)$/.test(mime) || audio.length < 200) return json(400, { error: 'bad_audio' });
+      const t0 = Date.now();
+      try {
+        const prompt = 'Transkribiere diese Sprachaufnahme wörtlich auf Deutsch. Gib nur den gesprochenen Text aus, ohne Anführungszeichen, ohne Kommentar. Schreibe mathematische Ausdrücke so, wie ein Schüler sie tippen würde (z. B. x², e^(0,5x)). Wenn nichts Verständliches gesagt wird, gib genau LEER aus.';
+        for (const model of [GEMINI_MODEL, ...MODEL_CANDIDATES.filter(x => x !== GEMINI_MODEL)]) {
+          const generationConfig = { temperature: 0, maxOutputTokens: 400 };
+          if (thinkingSupported) generationConfig.thinkingConfig = thinkCfg(model);
+          const r = await httpsReq(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ inline_data: { mime_type: mime, data: audio } }, { text: prompt }] }], generationConfig }), timeout: 30000 });
+          const raw = await readAll(r);
+          if (r.statusCode !== 200) { console.log('STT', model, r.statusCode, raw.slice(0, 200)); continue; }
+          let text = ''; try { text = (JSON.parse(raw).candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('').trim(); } catch {}
+          if (/^LEER\.?$/i.test(text)) text = '';
+          console.log('STT:', text.length, 'Zeichen in', Date.now() - t0, 'ms');
+          return json(200, { text: text.slice(0, 500) });
+        }
+        json(502, { error: 'ai_failed' });
+      } catch (e) { console.log('STT-Fehler:', e.message); json(502, { error: 'ai_failed' }); }
+    });
+    return;
+  }
   if (req.method === 'POST' && req.url.startsWith('/cards')) {
     let body = '';
     req.on('data', c => { body += c; if (body.length > 5000) req.destroy(); });

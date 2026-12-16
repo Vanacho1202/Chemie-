@@ -4634,7 +4634,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.26';
+const APP_VERSION='5.27';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
@@ -5368,24 +5368,52 @@ async function botAsk(q){
   if(navigator.vibrate){ try{navigator.vibrate(20);}catch(e){} }
 }
 /* Sprache: Spracheingabe (Web Speech API) und Vorlesen */
-const VOICE={native:!!window.AndroidVoice, rec:window.AndroidVoice?function(){}:(/; wv\)|\bwv\b.*Chrome/.test(navigator.userAgent)||(()=>{ try{ return JSON.parse(localStorage.getItem('alkane-nomic')); }catch(e){ return false; } })())?null:(window.SpeechRecognition||window.webkitSpeechRecognition||null), tts:'speechSynthesis' in window, r:null, on:false, talk:false};
+const VOICE_CAN_REC=!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+const VOICE_WV=/; wv\)/.test(navigator.userAgent);
+const VOICE={native:!!window.AndroidVoice, rec:(window.AndroidVoice||(!VOICE_WV&&(VOICE_CAN_REC||window.SpeechRecognition||window.webkitSpeechRecognition)))?true:null, api:window.SpeechRecognition||window.webkitSpeechRecognition||null, tts:'speechSynthesis' in window, r:null, on:false, talk:false};
+const STT_URL=BOT_URL.replace(/\/ask$/,'/stt');
+function voiceUseRec(){ if(!VOICE_CAN_REC) return false; if(!VOICE.api) return true; try{ if(localStorage.getItem('alkane-micmode')==='rec') return true; }catch(e){} return /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent); }
 function voiceClean(t){ return String(t||'').replace(/\*\*|__|`/g,'').replace(/^\s*[-•]\s+/gm,'').replace(/<[^>]+>/g,'').replace(/e\^\(([^)]*)\)/g,'e hoch $1').replace(/\^/g,' hoch ').replace(/′/g,' Strich').replace(/√/g,'Wurzel ').replace(/·/g,' mal ').replace(/→/g,', also ').replace(/[≈]/g,' ungefähr ').replace(/\s+/g,' ').trim(); }
 function voiceSpeak(text,done){ if(!VOICE.tts){ done&&done(); return; } try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(voiceClean(text)); u.lang='de-DE'; u.rate=1.05; const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang)); if(v) u.voice=v; u.onend=()=>done&&done(); u.onerror=()=>done&&done(); speechSynthesis.speak(u); }catch(e){ done&&done(); } }
 function voiceOff(){ try{ localStorage.setItem('alkane-nomic','true'); }catch(e){} VOICE.rec=null; const m=$('#chat-mic'); if(m){ const f=$('#chat-form'); m.remove(); if(f&&!$('#chat-mhint')) { f.insertAdjacentHTML('afterend','<p class="muted" id="chat-mhint" style="font-size:.82rem;margin:6px 0 0">Das Mikrofon ist hier gesperrt. Nutze die 🎤-Taste deiner Tastatur. Oder erlaube das Mikrofon in den Einstellungen (Chrome: Schloss-Symbol neben der Adresse → Berechtigungen → Mikrofon; iPad: Einstellungen → Apps → Safari → Mikrofon) und tippe dann <button class="xlink" type="button" id="chat-mretry">🎤 nochmal versuchen</button>.</p>'); const rt=$('#chat-mretry'); if(rt) rt.addEventListener('click',()=>{ try{ localStorage.removeItem('alkane-nomic'); }catch(e){} location.reload(); }); } } toast('Nutze die 🎤-Taste deiner Tastatur'); }
-function voiceStop(){ try{ VOICE.r&&VOICE.r.abort(); }catch(e){} VOICE.on=false; const m=$('#chat-mic'); if(m){ m.classList.remove('rec'); m.textContent='🎤'; } }
+function voiceStop(){ try{ VOICE.r&&VOICE.r.abort&&VOICE.r.abort(); }catch(e){} VOICE.r=null; VOICE.on=false; const m=$('#chat-mic'); if(m){ m.classList.remove('rec'); m.textContent='🎤'; } }
 window.alkVoiceResult=function(t,err){ const i=$('#chat-q'); voiceStop(); if(t&&String(t).trim()){ if(i) i.value=''; botAskVoice(String(t).trim()); } else if(err) toast('Spracheingabe: '+err); };
+async function voiceRecord(){
+  if(VOICE.on){ VOICE.stopRec&&VOICE.stopRec(); return; }
+  let stream; try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ voiceOff(); return; }
+  const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus']; const mt=types.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+  let rec; try{ rec=new MediaRecorder(stream, mt?{mimeType:mt}:undefined); }catch(e){ stream.getTracks().forEach(t=>t.stop()); toast('Aufnahme geht auf diesem Gerät nicht'); return; }
+  const chunks=[]; rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
+  let ac=null, an=null, tm=null, heard=false, lastLoud=Date.now(); const t0=Date.now(), buf=new Uint8Array(1024);
+  try{ ac=new (window.AudioContext||window.webkitAudioContext)(); an=ac.createAnalyser(); an.fftSize=1024; ac.createMediaStreamSource(stream).connect(an); }catch(e){ an=null; }
+  const stop=()=>{ clearTimeout(tm); if(rec.state!=='inactive') rec.stop(); };
+  const loop=()=>{ if(rec.state==='inactive') return; if(an){ an.getByteTimeDomainData(buf); let mx=0; for(let k=0;k<buf.length;k++){ const v=Math.abs(buf[k]-128); if(v>mx) mx=v; } if(mx>12){ heard=true; lastLoud=Date.now(); } }
+    const now=Date.now(); if((an&&heard&&now-lastLoud>1700)||now-t0>30000||(an&&!heard&&now-t0>10000)) stop(); else tm=setTimeout(loop,100); };
+  VOICE.stopRec=stop;
+  rec.onstop=async()=>{ stream.getTracks().forEach(t=>t.stop()); try{ ac&&ac.close(); }catch(e){} voiceStop();
+    const type=(rec.mimeType||mt||'audio/webm'); const blob=new Blob(chunks,{type});
+    if(blob.size<1200||(an&&!heard)){ toast('Nichts gehört – nochmal 🎤'); return; }
+    const i=$('#chat-q'), m=$('#chat-mic'); if(i) i.placeholder='Alki schreibt mit …'; if(m){ m.disabled=true; m.textContent='⏳'; }
+    try{ const b64=await new Promise((ok,bad)=>{ const fr=new FileReader(); fr.onload=()=>ok(String(fr.result).split(',')[1]||''); fr.onerror=bad; fr.readAsDataURL(blob); });
+      const r=await fetch(STT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({audio:b64,mime:type})});
+      const j=await r.json().catch(()=>({}));
+      if(j.text){ botAskVoice(j.text); } else toast(r.ok?'Nichts verstanden – nochmal 🎤':'Spracheingabe gerade nicht möglich'); }
+    catch(e){ toast('Keine Verbindung – Server wacht evtl. gerade auf, gleich nochmal'); }
+    finally{ const m2=$('#chat-mic'); if(m2){ m2.disabled=false; m2.textContent='🎤'; } const i2=$('#chat-q'); if(i2) i2.placeholder=FACH.botPh; } };
+  rec.start(); VOICE.on=true; const m=$('#chat-mic'); if(m){ m.classList.add('rec'); m.textContent='⏹'; } toast('Sprich jetzt – ⏹ wenn fertig'); loop(); }
 function voiceListen(again){ if(!VOICE.rec) return; if(VOICE.native){ try{ window.AndroidVoice.start(); }catch(e){ toast('Spracheingabe geht nicht'); } return; }
+  if(voiceUseRec()) return voiceRecord();
   if(VOICE.on){ try{ VOICE.r.stop(); }catch(e){ voiceStop(); } return; }
   const safari=/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
-  const r=new VOICE.rec(); VOICE.r=r; r.lang='de-DE'; r.interimResults=true; r.continuous=!(safari||again); r.maxAlternatives=1;
+  const r=new VOICE.api(); VOICE.r=r; r.lang='de-DE'; r.interimResults=true; r.continuous=!(safari||again); r.maxAlternatives=1;
   const i=$('#chat-q'), m=$('#chat-mic'); let fin='', heard=false, sil=null, err='';
   const arm=()=>{ if(!r.continuous) return; clearTimeout(sil); sil=setTimeout(()=>{ try{ r.stop(); }catch(e){} }, heard?1800:8000); };
   r.onstart=()=>{ VOICE.on=true; if(m){ m.classList.add('rec'); m.textContent='⏹'; } if(i) i.placeholder='Ich höre zu … (⏹ zum Beenden)'; toast('Sprich jetzt'); arm(); };
   r.onresult=e=>{ heard=true; let tmp=''; fin=''; for(let k=0;k<e.results.length;k++){ const t=e.results[k][0].transcript; if(e.results[k].isFinal) fin+=t+' '; else tmp+=t; } if(i) i.value=(fin+tmp).replace(/\s+/g,' ').trim(); arm(); };
-  r.onerror=e=>{ err=e.error||'unbekannt'; if(err==='not-allowed'||err==='service-not-allowed'){ clearTimeout(sil); voiceStop(); voiceOff(); } };
+  r.onerror=e=>{ err=e.error||'unbekannt'; if(err==='not-allowed'){ clearTimeout(sil); voiceStop(); voiceOff(); } else if(err==='service-not-allowed'){ err='aborted'; } };
   r.onend=()=>{ clearTimeout(sil); const q=(i&&i.value||'').trim(); voiceStop(); if(i) i.placeholder=FACH.botPh;
     if(q){ i.value=''; botAskVoice(q); }
-    else if(err==='aborted'&&!again){ setTimeout(()=>voiceListen(true),250); }
+    else if((err==='aborted'||err==='network'||err==='language-not-supported')&&VOICE_CAN_REC){ try{ localStorage.setItem('alkane-micmode','rec'); }catch(e){} setTimeout(voiceRecord,250); }
     else if(err&&err!=='not-allowed'&&err!=='service-not-allowed') toast(err==='network'?'Die Spracherkennung deines Browsers ist nicht erreichbar. Nutze Chrome oder die 🎤-Taste der Tastatur.':err==='no-speech'?'Nichts gehört – nochmal 🎤 und deutlich sprechen':err==='audio-capture'?'Kein Mikrofon gefunden':err==='aborted'?'Die Spracheingabe wurde vom Gerät abgebrochen. Nutze die 🎤-Taste der Tastatur.':'Spracheingabe-Fehler: '+err);
     else if(!err) toast('Nichts erkannt. Falls das immer passiert: 🎤-Taste der Tastatur nutzen.'); };
   try{ r.start(); }catch(e){ voiceStop(); toast('Spracheingabe konnte nicht starten'); } }
