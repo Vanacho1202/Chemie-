@@ -4239,6 +4239,8 @@ const MA={};
 const YT_MA='yt:';
 const maN=(v,d=3)=>{ const r=Math.round(v*10**d)/10**d; return (Object.is(r,-0)?0:r).toString().replace('.',',').replace('-','−'); };
 const maE=x=>`e<sup>${x}</sup>`;
+const maQ=v=>{ if(Math.abs(v*1000-Math.round(v*1000))<1e-9) return maN(v); for(let q=2;q<=60;q++){ const p=Math.round(v*q); if(Math.abs(v*q-p)<1e-9) return (p<0?'−':'')+Math.abs(p)+'/'+q; } return maN(v); };
+const maQK=k=>k===1?'':k===-1?'−':(String(maQ(k)).includes('/')?'('+maQ(k)+')·':maQ(k));
 const maK=k=>k===1?'':k===-1?'−':maN(k);
 const maLin=(m,n)=>`${maK(m)}x${n?(n>0?' + ':' − ')+maN(Math.abs(n)):''}`;
 const maSgn=v=>v<0?' − '+maN(-v):' + '+maN(v);
@@ -4264,8 +4266,9 @@ const maSgn=v=>v<0?' − '+maN(-v):' + '+maN(v);
  {id:1,title:'Ableiten und Extrempunkte',short:'Produkt- und Kettenregel mit e und ln',
   goals:['Funktionen mit e<sup>…</sup> und ln mit Produkt- und Kettenregel ableiten','f′(x) = 0 mit dem Satz vom Nullprodukt lösen','Extrempunkte berechnen (x- und y-Koordinate)'],
   html:`<h3>Die Regeln</h3><div class="tbl"><table>${MA.REGELN.slice(0,8).map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>
+  <div class="merk"><span class="merk-label">Produkt- und Kettenregel</span>Ja – bei f(x) = x³·e<sup>0,2x</sup> brauchst du <b>beide</b>: die <b>Produktregel</b>, weil zwei Funktionen malgenommen werden, und die <b>Kettenregel</b>, um v = e<sup>0,2x</sup> abzuleiten (innere Ableitung 0,2).</div>
   <h3>Das Kochrezept für Extrempunkte</h3><ol><li><b>Ableiten</b> mit Produktregel: u und v hinschreiben, u′ und v′ bilden.</li><li><b>e<sup>…</sup> ausklammern</b>: f′(x) = e<sup>…</sup>·(…)</li><li><b>f′(x) = 0</b>: e<sup>…</sup> ist nie 0 → nur die Klammer = 0 setzen (Satz vom Nullprodukt).</li><li><b>y-Koordinate</b>: x in die <b>Ausgangsfunktion f</b> einsetzen (nicht in f′!).</li><li>Wenn verlangt: Vorzeichenwechsel prüfen (Hoch- oder Tiefpunkt).</li></ol>
-  <h3>Beispiel aus Übung A: f(x) = x³·${maE('0,2x')}</h3><div class="expl"><ol style="margin:0"><li>u = x³, u′ = 3x² · v = ${maE('0,2x')}, v′ = 0,2·${maE('0,2x')}</li><li>f′(x) = 3x²·${maE('0,2x')} + x³·0,2·${maE('0,2x')} = ${maE('0,2x')}·(3x² + 0,2x³) = x²·${maE('0,2x')}·(3 + 0,2x)</li><li>f′(x) = 0 → x² = 0 → x = 0 (kein Vorzeichenwechsel, Sattelpunkt) oder 3 + 0,2x = 0 → <b>x = −15</b></li><li>f(−15) = (−15)³·${maE('−3')} = −3375·${maE('−3')} ≈ <b>−168,03</b> → Tiefpunkt <b>T(−15 | −168,03)</b></li></ol></div>
+  <h3>Beispiel aus Übung A: f(x) = x³·${maE('0,2x')}</h3><div class="expl"><ol style="margin:0"><li>Produktregel: u = x³, u′ = 3x² · v = ${maE('0,2x')}, Kettenregel: v′ = 0,2·${maE('0,2x')}</li><li>f′(x) = 3x²·${maE('0,2x')} + x³·0,2·${maE('0,2x')} = ${maE('0,2x')}·(3x² + 0,2x³) = x²·${maE('0,2x')}·(3 + 0,2x)</li><li>f′(x) = 0 → x² = 0 → x = 0 (kein Vorzeichenwechsel, Sattelpunkt) oder 3 + 0,2x = 0 → <b>x = −15</b></li><li>f(−15) = (−15)³·${maE('−3')} = −3375·${maE('−3')} ≈ <b>−168,03</b> → Tiefpunkt <b>T(−15 | −168,03)</b></li></ol></div>
   <h3>Mit ln: g(x) = ln(x)·x² (Übung B)</h3><div class="expl"><ol style="margin:0"><li>u = ln(x), u′ = 1/x · v = x², v′ = 2x</li><li>g′(x) = (1/x)·x² + ln(x)·2x = x + 2x·ln(x) = x·(1 + 2·ln(x))</li><li>x = 0 geht nicht (ln nur für x &gt; 0) → 1 + 2·ln(x) = 0 → ln(x) = −0,5 → <b>x = e<sup>−0,5</sup> ≈ 0,607</b></li></ol></div>
   <div class="merk"><span class="merk-label">Typische Fehler</span>Bei e<sup>0,2x</sup> die innere Ableitung 0,2 vergessen · e<sup>…</sup> = 0 setzen (geht nie!) · y-Wert in f′ statt in f einsetzen.</div>`,
   widget:'ma_abl'},
@@ -4312,31 +4315,32 @@ const maSgn=v=>v<0?' − '+maN(-v):' + '+maN(v);
   const inner=`${n} ${k<0?'−':'+'} ${maN(Math.abs(k))}x`;
   const pre=n===1?'':n===2?'x·':'x²·';
   const y=xs**n*Math.exp(k*xs);
-  return {q:`f(x) = ${fx}`,steps:[`u = ${n===1?'x':'x'+(n===2?'²':'³')}, u′ = ${n===1?'1':n+(n===2?'x':'x²')} · v = ${maE(maK(k)+'x')}, v′ = ${maN(k)}·${maE(maK(k)+'x')}`,
-   `f′(x) = ${pre}${maE(maK(k)+'x')}·(${inner})`,
-   `f′(x) = 0 → ${n>1?'x = 0 oder ':''}${inner} = 0 → <b>x = ${maN(xs)}</b>`,
-   `f(${maN(xs)}) ≈ <b>${maN(y)}</b> → Extrempunkt (${maN(xs)} | ${maN(y)})`],ans:maN(xs),wrong:[maN(-xs),maN(n*k),maN(-k/n)]}; };
+  return {q:`f(x) = ${fx}`,steps:[`<b>Produktregel</b> mit u = ${n===1?'x':'x'+(n===2?'²':'³')}, u′ = ${n===1?'1':n+(n===2?'x':'x²')} und v = ${maE(maK(k)+'x')}. <b>Kettenregel</b> für v′: äußere Ableitung ${maE(maK(k)+'x')} mal innere Ableitung ${maN(k)} → v′ = ${maN(k)}·${maE(maK(k)+'x')}`,
+   `f′(x) = u′·v + u·v′ = ${n===1?'':n+(n===2?'x':'x²')+'·'}${maE(maK(k)+'x')}${n===1?'':''} + ${n===1?'x':'x'+(n===2?'²':'³')}·${k<0?'('+maN(k)+')':maN(k)}·${maE(maK(k)+'x')}`,
+   `Ausklammern: f′(x) = ${pre}${maE(maK(k)+'x')}·(${inner})`,
+   `f′(x) = 0: ${maE(maK(k)+'x')} ist nie 0 → ${n>1?'x = 0 (kein Vorzeichenwechsel) oder ':''}${inner} = 0 → <b>x = ${maN(xs)}</b>`,
+   `y-Wert in f einsetzen: f(${maN(xs)}) ≈ <b>${maN(y)}</b> → Extrempunkt (${maN(xs)} | ${maN(y)})`],ans:maN(xs),wrong:[maN(-xs),maN(n*k),maN(-k/n)]}; };
  MA.mkTan=()=>{ const typ=pick(['poly','wurzel','ln']);
   if(typ==='poly'){ const a=pick([0.5,1,2,-1]), c=pick([-3,-1,2,4]), x0=pick([-2,-1,1,2,3]); const f=x=>a*x*x+c, m=2*a*x0, y0=f(x0), b=y0-m*x0;
-   return {q:`f(x) = ${maK(a)}x²${maSgn(c)}, Punkt P(${maN(x0)} | f(${maN(x0)}))`,steps:[`f(${maN(x0)}) = ${maN(y0)}`,`f′(x) = ${maN(2*a)}x → f′(${maN(x0)}) = ${maN(m)}`,`t(x) = ${maN(m)}·(x ${x0<0?'+ '+(-x0):'− '+x0}) + ${maN(y0)}`,`<b>t(x) = ${maN(m)}x${maSgn(b)}</b> · Normalensteigung: ${m?maN(-1/m):'senkrecht'}`],ans:`t(x) = ${maN(m)}x${maSgn(b)}`,wrong:[`t(x) = ${maN(m)}x${maSgn(y0)}`,`t(x) = ${maN(y0)}x${maSgn(m)}`,`t(x) = ${maN(-m)}x${maSgn(b)}`]}; }
+   return {q:`f(x) = ${maK(a)}x²${maSgn(c)}, Punkt P(${maN(x0)} | f(${maN(x0)}))`,steps:[`f(${maN(x0)}) = ${maN(y0)}`,`f′(x) = ${maN(2*a)}x → f′(${maN(x0)}) = ${maN(m)}`,`t(x) = ${maN(m)}·(x ${x0<0?'+ '+(-x0):'− '+x0})${maSgn(y0)}`,`<b>t(x) = ${maN(m)}x${maSgn(b)}</b> · Normalensteigung: ${m?maN(-1/m):'senkrecht'}`],ans:`t(x) = ${maN(m)}x${maSgn(b)}`,wrong:[`t(x) = ${maN(m)}x${maSgn(y0)}`,`t(x) = ${maN(y0)}x${maSgn(m)}`,`t(x) = ${maN(-m)}x${maSgn(b)}`]}; }
   if(typ==='wurzel'){ const [c,x0]=pick([[5,2],[16,3],[9,4],[8,1],[7,3]]); const y0=Math.sqrt(x0*x0+c), m=x0/y0, b=y0-m*x0;
-   return {q:`f(x) = √(x² + ${c}), Punkt P(${x0} | f(${x0}))`,steps:[`f(${x0}) = √${x0*x0+c} ≈ ${maN(y0)}`,`Kettenregel: f′(x) = x / √(x² + ${c}) → f′(${x0}) ≈ ${maN(m)}`,`t(x) = ${maN(m)}·(x − ${x0}) + ${maN(y0)}`,`<b>t(x) ≈ ${maN(m)}x${maSgn(b)}</b> · Normalensteigung ≈ ${maN(-1/m)}`],ans:`t(x) ≈ ${maN(m)}x${maSgn(b)}`,wrong:[`t(x) ≈ ${maN(2*x0)}x${maSgn(y0-2*x0*x0)}`,`t(x) ≈ ${maN(m)}x${maSgn(y0)}`,`t(x) ≈ ${maN(-1/m)}x${maSgn(y0+x0/m)}`]}; }
+   return {q:`f(x) = √(x² + ${c}), Punkt P(${x0} | f(${x0}))`,steps:[`f(${x0}) = √${x0*x0+c} ≈ ${maN(y0)}`,`Kettenregel: f′(x) = x / √(x² + ${c}) → f′(${x0}) ≈ ${maN(m)}`,`t(x) = ${maN(m)}·(x − ${x0})${maSgn(y0)}`,`<b>t(x) ≈ ${maN(m)}x${maSgn(b)}</b> · Normalensteigung ≈ ${maN(-1/m)}`],ans:`t(x) ≈ ${maN(m)}x${maSgn(b)}`,wrong:[`t(x) ≈ ${maN(2*x0)}x${maSgn(y0-2*x0*x0)}`,`t(x) ≈ ${maN(m)}x${maSgn(y0)}`,`t(x) ≈ ${maN(-1/m)}x${maSgn(y0+x0/m)}`]}; }
   const x0=pick([1,2,3,4]); const y0=x0*Math.log(x0), m=1+Math.log(x0), b=y0-m*x0;
-  return {q:`f(x) = ln(x)·x, Punkt P(${x0} | f(${x0}))`,steps:[`f(${x0}) = ${x0}·ln(${x0}) ≈ ${maN(y0)}`,`f′(x) = 1 + ln(x) → f′(${x0}) ≈ ${maN(m)}`,`t(x) = ${maN(m)}·(x − ${x0}) + ${maN(y0)}`,`<b>t(x) ≈ ${maN(m)}x${maSgn(b)}</b> (genau: (1 + ln ${x0})·x − ${x0})`],ans:`t(x) ≈ ${maN(m)}x${maSgn(b)}`,wrong:[`t(x) ≈ ${maN(1/x0)}x${maSgn(y0-1)}`,`t(x) ≈ ${maN(m)}x${maSgn(y0)}`,`t(x) ≈ ${maN(Math.log(x0))}x${maSgn(y0-Math.log(x0)*x0)}`]}; };
- MA.mkSub=()=>{ const a=pick([0.5,1,2,3,4,5,6]), m=pick([0.2,0.5,2,3,4,-0.5,-2]), n=pick([-3,-1,1,2,3,5]); const c=a/m;
+  return {q:`f(x) = ln(x)·x, Punkt P(${x0} | f(${x0}))`,steps:[`f(${x0}) = ${x0}·ln(${x0}) ≈ ${maN(y0)}`,`f′(x) = 1 + ln(x) → f′(${x0}) ≈ ${maN(m)}`,`t(x) = ${maN(m)}·(x − ${x0})${maSgn(y0)}`,`<b>t(x) ≈ ${maN(m)}x${maSgn(b)}</b> (genau: (1 + ln ${x0})·x − ${x0})`],ans:`t(x) ≈ ${maN(m)}x${maSgn(b)}`,wrong:[`t(x) ≈ ${maN(1/x0)}x${maSgn(y0-1)}`,`t(x) ≈ ${maN(m)}x${maSgn(y0)}`,`t(x) ≈ ${maN(Math.log(x0))}x${maSgn(y0-Math.log(x0)*x0)}`]}; };
+ MA.mkSub=()=>{ const a=pick([0.5,1,2,3,4,5,6]), m=pick([0.2,0.5,2,3,4,-0.5,-2]), n=pick([-3,-1,1,2,3,5]); const c=a/m, cs=maQ(c), cpre=String(cs).includes('/')?'('+cs+')':cs;
   const ex=maLin(m,n);
-  return {q:`∫ ${a===1?'':maN(a)+'·'}${maE(ex)} dx`,steps:[`Innere Funktion: z = ${ex}, innere Ableitung m = ${maN(m)}`,`Durch m teilen: ${maN(a)} : ${maN(m)} = ${maN(c)}`,`<b>F(x) = ${maN(c)}·${maE(ex)} + C</b>`,`Probe: ${maN(c)}·(${maN(m)})·${maE(ex)} = ${maN(a)}·${maE(ex)} ✓`],ans:`${maN(c)}·${maE(ex)} + C`,wrong:[`${maN(a*m)}·${maE(ex)} + C`,`${maN(a)}·${maE(ex)} + C`,`${maN(c)}·x·${maE(ex)} + C`]}; };
+  return {q:`∫ ${a===1?'':maN(a)+'·'}${maE(ex)} dx`,steps:[`Innere Funktion: z = ${ex}, innere Ableitung m = ${maN(m)}`,`Durch m teilen: ${maN(a)} : ${m<0?'('+maN(m)+')':maN(m)} = ${cs}`,`<b>F(x) = ${cpre}·${maE(ex)} + C</b>`,`Probe durch Ableiten: ${cpre}·${m<0?'('+maN(m)+')':maN(m)}·${maE(ex)} = ${maN(a)}·${maE(ex)} ✓`],ans:`${cpre}·${maE(ex)} + C`,wrong:[`${maN(a*m)}·${maE(ex)} + C`,`${maN(a)}·${maE(ex)} + C`,`${cpre}·x·${maE(ex)} + C`]}; };
  MA.mkForm=()=>{ const k=pick([1,2,-1,0.5]), p=pick([[1,0,2],[1,0,0],[1,2,0],[2,0,1],[1,-1,3]]);
   const [P,Q,R]=p; const a=P/k, b=(Q-2*a)/k, c=(R-b)/k;
-  const poly=(A,B,C)=>[A?maK(A)+'x²':'',B?(B>0?' + ':' − ')+maK(Math.abs(B))+'x':'',C?(C>0?' + ':' − ')+maN(Math.abs(C)):''].join('').replace(/^ \+ /,'').replace(/^ − /,'−')||'0';
-  return {q:`f(x) = (${poly(P,Q,R)})·${maE(maK(k)+'x')} – Stammfunktion mit Formansatz`,steps:[`Ansatz: F(x) = (ax² + bx + c)·${maE(maK(k)+'x')}`,`F′(x) = (${maN(k)}a·x² + (2a + ${maN(k)}b)·x + (b + ${maN(k)}c))·${maE(maK(k)+'x')}`,`Vergleich: ${maN(k)}a = ${P} → a = ${maN(a)} · 2a + ${maN(k)}b = ${Q} → b = ${maN(b)} · b + ${maN(k)}c = ${R} → c = ${maN(c)}`,`<b>F(x) = (${poly(a,b,c)})·${maE(maK(k)+'x')}</b>`],ans:`(${poly(a,b,c)})·${maE(maK(k)+'x')}`,wrong:[`(${poly(P*k,Q,R)})·${maE(maK(k)+'x')}`,`(${poly(a,-b||1,c)})·${maE(maK(k)+'x')}`,`(${poly(a,b,R)})·${maE(maK(k)+'x')}`]}; };
+  const poly=(A,B,C)=>[A?maQK(A)+'x²':'',B?(B>0?' + ':' − ')+maQK(Math.abs(B))+'x':'',C?(C>0?' + ':' − ')+maQ(Math.abs(C)):''].join('').replace(/^ \+ /,'').replace(/^ − /,'−')||'0';
+  return {q:`f(x) = (${poly(P,Q,R)})·${maE(maK(k)+'x')} – Stammfunktion mit Formansatz`,steps:[`Ansatz: F(x) = (ax² + bx + c)·${maE(maK(k)+'x')}`,`Produktregel: F′(x) = (2ax + b)·${maE(maK(k)+'x')} + (ax² + bx + c)·${k<0?'('+maN(k)+')':maN(k)}·${maE(maK(k)+'x')} = (${maN(k)}a·x² + (2a + ${maN(k)}b)·x + (b + ${maN(k)}c))·${maE(maK(k)+'x')}`,`Koeffizientenvergleich: ${maN(k)}a = ${P} → a = ${maQ(a)} · 2a + ${maN(k)}b = ${Q} → b = ${maQ(b)} · b + ${maN(k)}c = ${R} → c = ${maQ(c)}`,`<b>F(x) = (${poly(a,b,c)})·${maE(maK(k)+'x')}</b>`],ans:`(${poly(a,b,c)})·${maE(maK(k)+'x')}`,wrong:[`(${poly(P*k,Q,R)})·${maE(maK(k)+'x')}`,`(${poly(a,-b||1,c)})·${maE(maK(k)+'x')}`,`(${poly(a,b,R)})·${maE(maK(k)+'x')}`]}; };
  MA.mkSchar=()=>{ const typ=pick([0,1,2]);
-  if(typ===0){ const s=pick([1,2,3]); return {q:`f<sub>a</sub>(x) = (x − a)·${maE(s===1?'x':s+'x')}, a &gt; 0`,steps:[`f<sub>a</sub>′(x) = ${maE(s===1?'x':s+'x')} + (x − a)·${s===1?'':s+'·'}${maE(s===1?'x':s+'x')} = ${maE(s===1?'x':s+'x')}·(${s===1?'x − a + 1':s+'x − '+s+'a + 1'})`,`Klammer = 0 → <b>x = a − ${s===1?'1':'1/'+s}</b>`,`y = (a − ${s===1?'1':'1/'+s} − a)·e<sup>…</sup> = <b>−${s===1?'':'(1/'+s+')·'}${maE(s===1?'a−1':s+'a−1')}</b>`],ans:`x = a − ${s===1?'1':'1/'+s}`,wrong:[`x = a + ${s===1?'1':'1/'+s}`,`x = −a`,`x = ${s===1?'1':'1/'+s} − a`]}; }
-  if(typ===1){ const c=pick([1,2,3]); const yv=c-1===0?'−1/a':c-1===1?'−e/a':`−e<sup>${c-1}</sup>/a`; return {q:`f<sub>a</sub>(x) = x·${maE('ax+'+c)}, a &gt; 0`,steps:[`f<sub>a</sub>′(x) = ${maE('ax+'+c)} + x·a·${maE('ax+'+c)} = ${maE('ax+'+c)}·(1 + ax)`,`1 + ax = 0 → <b>x = −1/a</b>`,`y = −1/a·${maE('−1+'+c)} = <b>${yv}</b> → E(−1/a | ${yv})`],ans:'x = −1/a',wrong:['x = 1/a','x = −a','x = a − 1']}; }
+  if(typ===0){ const s=pick([1,2,3]); const E=s===1?'x':s+'x', X=s===1?'a − 1':'a − 1/'+s, Y=s===1?'−'+maE('a−1'):'−(1/'+s+')·'+maE(s+'a−1'); return {q:`f<sub>a</sub>(x) = (x − a)·${maE(E)}, a &gt; 0`,steps:[`Produktregel: u = x − a, u′ = 1 · v = ${maE(E)}, v′ = ${s===1?'':s+'·'}${maE(E)}${s===1?'':' (Kettenregel)'}`,`f<sub>a</sub>′(x) = ${maE(E)} + (x − a)·${s===1?'':s+'·'}${maE(E)} = ${maE(E)}·(${s===1?'x − a + 1':s+'x − '+s+'a + 1'})`,`${maE(E)} ≠ 0 → Klammer = 0 → <b>x = ${X}</b>`,`In f<sub>a</sub> einsetzen: x − a = −${s===1?'1':'1/'+s} → y = <b>${Y}</b> → E(${X} | ${Y})`],ans:`x = ${X}`,wrong:[`x = a + ${s===1?'1':'1/'+s}`,`x = −a`,`x = ${s===1?'1':'1/'+s} − a`]}; }
+  if(typ===1){ const c=pick([1,2,3]); const ec=c-1===0?'1':c-1===1?'e':maE(c-1), yv=c-1===0?'−1/a':`−${ec}/a`; return {q:`f<sub>a</sub>(x) = x·${maE('ax + '+c)}, a &gt; 0`,steps:[`Produktregel: u = x, u′ = 1 · v = ${maE('ax + '+c)}, Kettenregel: v′ = a·${maE('ax + '+c)}`,`f<sub>a</sub>′(x) = ${maE('ax + '+c)} + x·a·${maE('ax + '+c)} = ${maE('ax + '+c)}·(1 + ax)`,`1 + ax = 0 → <b>x = −1/a</b>`,`Einsetzen: a·(−1/a) + ${c} = ${c-1} → y = −1/a·${c-1===0?maE('0')+' = −1/a':maE(c-1)} → <b>y = ${yv}</b> → E(−1/a | ${yv})`],ans:'x = −1/a',wrong:['x = 1/a','x = −a','x = a − 1']}; }
   const c=pick([2,4,6]); return {q:`f<sub>a</sub>(x) = x² − a·x + ${c}`,steps:[`f<sub>a</sub>′(x) = 2x − a`,`2x − a = 0 → <b>x = a/2</b>`,`y = a²/4 − a²/2 + ${c} = <b>${c} − a²/4</b> → Tiefpunkt (a/2 | ${c} − a²/4)`],ans:'x = a/2',wrong:['x = 2a','x = −a/2','x = a']}; };
  MA.mkFl=()=>{ const typ=pick([0,1,2]);
-  if(typ===0){ const s=pick([1,2,3]); const A=4*s**3/3; return {f:x=>-x*x+s*s,g:x=>0,xs:[-s,s],r:[-s-1,s+1],q:`f(x) = −x² + ${s*s} und g(x) = 0`,steps:[`−x² + ${s*s} = 0 → x = ±${s}`,`d(x) = −x² + ${s*s}, D(x) = −x³/3 + ${s*s}x`,`∫<sub>−${s}</sub><sup>${s}</sup> d dx = ${maN(A)}`,`<b>A ≈ ${maN(A)} FE</b>`],ans:maN(A),wrong:[maN(A/2),maN(2*A),maN(s*s*s)]}; }
-  if(typ===1){ const s=pick([1,2,3]), c=pick([-1,0,1]); const A=s**4/2; return {f:x=>x**3-s*s*x+c,g:x=>c,xs:[-s,0,s],r:[-s-1,s+1],q:`f(x) = x³ − ${s*s}x${c?maSgn(c):''} und g(x) = ${c}`,steps:[`x³ − ${s*s}x = 0 → x·(x² − ${s*s}) = 0 → x = −${s}, 0, ${s}`,`d(x) = x³ − ${s*s}x, D(x) = x⁴/4 − ${maN(s*s/2)}x²`,`∫<sub>−${s}</sub><sup>0</sup> d dx = ${maN(s**4/4)} · ∫<sub>0</sub><sup>${s}</sup> d dx = −${maN(s**4/4)}`,`<b>A = ${maN(A)} FE</b> (nicht 0!)`],ans:maN(A),wrong:['0',maN(s**4/4),maN(s**4)]}; }
+  if(typ===0){ const s=pick([1,2,3]); const A=4*s**3/3; return {f:x=>-x*x+s*s,g:x=>0,xs:[-s,s],r:[-s-1,s+1],q:`f(x) = −x² + ${s*s} und g(x) = 0`,steps:[`−x² + ${s*s} = 0 → x = ±${s}`,`d(x) = −x² + ${s*s}, D(x) = −x³/3 + ${s===1?'':s*s}x`,`∫<sub>−${s}</sub><sup>${s}</sup> d(x) dx = D(${s}) − D(−${s}) = ${maQ(A)}`,`<b>A = ${maQ(A)} ≈ ${maN(A)} FE</b>`],ans:maN(A),wrong:[maN(A/2),maN(2*A),maN(s*s*s)]}; }
+  if(typ===1){ const s=pick([1,2,3]), c=pick([-1,0,1]); const A=s**4/2; return {f:x=>x**3-s*s*x+c,g:x=>c,xs:[-s,0,s],r:[-s-1,s+1],q:`f(x) = x³ − ${s===1?'':s*s}x${c?maSgn(c):''} und g(x) = ${maN(c)}`,steps:[`f(x) = g(x) → x³ − ${s===1?'':s*s}x = 0 → x·(x² − ${s*s}) = 0 → x = −${s}, 0, ${s}`,`d(x) = x³ − ${s===1?'':s*s}x, D(x) = x⁴/4 − ${s===1?'(1/2)·':maQ(s*s/2)}x²`,`∫<sub>−${s}</sub><sup>0</sup> d dx = ${maN(s**4/4)} · ∫<sub>0</sub><sup>${s}</sup> d dx = −${maN(s**4/4)}`,`<b>A = ${maN(A)} FE</b> (nicht 0!)`],ans:maN(A),wrong:['0',maN(s**4/4),maN(s**4)]}; }
   const A2=128/15;
   return {f:x=>x**4-4*x*x+2,g:x=>2,xs:[-2,0,2],r:[-2.6,2.6],q:'f(x) = x⁴ − 4x² + 2 und g(x) = 2',steps:['x⁴ − 4x² = 0 → x = −2, 0, 2','d(x) = x⁴ − 4x², D(x) = x⁵/5 − 4x³/3','beide Teilflächen: |−64/15| ≈ 4,267','<b>A = 128/15 ≈ 8,533 FE</b>'],ans:maN(A2),wrong:[maN(64/15),'0',maN(32/3)]}; };
  MA.mkAnw=()=>{ const S=pick([40,50,60,80,100]), B=pick([10,20,30]), k=pick([0.2,0.5,0.1,1]);
@@ -4420,15 +4424,15 @@ const maSgn=v=>v<0?' − '+maN(-v):' + '+maN(v);
   {t:2,title:'Ordne die Schritte für die Tangente.',parts:['f(x₀) berechnen','f′(x) bilden','f′(x₀) berechnen','In t(x) = f′(x₀)(x − x₀) + f(x₀) einsetzen','Ausmultiplizieren zu mx + b']},
   {t:3,title:'Ordne die Schritte beim Formansatz.',parts:['Ansatz F(x) = (ax² + bx + c)·e<sup>kx</sup>','F′ mit Produktregel bilden','Nach x², x und Zahl ordnen','Koeffizienten mit f vergleichen','a, b, c ausrechnen','F(x) hinschreiben']},
   {t:5,title:'Ordne die Schritte für die Fläche zwischen zwei Graphen.',parts:['f(x) = g(x) setzen','Schnittstellen berechnen','d(x) = f(x) − g(x) und D(x) angeben','Jede Teilfläche einzeln integrieren','Beträge addieren']}];
- const gq=(mk,t,label)=>()=>{ const p=mk(); const o=shuffle([p.ans].concat(p.wrong.filter((x,i,a)=>x!==p.ans&&a.indexOf(x)===i)).slice(0,4)); return {t,q:label+': '+p.q,o,a:o.indexOf(p.ans),e:p.steps.join(' · ')}; };
+ const gq=(mk,t,label)=>()=>{ const p=mk(); const o=shuffle([p.ans].concat(p.wrong.filter((x,i,a)=>x!==p.ans&&a.indexOf(x)===i)).slice(0,4)); return {t,q:label+'? '+p.q.replace(' – Stammfunktion mit Formansatz',' (Formansatz)'),o,a:o.indexOf(p.ans),e:p.steps.join(' · ')}; };
  const fix=f=>f;
  const cardQ=t=>{ const c=pick(MA.CARDS.filter(x=>x[2]===t)); return {t,q:'Was gehört zu „'+c[0]+'“?',o:opts4(c[1],MA.CARDS.map(x=>x[1])),a:0,e:c[0]+': '+c[1]}; };
  MA.GEN={
-  1:[fix(gq(MA.mkAbl,1,'Extremstelle von')),cardQ.bind(null,1)],
-  2:[fix(gq(MA.mkTan,2,'Tangente für')),()=>{ const m=pick([2,0.5,-4,3,-0.25,2/3]); const r=maN(-1/m); return {t:2,q:'Tangentensteigung '+maN(m)+'. Steigung der Normalen?',o:opts4(r,[maN(1/m),maN(-m),maN(m),r]),a:0,e:'m<sub>n</sub> = −1/m = '+r}; }],
-  3:[fix(gq(MA.mkSub,3,'Stammfunktion')),fix(gq(MA.mkForm,3,'Formansatz'))],
-  4:[fix(gq(MA.mkSchar,4,'Extremstelle der Schar'))],
-  5:[fix(gq(MA.mkFl,5,'Fläche (FE) zwischen'))],
+  1:[fix(gq(MA.mkAbl,1,'Wo liegt die Extremstelle')),cardQ.bind(null,1)],
+  2:[fix(gq(MA.mkTan,2,'Welche Tangente')),()=>{ const m=pick([2,0.5,-4,3,-0.25,2/3]); const r=maN(-1/m); return {t:2,q:'Tangentensteigung '+maN(m)+'. Steigung der Normalen?',o:opts4(r,[maN(1/m),maN(-m),maN(m),r]),a:0,e:'m<sub>n</sub> = −1/m = '+r}; }],
+  3:[fix(gq(MA.mkSub,3,'Welche Stammfunktion')),fix(gq(MA.mkForm,3,'Welche Stammfunktion'))],
+  4:[fix(gq(MA.mkSchar,4,'Wo liegt die Extremstelle'))],
+  5:[fix(gq(MA.mkFl,5,'Wie groß ist die Fläche (in FE)'))],
   6:[()=>{ const p=MA.mkAnw(); const lang=Math.random()<.5; const right=lang?p.lim:p.ans; const pool=[p.ans,p.lim].concat(p.wrong).filter((x,i,a)=>a.indexOf(x)===i); const o=shuffle([right].concat(shuffle(pool.filter(x=>x!==right)).slice(0,3))); return {t:6,q:p.q+(lang?' – Bestand auf lange Sicht?':' – Bestand zu Beginn?'),o,a:o.indexOf(right),e:lang?p.steps[1]:p.steps[0]}; },cardQ.bind(null,6)]};
  MA.MATCH_KINDS={
   regeln:{label:'Regeln',topic:1,make:()=>shuffle(MA.REGELN).slice(0,5).map(r=>({k:r[0],a:r[0],b:`<span style="font-size:.8rem;line-height:1.3">${r[1]}</span>`,t:1}))},
@@ -4603,7 +4607,7 @@ function renderMatch(kind,onDone){
   const box=el(`<div class="q"><div class="eyebrow">Zuordnen · ${K.label}</div><div class="qt">Tippe links einen Namen und rechts das passende Gegenstück an.</div><div class="match"><div class="mcol" data-side="a"></div><div class="mcol" data-side="b"></div></div><div class="res"></div></div>`);
   const ca=box.querySelector('[data-side="a"]'), cb=box.querySelector('[data-side="b"]');
   shuffle(pairs).forEach(p=>ca.appendChild(el(`<button class="mitem" type="button" data-k="${p.k}">${p.a}</button>`)));
-  shuffle(pairs).forEach(p=>cb.appendChild(el(`<button class="mitem mfig" type="button" data-k="${p.k}">${p.b}</button>`)));
+  shuffle(pairs).forEach(p=>cb.appendChild(el(`<button class="mitem mfig" type="button" data-k="${p.k}"><span>${p.b}</span></button>`)));
   let selA=null, selB=null, solved=0, miss=0;
   const check=()=>{ if(!selA||!selB) return;
     if(selA.dataset.k===selB.dataset.k){ [selA,selB].forEach(x=>{x.classList.remove('sel');x.classList.add('done');x.disabled=true;}); solved++;
@@ -4626,7 +4630,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.21';
+const APP_VERSION='5.22';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
