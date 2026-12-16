@@ -5389,10 +5389,10 @@ async function voiceRecord(){
   const stop=()=>{ clearTimeout(tm); if(rec.state!=='inactive') rec.stop(); };
   const loop=()=>{ if(rec.state==='inactive') return; if(an){ an.getByteTimeDomainData(buf); let mx=0; for(let k=0;k<buf.length;k++){ const v=Math.abs(buf[k]-128); if(v>mx) mx=v; } if(mx>12){ heard=true; lastLoud=Date.now(); } }
     const now=Date.now(); if((an&&heard&&now-lastLoud>1700)||now-t0>30000||(an&&!heard&&now-t0>10000)) stop(); else tm=setTimeout(loop,100); };
-  VOICE.stopRec=stop;
+  let manual=false; VOICE.stopRec=()=>{ manual=true; stop(); };
   rec.onstop=async()=>{ stream.getTracks().forEach(t=>t.stop()); try{ ac&&ac.close(); }catch(e){} voiceStop();
     const type=(rec.mimeType||mt||'audio/webm'); const blob=new Blob(chunks,{type});
-    if(blob.size<1200||(an&&!heard)){ toast('Nichts gehört – nochmal 🎤'); return; }
+    if(blob.size<1200||(an&&!heard&&!manual)){ toast('Nichts gehört – nochmal 🎤'); return; }
     const i=$('#chat-q'), m=$('#chat-mic'); if(i) i.placeholder='Alki schreibt mit …'; if(m){ m.disabled=true; m.textContent='⏳'; }
     try{ const b64=await new Promise((ok,bad)=>{ const fr=new FileReader(); fr.onload=()=>ok(String(fr.result).split(',')[1]||''); fr.onerror=bad; fr.readAsDataURL(blob); });
       const r=await fetch(STT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({audio:b64,mime:type})});
