@@ -4634,7 +4634,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.24';
+const APP_VERSION='5.25';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
@@ -5368,19 +5368,25 @@ async function botAsk(q){
   if(navigator.vibrate){ try{navigator.vibrate(20);}catch(e){} }
 }
 /* Sprache: Spracheingabe (Web Speech API) und Vorlesen */
-const VOICE={rec:(/; wv\)|\bwv\b.*Chrome/.test(navigator.userAgent)||(()=>{ try{ return JSON.parse(localStorage.getItem('alkane-nomic')); }catch(e){ return false; } })())?null:(window.SpeechRecognition||window.webkitSpeechRecognition||null), tts:'speechSynthesis' in window, r:null, on:false, talk:false};
+const VOICE={native:!!window.AndroidVoice, rec:window.AndroidVoice?function(){}:(/; wv\)|\bwv\b.*Chrome/.test(navigator.userAgent)||(()=>{ try{ return JSON.parse(localStorage.getItem('alkane-nomic')); }catch(e){ return false; } })())?null:(window.SpeechRecognition||window.webkitSpeechRecognition||null), tts:'speechSynthesis' in window, r:null, on:false, talk:false};
 function voiceClean(t){ return String(t||'').replace(/\*\*|__|`/g,'').replace(/^\s*[-•]\s+/gm,'').replace(/<[^>]+>/g,'').replace(/e\^\(([^)]*)\)/g,'e hoch $1').replace(/\^/g,' hoch ').replace(/′/g,' Strich').replace(/√/g,'Wurzel ').replace(/·/g,' mal ').replace(/→/g,', also ').replace(/[≈]/g,' ungefähr ').replace(/\s+/g,' ').trim(); }
 function voiceSpeak(text,done){ if(!VOICE.tts){ done&&done(); return; } try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(voiceClean(text)); u.lang='de-DE'; u.rate=1.05; const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang)); if(v) u.voice=v; u.onend=()=>done&&done(); u.onerror=()=>done&&done(); speechSynthesis.speak(u); }catch(e){ done&&done(); } }
 function voiceOff(){ try{ localStorage.setItem('alkane-nomic','true'); }catch(e){} VOICE.rec=null; const m=$('#chat-mic'); if(m){ const f=$('#chat-form'); m.remove(); if(f&&!$('#chat-mhint')) { f.insertAdjacentHTML('afterend','<p class="muted" id="chat-mhint" style="font-size:.82rem;margin:6px 0 0">Das Mikrofon ist hier gesperrt. Nutze die 🎤-Taste deiner Tastatur. Oder erlaube das Mikrofon in den Einstellungen (Chrome: Schloss-Symbol neben der Adresse → Berechtigungen → Mikrofon; iPad: Einstellungen → Apps → Safari → Mikrofon) und tippe dann <button class="xlink" type="button" id="chat-mretry">🎤 nochmal versuchen</button>.</p>'); const rt=$('#chat-mretry'); if(rt) rt.addEventListener('click',()=>{ try{ localStorage.removeItem('alkane-nomic'); }catch(e){} location.reload(); }); } } toast('Nutze die 🎤-Taste deiner Tastatur'); }
 function voiceStop(){ try{ VOICE.r&&VOICE.r.abort(); }catch(e){} VOICE.on=false; const m=$('#chat-mic'); if(m){ m.classList.remove('rec'); m.textContent='🎤'; } }
-function voiceListen(){ if(!VOICE.rec) return; if(VOICE.on){ voiceStop(); return; } try{ speechSynthesis&&speechSynthesis.cancel(); }catch(e){}
-  const r=new VOICE.rec(); VOICE.r=r; r.lang='de-DE'; r.interimResults=true; r.continuous=false; r.maxAlternatives=1;
-  const i=$('#chat-q'), m=$('#chat-mic'); let fin='';
-  r.onstart=()=>{ VOICE.on=true; toast('Sprich jetzt'); if(m){ m.classList.add('rec'); m.textContent='⏹'; } if(i) i.placeholder='Ich höre zu …'; };
-  r.onresult=e=>{ let tmp=''; for(let k=e.resultIndex;k<e.results.length;k++){ const t=e.results[k][0].transcript; if(e.results[k].isFinal) fin+=t; else tmp+=t; } if(i) i.value=(fin+tmp).trim(); };
-  r.onerror=e=>{ voiceStop(); if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'||e.error==='network'){ voiceOff(); } else if(e.error==='no-speech') toast('Nichts gehört – nochmal 🎤'); };
-  r.onend=()=>{ const q=(i&&i.value||'').trim(); voiceStop(); if(i) i.placeholder=FACH.botPh; if(q){ i.value=''; VOICE.talk=true; botAskVoice(q); } };
-  try{ r.start(); }catch(e){ voiceStop(); } }
+window.alkVoiceResult=function(t,err){ const i=$('#chat-q'); voiceStop(); if(t&&String(t).trim()){ if(i) i.value=''; botAskVoice(String(t).trim()); } else if(err) toast('Spracheingabe: '+err); };
+function voiceListen(){ if(!VOICE.rec) return; if(VOICE.native){ try{ window.AndroidVoice.start(); }catch(e){ toast('Spracheingabe geht nicht'); } return; }
+  if(VOICE.on){ try{ VOICE.r.stop(); }catch(e){ voiceStop(); } return; }
+  const r=new VOICE.rec(); VOICE.r=r; r.lang='de-DE'; r.interimResults=true; r.continuous=true; r.maxAlternatives=1;
+  const i=$('#chat-q'), m=$('#chat-mic'); let fin='', heard=false, sil=null, err='';
+  const arm=()=>{ clearTimeout(sil); sil=setTimeout(()=>{ try{ r.stop(); }catch(e){} }, heard?1800:8000); };
+  r.onstart=()=>{ VOICE.on=true; if(m){ m.classList.add('rec'); m.textContent='⏹'; } if(i) i.placeholder='Ich höre zu … (⏹ zum Beenden)'; toast('Sprich jetzt'); arm(); };
+  r.onresult=e=>{ heard=true; let tmp=''; fin=''; for(let k=0;k<e.results.length;k++){ const t=e.results[k][0].transcript; if(e.results[k].isFinal) fin+=t+' '; else tmp+=t; } if(i) i.value=(fin+tmp).replace(/\s+/g,' ').trim(); arm(); };
+  r.onerror=e=>{ err=e.error||'unbekannt'; if(err==='not-allowed'||err==='service-not-allowed'){ clearTimeout(sil); voiceStop(); voiceOff(); } };
+  r.onend=()=>{ clearTimeout(sil); const q=(i&&i.value||'').trim(); voiceStop(); if(i) i.placeholder=FACH.botPh;
+    if(q){ i.value=''; botAskVoice(q); }
+    else if(err&&err!=='not-allowed'&&err!=='service-not-allowed') toast(err==='network'?'Die Spracherkennung deines Browsers ist nicht erreichbar. Nutze Chrome oder die 🎤-Taste der Tastatur.':err==='no-speech'?'Nichts gehört – nochmal 🎤 und deutlich sprechen':err==='audio-capture'?'Kein Mikrofon gefunden':'Spracheingabe-Fehler: '+err);
+    else if(!err) toast('Nichts erkannt. Falls das immer passiert: 🎤-Taste der Tastatur nutzen.'); };
+  try{ r.start(); }catch(e){ voiceStop(); toast('Spracheingabe konnte nicht starten'); } }
 function botAskVoice(q){ return botAsk(q); }
 function initBot(){ drawChat();
   const f=$('#chat-form'); if(!f) return;
