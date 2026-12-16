@@ -4234,6 +4234,250 @@ W.re_noah=root=>{ geSteck(root,RE.STECK,'Steckbrief Noah Klieger.'); const b=reB
 W.re_gott=root=>{ geSort(root,RE.BILD,['passt','passt nicht'],'Passt das zum alttestamentlich-jüdischen Gottesbild?'); };
 W.re_gen=root=>{ geSteck(root,RE.REL,'Schaubild: Welche Beziehung zeigt welcher Pfeil?'); const a=reBox(root); a.appendChild(renderOrder(RE.SB_ORDER,()=>{})); const b=reBox(root); geSteck(b,RE.BEGR,'Die vier theologischen Begriffe.'); const c=reBox(root); c.appendChild(renderOrder(RE.ORDERS[2],()=>{})); };
 W.re_leid=root=>{ geSort(root,RE.THEO,RE.THEO_KAT,'Welcher Antwortversuch auf das Leid ist das?'); const b=reBox(root); b.appendChild(renderOrder(RE.ORDERS[3],()=>{})); };
+/* ================= Fach Mathe GK: 2. Klausur (Fr 18.12.) nach den zwei Übungsklausuren ================= */
+const MA={};
+const YT_MA='yt:';
+const maN=(v,d=3)=>{ const r=Math.round(v*10**d)/10**d; return (Object.is(r,-0)?0:r).toString().replace('.',',').replace('-','−'); };
+const maE=x=>`e<sup>${x}</sup>`;
+const maK=k=>k===1?'':k===-1?'−':maN(k);
+const maLin=(m,n)=>`${maK(m)}x${n?(n>0?' + ':' − ')+maN(Math.abs(n)):''}`;
+const maSgn=v=>v<0?' − '+maN(-v):' + '+maN(v);
+(function buildMA(){
+ const opts4=(right,pool)=>{ const o=[right]; shuffle(pool.filter(x=>x!==right)).forEach(x=>{ if(o.length<4&&!o.includes(x)) o.push(x); }); return o; };
+ MA.REGELN=[
+  ['Potenzregel','f(x) = xⁿ → f′(x) = n·xⁿ⁻¹'],
+  ['e-Funktion','f(x) = eˣ → f′(x) = eˣ'],
+  ['ln-Funktion','f(x) = ln(x) → f′(x) = 1/x'],
+  ['Produktregel','(u·v)′ = u′·v + u·v′'],
+  ['Kettenregel','f(g(x))′ = f′(g(x))·g′(x) – „äußere mal innere Ableitung“'],
+  ['e mit linearem Exponenten','(e<sup>mx+n</sup>)′ = m·e<sup>mx+n</sup>'],
+  ['Wurzel','(√(g(x)))′ = g′(x) / (2·√(g(x)))'],
+  ['Satz vom Nullprodukt','Ein Produkt ist 0, wenn ein Faktor 0 ist. eˣ ist nie 0!'],
+  ['Tangente','t(x) = f′(x₀)·(x − x₀) + f(x₀)'],
+  ['Normale','Steigung m<sub>n</sub> = −1 / f′(x₀)'],
+  ['Lineare Substitution','∫ e<sup>mx+n</sup> dx = (1/m)·e<sup>mx+n</sup> + C'],
+  ['Formansatz','f(x) = (Polynom)·e<sup>kx</sup> → F(x) = (Polynom gleichen Grades mit a, b, c)·e<sup>kx</sup>, ableiten, Koeffizienten vergleichen'],
+  ['Fläche zwischen Graphen','A = |∫<sub>a</sub><sup>b</sup> (f(x) − g(x)) dx| für jedes Teilstück zwischen zwei Schnittstellen'],
+  ['Notwendiges Kriterium','f′(x) = 0 – Kandidaten für Extremstellen'],
+  ['Hinreichendes Kriterium','f′(x₀) = 0 und Vorzeichenwechsel von f′ (oder f″(x₀) ≠ 0)']];
+ MA.TOPICS=[
+ {id:1,title:'Ableiten und Extrempunkte',short:'Produkt- und Kettenregel mit e und ln',
+  goals:['Funktionen mit e<sup>…</sup> und ln mit Produkt- und Kettenregel ableiten','f′(x) = 0 mit dem Satz vom Nullprodukt lösen','Extrempunkte berechnen (x- und y-Koordinate)'],
+  html:`<h3>Die Regeln</h3><div class="tbl"><table>${MA.REGELN.slice(0,8).map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>
+  <h3>Das Kochrezept für Extrempunkte</h3><ol><li><b>Ableiten</b> mit Produktregel: u und v hinschreiben, u′ und v′ bilden.</li><li><b>e<sup>…</sup> ausklammern</b>: f′(x) = e<sup>…</sup>·(…)</li><li><b>f′(x) = 0</b>: e<sup>…</sup> ist nie 0 → nur die Klammer = 0 setzen (Satz vom Nullprodukt).</li><li><b>y-Koordinate</b>: x in die <b>Ausgangsfunktion f</b> einsetzen (nicht in f′!).</li><li>Wenn verlangt: Vorzeichenwechsel prüfen (Hoch- oder Tiefpunkt).</li></ol>
+  <h3>Beispiel aus Übung A: f(x) = x³·${maE('0,2x')}</h3><div class="expl"><ol style="margin:0"><li>u = x³, u′ = 3x² · v = ${maE('0,2x')}, v′ = 0,2·${maE('0,2x')}</li><li>f′(x) = 3x²·${maE('0,2x')} + x³·0,2·${maE('0,2x')} = ${maE('0,2x')}·(3x² + 0,2x³) = x²·${maE('0,2x')}·(3 + 0,2x)</li><li>f′(x) = 0 → x² = 0 → x = 0 (kein Vorzeichenwechsel, Sattelpunkt) oder 3 + 0,2x = 0 → <b>x = −15</b></li><li>f(−15) = (−15)³·${maE('−3')} = −3375·${maE('−3')} ≈ <b>−168,03</b> → Tiefpunkt <b>T(−15 | −168,03)</b></li></ol></div>
+  <h3>Mit ln: g(x) = ln(x)·x² (Übung B)</h3><div class="expl"><ol style="margin:0"><li>u = ln(x), u′ = 1/x · v = x², v′ = 2x</li><li>g′(x) = (1/x)·x² + ln(x)·2x = x + 2x·ln(x) = x·(1 + 2·ln(x))</li><li>x = 0 geht nicht (ln nur für x &gt; 0) → 1 + 2·ln(x) = 0 → ln(x) = −0,5 → <b>x = e<sup>−0,5</sup> ≈ 0,607</b></li></ol></div>
+  <div class="merk"><span class="merk-label">Typische Fehler</span>Bei e<sup>0,2x</sup> die innere Ableitung 0,2 vergessen · e<sup>…</sup> = 0 setzen (geht nie!) · y-Wert in f′ statt in f einsetzen.</div>`,
+  widget:'ma_abl'},
+ {id:2,title:'Tangente und Normale',short:'t(x) = f′(x₀)(x − x₀) + f(x₀)',
+  goals:['Die Tangentengleichung in einem Punkt aufstellen','Die Steigung der Normalen angeben','Wurzel- und ln-Funktionen dafür ableiten'],
+  html:`<h3>Formel</h3><div class="merk"><span class="merk-label">Tangente</span><b>t(x) = f′(x₀)·(x − x₀) + f(x₀)</b> – danach ausmultiplizieren zu t(x) = mx + b.</div>
+  <ol><li><b>f(x₀)</b> berechnen (y-Wert des Punktes).</li><li><b>f′(x)</b> bilden und <b>f′(x₀)</b> berechnen = Steigung m.</li><li>In die Formel einsetzen und vereinfachen.</li></ol>
+  <h3>Normale</h3><p>Die Normale steht <b>senkrecht</b> auf der Tangente: <b>m<sub>n</sub> = −1 / f′(x₀)</b>. Gleichung: n(x) = m<sub>n</sub>·(x − x₀) + f(x₀).</p>
+  <h3>Beispiel Übung B: f(x) = √(x² + 5), P(2 | f(2))</h3><div class="expl"><ol style="margin:0"><li>f(2) = √9 = <b>3</b></li><li>Kettenregel: f′(x) = 2x / (2·√(x² + 5)) = x / √(x² + 5) → f′(2) = 2/3</li><li>t(x) = 2/3·(x − 2) + 3 = <b>2/3·x + 5/3</b></li><li>Normale: m<sub>n</sub> = −1 : (2/3) = <b>−3/2</b></li></ol></div>
+  <h3>Beispiel Übung A: f(x) = ln(x)·x, P(2 | f(2))</h3><div class="expl"><ol style="margin:0"><li>f(2) = 2·ln(2) ≈ 1,386</li><li>f′(x) = (1/x)·x + ln(x)·1 = 1 + ln(x) → f′(2) = 1 + ln(2) ≈ 1,693</li><li>t(x) = (1 + ln 2)·(x − 2) + 2·ln 2 = <b>(1 + ln 2)·x − 2 ≈ 1,693x − 2</b></li></ol></div>`,
+  widget:'ma_tan'},
+ {id:3,title:'Stammfunktionen: lineare Substitution und Formansatz',short:'∫ e<sup>mx+n</sup> dx und (Polynom)·e<sup>kx</sup>',
+  goals:['Integrale der Form ∫ a·e<sup>mx+n</sup> dx mit linearer Substitution lösen','Mit einem Formansatz eine Stammfunktion zu (Polynom)·e<sup>kx</sup> finden','Das Ergebnis durch Ableiten prüfen'],
+  html:`<h3>Lineare Substitution</h3><div class="merk"><span class="merk-label">Regel</span><b>∫ a·e<sup>mx+n</sup> dx = (a/m)·e<sup>mx+n</sup> + C</b> – durch die innere Ableitung m <b>teilen</b>.</div>
+  <div class="expl"><p style="margin:0"><b>Übung A:</b> ∫ 0,5·e<sup>0,2x+3</sup> dx = (0,5 / 0,2)·e<sup>0,2x+3</sup> + C = <b>2,5·e<sup>0,2x+3</sup> + C</b></p><p style="margin:.4em 0 0"><b>Übung B:</b> ∫ 5·e<sup>3x+5</sup> dx = <b>(5/3)·e<sup>3x+5</sup> + C</b></p><p style="margin:.4em 0 0"><b>Probe:</b> (5/3)·3·e<sup>3x+5</sup> = 5·e<sup>3x+5</sup> ✓</p></div>
+  <p>Ausführlich mit Substitution: z = mx + n, dz/dx = m → dx = dz/m → ∫ a·e<sup>z</sup>·dz/m = (a/m)·e<sup>z</sup> + C → z zurück einsetzen.</p>
+  <h3>Formansatz (Übung A, 6 Punkte)</h3><p>f(x) = (x² + 2)·e<sup>2x</sup>. Ansatz mit Polynom <b>gleichen Grades</b>: <b>F(x) = (ax² + bx + c)·e<sup>2x</sup></b></p><div class="expl"><ol style="margin:0"><li>F ableiten (Produktregel): F′(x) = (2ax + b)·e<sup>2x</sup> + (ax² + bx + c)·2e<sup>2x</sup></li><li>Ordnen: F′(x) = (2a·x² + (2a + 2b)·x + (b + 2c))·e<sup>2x</sup></li><li>Koeffizientenvergleich mit x² + 0x + 2: 2a = 1 → <b>a = ½</b> · 2a + 2b = 0 → <b>b = −½</b> · b + 2c = 2 → <b>c = 5/4</b></li><li><b>F(x) = (½x² − ½x + 5/4)·e<sup>2x</sup></b></li></ol></div>
+  <div class="merk"><span class="merk-label">Typische Fehler</span>Mit m malnehmen statt teilen · „+ C“ vergessen · beim Formansatz das x-Glied vergessen (x² + 2 heißt x² + <b>0</b>·x + 2).</div>`,
+  widget:'ma_int'},
+ {id:4,title:'Funktionenscharen',short:'Extrempunkte in Abhängigkeit von a',
+  goals:['Funktionen mit Parameter a ableiten (a wie eine Zahl behandeln)','Extrempunkte einer Schar mit dem notwendigen Kriterium bestimmen','Koordinaten in Abhängigkeit von a angeben'],
+  html:`<p>Eine <b>Funktionenschar</b> f<sub>a</sub> hat einen Parameter a. Beim Ableiten ist <b>a eine Zahl</b> – abgeleitet wird nur nach x. Das Ergebnis hängt von a ab.</p>
+  <h3>Übung B: f<sub>a</sub>(x) = (x − a)·e<sup>x</sup>, a &gt; 0</h3><div class="expl"><ol style="margin:0"><li>u = x − a, u′ = 1 · v = e<sup>x</sup>, v′ = e<sup>x</sup></li><li>f<sub>a</sub>′(x) = e<sup>x</sup> + (x − a)·e<sup>x</sup> = e<sup>x</sup>·(x − a + 1)</li><li>f<sub>a</sub>′(x) = 0 → x − a + 1 = 0 → <b>x = a − 1</b></li><li>f<sub>a</sub>(a − 1) = (a − 1 − a)·e<sup>a−1</sup> = <b>−e<sup>a−1</sup></b> → <b>E(a − 1 | −e<sup>a−1</sup>)</b> (Tiefpunkt)</li></ol></div>
+  <h3>Übung A: f<sub>a</sub>(x) = x·e<sup>ax+2</sup>, a &gt; 0</h3><div class="expl"><ol style="margin:0"><li>u = x, u′ = 1 · v = e<sup>ax+2</sup>, v′ = a·e<sup>ax+2</sup> (Kettenregel!)</li><li>f<sub>a</sub>′(x) = e<sup>ax+2</sup> + x·a·e<sup>ax+2</sup> = e<sup>ax+2</sup>·(1 + ax)</li><li>1 + ax = 0 → <b>x = −1/a</b></li><li>f<sub>a</sub>(−1/a) = −1/a · e<sup>−1+2</sup> = <b>−e/a</b> → <b>E(−1/a | −e/a)</b> (Tiefpunkt)</li></ol></div>
+  <div class="merk"><span class="merk-label">Tipp</span>Erst ganz normal ableiten, e<sup>…</sup> ausklammern, Klammer = 0 nach x auflösen. Beim y-Wert vorsichtig einsetzen und vereinfachen (x − a mit x = a − 1 ergibt −1).</div>`,
+  widget:'ma_schar'},
+ {id:5,title:'Fläche zwischen zwei Graphen',short:'Schnittstellen, Differenzfunktion, Stammfunktion',
+  goals:['Schnittstellen zweier Graphen berechnen','Eine Stammfunktion der Differenzfunktion angeben','Die eingeschlossene Fläche berechnen (Teilflächen einzeln, Betrag)'],
+  html:`<h3>Vorgehen</h3><ol><li><b>Schnittstellen</b>: f(x) = g(x) → alles auf eine Seite → d(x) = f(x) − g(x) = 0 lösen.</li><li><b>Differenzfunktion</b> d(x) = f(x) − g(x) und <b>Stammfunktion D(x)</b> angeben (wird ausdrücklich verlangt!).</li><li><b>Für jedes Teilstück</b> zwischen zwei benachbarten Schnittstellen: ∫ d(x) dx = D(b) − D(a) – mit dem Taschenrechner.</li><li><b>Beträge addieren</b>: A = |A₁| + |A₂| + …</li></ol>
+  <h3>Übung A: f(x) = x⁴ − 4x² + 2 und g(x) = 2</h3><div class="expl"><ol style="margin:0"><li>x⁴ − 4x² = 0 → x²·(x² − 4) = 0 → x = −2, 0, 2</li><li>d(x) = x⁴ − 4x², <b>D(x) = x⁵/5 − 4x³/3</b></li><li>∫<sub>−2</sub><sup>0</sup> d dx = −64/15 ≈ −4,267 · ∫<sub>0</sub><sup>2</sup> d dx = −64/15 ≈ −4,267</li><li><b>A = 128/15 ≈ 8,53 FE</b></li></ol></div>
+  <h3>Übung B: f(x) = 0,1x³ − 1 und g(x) = 0,5x − 1</h3><div class="expl"><ol style="margin:0"><li>0,1x³ − 0,5x = 0 → x·(0,1x² − 0,5) = 0 → x = 0 oder x² = 5 → x = ±√5 ≈ ±2,236</li><li>d(x) = 0,1x³ − 0,5x, <b>D(x) = 0,025x⁴ − 0,25x²</b></li><li>∫<sub>−√5</sub><sup>0</sup> d dx = 0,625 · ∫<sub>0</sub><sup>√5</sup> d dx = −0,625</li><li><b>A = 1,25 FE</b></li></ol></div>
+  <div class="merk"><span class="merk-label">Wichtig</span>Nie einfach von der kleinsten bis zur größten Schnittstelle integrieren – sonst heben sich Flächen auf (bei Übung B käme 0 heraus!).</div>`,
+  widget:'ma_flaeche'},
+ {id:6,title:'Anwendung: Wachstum mit e-Funktion',short:'Anfangswert, Grenzwert, keine Extrema',
+  goals:['Den Anfangswert f(0) berechnen und im Sachzusammenhang deuten','Das Verhalten für x → ∞ bestimmen','Zeigen, dass eine Funktion keinen Extrempunkt hat'],
+  html:`<h3>Übung B: Käferpopulation f(x) = 50 − 30·e<sup>−0,5x</sup></h3><p>f(x) in 1000 Käfern, x in Jahren.</p><div class="expl"><ol style="margin:0"><li><b>a) Anfangspopulation:</b> f(0) = 50 − 30·e<sup>0</sup> = 50 − 30 = 20 → <b>20.000 Käfer</b></li><li><b>b) Langfristig:</b> Für x → ∞ geht e<sup>−0,5x</sup> → 0, also f(x) → 50 → <b>50.000 Käfer</b> (Sättigungsgrenze)</li><li><b>c) Kein Extrempunkt:</b> f′(x) = −30·(−0,5)·e<sup>−0,5x</sup> = 15·e<sup>−0,5x</sup>. Da e<sup>…</sup> immer &gt; 0 ist, ist f′(x) &gt; 0 für alle x → f′(x) = 0 hat keine Lösung → <b>kein Extrempunkt</b>, f wächst streng monoton.</li></ol></div>
+  <p class="muted" style="font-size:.88rem">Im Foto ist der Exponent schwer lesbar. Mit „−0,5x“ ergibt die Frage nach „auf lange Sicht“ Sinn (Sättigung bei 50). Vergleich mit deinem Blatt.</p>
+  <h3>Allgemein: f(x) = S − B·e<sup>−kx</sup> (k, B &gt; 0)</h3><ul><li>Anfangswert: <b>f(0) = S − B</b></li><li>Grenzwert: <b>f(x) → S</b> für x → ∞ (Sättigungsgrenze)</li><li>f′(x) = B·k·e<sup>−kx</sup> &gt; 0 → immer steigend, kein Extrempunkt</li><li>Antwortsatz mit Einheit nicht vergessen (Tausend Käfer!)</li></ul>`,
+  widget:'ma_anw'}];
+ /* ---- Zufalls-Aufgaben ---- */
+ const KS=[0.5,-0.5,2,-2,0.2,-0.2,0.25,-0.25];
+ MA.mkAbl=()=>{ const n=pick([1,2,3]), k=pick(KS), xs=-n/k;
+  const fx=(n===1?'x':'x'+(n===2?'²':'³'))+'·'+maE(maK(k)+'x');
+  const inner=`${n} ${k<0?'−':'+'} ${maN(Math.abs(k))}x`;
+  const pre=n===1?'':n===2?'x·':'x²·';
+  const y=xs**n*Math.exp(k*xs);
+  return {q:`f(x) = ${fx}`,steps:[`u = ${n===1?'x':'x'+(n===2?'²':'³')}, u′ = ${n===1?'1':n+(n===2?'x':'x²')} · v = ${maE(maK(k)+'x')}, v′ = ${maN(k)}·${maE(maK(k)+'x')}`,
+   `f′(x) = ${pre}${maE(maK(k)+'x')}·(${inner})`,
+   `f′(x) = 0 → ${n>1?'x = 0 oder ':''}${inner} = 0 → <b>x = ${maN(xs)}</b>`,
+   `f(${maN(xs)}) ≈ <b>${maN(y)}</b> → Extrempunkt (${maN(xs)} | ${maN(y)})`],ans:maN(xs),wrong:[maN(-xs),maN(n*k),maN(-k/n)]}; };
+ MA.mkTan=()=>{ const typ=pick(['poly','wurzel','ln']);
+  if(typ==='poly'){ const a=pick([0.5,1,2,-1]), c=pick([-3,-1,2,4]), x0=pick([-2,-1,1,2,3]); const f=x=>a*x*x+c, m=2*a*x0, y0=f(x0), b=y0-m*x0;
+   return {q:`f(x) = ${maK(a)}x²${maSgn(c)}, Punkt P(${maN(x0)} | f(${maN(x0)}))`,steps:[`f(${maN(x0)}) = ${maN(y0)}`,`f′(x) = ${maN(2*a)}x → f′(${maN(x0)}) = ${maN(m)}`,`t(x) = ${maN(m)}·(x ${x0<0?'+ '+(-x0):'− '+x0}) + ${maN(y0)}`,`<b>t(x) = ${maN(m)}x${maSgn(b)}</b> · Normalensteigung: ${m?maN(-1/m):'senkrecht'}`],ans:`t(x) = ${maN(m)}x${maSgn(b)}`,wrong:[`t(x) = ${maN(m)}x${maSgn(y0)}`,`t(x) = ${maN(y0)}x${maSgn(m)}`,`t(x) = ${maN(-m)}x${maSgn(b)}`]}; }
+  if(typ==='wurzel'){ const [c,x0]=pick([[5,2],[16,3],[9,4],[8,1],[7,3]]); const y0=Math.sqrt(x0*x0+c), m=x0/y0, b=y0-m*x0;
+   return {q:`f(x) = √(x² + ${c}), Punkt P(${x0} | f(${x0}))`,steps:[`f(${x0}) = √${x0*x0+c} ≈ ${maN(y0)}`,`Kettenregel: f′(x) = x / √(x² + ${c}) → f′(${x0}) ≈ ${maN(m)}`,`t(x) = ${maN(m)}·(x − ${x0}) + ${maN(y0)}`,`<b>t(x) ≈ ${maN(m)}x${maSgn(b)}</b> · Normalensteigung ≈ ${maN(-1/m)}`],ans:`t(x) ≈ ${maN(m)}x${maSgn(b)}`,wrong:[`t(x) ≈ ${maN(2*x0)}x${maSgn(y0-2*x0*x0)}`,`t(x) ≈ ${maN(m)}x${maSgn(y0)}`,`t(x) ≈ ${maN(-1/m)}x${maSgn(y0+x0/m)}`]}; }
+  const x0=pick([1,2,3,4]); const y0=x0*Math.log(x0), m=1+Math.log(x0), b=y0-m*x0;
+  return {q:`f(x) = ln(x)·x, Punkt P(${x0} | f(${x0}))`,steps:[`f(${x0}) = ${x0}·ln(${x0}) ≈ ${maN(y0)}`,`f′(x) = 1 + ln(x) → f′(${x0}) ≈ ${maN(m)}`,`t(x) = ${maN(m)}·(x − ${x0}) + ${maN(y0)}`,`<b>t(x) ≈ ${maN(m)}x${maSgn(b)}</b> (genau: (1 + ln ${x0})·x − ${x0})`],ans:`t(x) ≈ ${maN(m)}x${maSgn(b)}`,wrong:[`t(x) ≈ ${maN(1/x0)}x${maSgn(y0-1)}`,`t(x) ≈ ${maN(m)}x${maSgn(y0)}`,`t(x) ≈ ${maN(Math.log(x0))}x${maSgn(y0-Math.log(x0)*x0)}`]}; };
+ MA.mkSub=()=>{ const a=pick([0.5,1,2,3,4,5,6]), m=pick([0.2,0.5,2,3,4,-0.5,-2]), n=pick([-3,-1,1,2,3,5]); const c=a/m;
+  const ex=maLin(m,n);
+  return {q:`∫ ${a===1?'':maN(a)+'·'}${maE(ex)} dx`,steps:[`Innere Funktion: z = ${ex}, innere Ableitung m = ${maN(m)}`,`Durch m teilen: ${maN(a)} : ${maN(m)} = ${maN(c)}`,`<b>F(x) = ${maN(c)}·${maE(ex)} + C</b>`,`Probe: ${maN(c)}·(${maN(m)})·${maE(ex)} = ${maN(a)}·${maE(ex)} ✓`],ans:`${maN(c)}·${maE(ex)} + C`,wrong:[`${maN(a*m)}·${maE(ex)} + C`,`${maN(a)}·${maE(ex)} + C`,`${maN(c)}·x·${maE(ex)} + C`]}; };
+ MA.mkForm=()=>{ const k=pick([1,2,-1,0.5]), p=pick([[1,0,2],[1,0,0],[1,2,0],[2,0,1],[1,-1,3]]);
+  const [P,Q,R]=p; const a=P/k, b=(Q-2*a)/k, c=(R-b)/k;
+  const poly=(A,B,C)=>[A?maK(A)+'x²':'',B?(B>0?' + ':' − ')+maK(Math.abs(B))+'x':'',C?(C>0?' + ':' − ')+maN(Math.abs(C)):''].join('').replace(/^ \+ /,'').replace(/^ − /,'−')||'0';
+  return {q:`f(x) = (${poly(P,Q,R)})·${maE(maK(k)+'x')} – Stammfunktion mit Formansatz`,steps:[`Ansatz: F(x) = (ax² + bx + c)·${maE(maK(k)+'x')}`,`F′(x) = (${maN(k)}a·x² + (2a + ${maN(k)}b)·x + (b + ${maN(k)}c))·${maE(maK(k)+'x')}`,`Vergleich: ${maN(k)}a = ${P} → a = ${maN(a)} · 2a + ${maN(k)}b = ${Q} → b = ${maN(b)} · b + ${maN(k)}c = ${R} → c = ${maN(c)}`,`<b>F(x) = (${poly(a,b,c)})·${maE(maK(k)+'x')}</b>`],ans:`(${poly(a,b,c)})·${maE(maK(k)+'x')}`,wrong:[`(${poly(P*k,Q,R)})·${maE(maK(k)+'x')}`,`(${poly(a,-b||1,c)})·${maE(maK(k)+'x')}`,`(${poly(a,b,R)})·${maE(maK(k)+'x')}`]}; };
+ MA.mkSchar=()=>{ const typ=pick([0,1,2]);
+  if(typ===0){ const s=pick([1,2,3]); return {q:`f<sub>a</sub>(x) = (x − a)·${maE(s===1?'x':s+'x')}, a &gt; 0`,steps:[`f<sub>a</sub>′(x) = ${maE(s===1?'x':s+'x')} + (x − a)·${s===1?'':s+'·'}${maE(s===1?'x':s+'x')} = ${maE(s===1?'x':s+'x')}·(${s===1?'x − a + 1':s+'x − '+s+'a + 1'})`,`Klammer = 0 → <b>x = a − ${s===1?'1':'1/'+s}</b>`,`y = (a − ${s===1?'1':'1/'+s} − a)·e<sup>…</sup> = <b>−${s===1?'':'(1/'+s+')·'}${maE(s===1?'a−1':s+'a−1')}</b>`],ans:`x = a − ${s===1?'1':'1/'+s}`,wrong:[`x = a + ${s===1?'1':'1/'+s}`,`x = −a`,`x = ${s===1?'1':'1/'+s} − a`]}; }
+  if(typ===1){ const c=pick([1,2,3]); const yv=c-1===0?'−1/a':c-1===1?'−e/a':`−e<sup>${c-1}</sup>/a`; return {q:`f<sub>a</sub>(x) = x·${maE('ax+'+c)}, a &gt; 0`,steps:[`f<sub>a</sub>′(x) = ${maE('ax+'+c)} + x·a·${maE('ax+'+c)} = ${maE('ax+'+c)}·(1 + ax)`,`1 + ax = 0 → <b>x = −1/a</b>`,`y = −1/a·${maE('−1+'+c)} = <b>${yv}</b> → E(−1/a | ${yv})`],ans:'x = −1/a',wrong:['x = 1/a','x = −a','x = a − 1']}; }
+  const c=pick([2,4,6]); return {q:`f<sub>a</sub>(x) = x² − a·x + ${c}`,steps:[`f<sub>a</sub>′(x) = 2x − a`,`2x − a = 0 → <b>x = a/2</b>`,`y = a²/4 − a²/2 + ${c} = <b>${c} − a²/4</b> → Tiefpunkt (a/2 | ${c} − a²/4)`],ans:'x = a/2',wrong:['x = 2a','x = −a/2','x = a']}; };
+ MA.mkFl=()=>{ const typ=pick([0,1,2]);
+  if(typ===0){ const s=pick([1,2,3]); const A=4*s**3/3; return {f:x=>-x*x+s*s,g:x=>0,xs:[-s,s],r:[-s-1,s+1],q:`f(x) = −x² + ${s*s} und g(x) = 0`,steps:[`−x² + ${s*s} = 0 → x = ±${s}`,`d(x) = −x² + ${s*s}, D(x) = −x³/3 + ${s*s}x`,`∫<sub>−${s}</sub><sup>${s}</sup> d dx = ${maN(A)}`,`<b>A ≈ ${maN(A)} FE</b>`],ans:maN(A),wrong:[maN(A/2),maN(2*A),maN(s*s*s)]}; }
+  if(typ===1){ const s=pick([1,2,3]), c=pick([-1,0,1]); const A=s**4/2; return {f:x=>x**3-s*s*x+c,g:x=>c,xs:[-s,0,s],r:[-s-1,s+1],q:`f(x) = x³ − ${s*s}x${c?maSgn(c):''} und g(x) = ${c}`,steps:[`x³ − ${s*s}x = 0 → x·(x² − ${s*s}) = 0 → x = −${s}, 0, ${s}`,`d(x) = x³ − ${s*s}x, D(x) = x⁴/4 − ${maN(s*s/2)}x²`,`∫<sub>−${s}</sub><sup>0</sup> d dx = ${maN(s**4/4)} · ∫<sub>0</sub><sup>${s}</sup> d dx = −${maN(s**4/4)}`,`<b>A = ${maN(A)} FE</b> (nicht 0!)`],ans:maN(A),wrong:['0',maN(s**4/4),maN(s**4)]}; }
+  const A2=128/15;
+  return {f:x=>x**4-4*x*x+2,g:x=>2,xs:[-2,0,2],r:[-2.6,2.6],q:'f(x) = x⁴ − 4x² + 2 und g(x) = 2',steps:['x⁴ − 4x² = 0 → x = −2, 0, 2','d(x) = x⁴ − 4x², D(x) = x⁵/5 − 4x³/3','beide Teilflächen: |−64/15| ≈ 4,267','<b>A = 128/15 ≈ 8,533 FE</b>'],ans:maN(A2),wrong:[maN(64/15),'0',maN(32/3)]}; };
+ MA.mkAnw=()=>{ const S=pick([40,50,60,80,100]), B=pick([10,20,30]), k=pick([0.2,0.5,0.1,1]);
+  return {q:`f(x) = ${S} − ${B}·${maE('−'+maN(k)+'x')} (in 1000 Tieren, x in Jahren)`,steps:[`f(0) = ${S} − ${B} = <b>${S-B}</b> → ${S-B}.000 zu Beginn`,`x → ∞: ${maE('−'+maN(k)+'x')} → 0 → f(x) → <b>${S}</b> → langfristig ${S}.000`,`f′(x) = ${maN(B*k)}·${maE('−'+maN(k)+'x')} &gt; 0 für alle x → kein Extrempunkt`],ans:`${S-B}.000`,lim:`${S}.000`,wrong:[`${S}.000`,`${B}.000`,`${S+B}.000`]}; };
+ /* ---- Fragen ---- */
+ MA.QUESTIONS=[
+ {t:1,q:'Was ist die Ableitung von e<sup>0,2x</sup>?',o:['0,2·e<sup>0,2x</sup>','e<sup>0,2x</sup>','0,2x·e<sup>0,2x−1</sup>','5·e<sup>0,2x</sup>'],a:0,e:'Kettenregel: innere Ableitung 0,2 mal e<sup>0,2x</sup>.'},
+ {t:1,q:'Wie lautet die Produktregel?',o:['(u·v)′ = u′·v + u·v′','(u·v)′ = u′·v′','(u·v)′ = u′·v − u·v′','(u·v)′ = u·v + u′·v′'],a:0,e:'Die Produktregel.'},
+ {t:1,q:'Warum darf man bei f′(x) = e<sup>x</sup>·(x − 3) = 0 nur x − 3 = 0 setzen?',o:['e<sup>x</sup> ist nie 0','e<sup>x</sup> ist immer 1','Weil x − 3 größer ist','Man darf beide Faktoren weglassen'],a:0,e:'Satz vom Nullprodukt, e<sup>x</sup> &gt; 0.'},
+ {t:1,q:'f(x) = x³·e<sup>0,2x</sup>: Wo liegt der Extrempunkt (Übung A)?',o:['x = −15','x = 15','x = −0,2','x = 3'],a:0,e:'f′(x) = x²·e<sup>0,2x</sup>·(3 + 0,2x) → x = −15.'},
+ {t:1,q:'g(x) = ln(x)·x²: Was ist g′(x)?',o:['x + 2x·ln(x)','2x·ln(x)','1/x · 2x','ln(x) + x²'],a:0,e:'(1/x)·x² + ln(x)·2x.'},
+ {t:1,q:'In welche Funktion setzt man x ein, um die y-Koordinate des Extrempunkts zu erhalten?',o:['In f','In f′','In f″','In F'],a:0,e:'Der Punkt liegt auf dem Graphen von f.'},
+ {t:1,q:'Ableitung von ln(x)?',o:['1/x','ln(x)','x','eˣ'],a:0,e:'(ln x)′ = 1/x.'},
+ {t:2,q:'Wie lautet die Tangentengleichung?',o:['t(x) = f′(x₀)·(x − x₀) + f(x₀)','t(x) = f(x₀)·(x − x₀) + f′(x₀)','t(x) = f′(x)·x + f(x)','t(x) = −1/f′(x₀)·x'],a:0,e:'Punkt-Steigungs-Form.'},
+ {t:2,q:'Die Tangente hat die Steigung 2/3. Welche Steigung hat die Normale?',o:['−3/2','3/2','−2/3','2/3'],a:0,e:'m<sub>n</sub> = −1/m.'},
+ {t:2,q:'Ableitung von √(x² + 5)?',o:['x / √(x² + 5)','1 / (2√(x² + 5))','2x·√(x² + 5)','√(2x)'],a:0,e:'Kettenregel: 2x/(2√(x²+5)).'},
+ {t:2,q:'f(x) = √(x² + 5). Tangente in P(2 | 3)?',o:['t(x) = 2/3·x + 5/3','t(x) = 2/3·x + 3','t(x) = 4x − 5','t(x) = −3/2·x + 6'],a:0,e:'f′(2) = 2/3; 2/3·(x − 2) + 3.'},
+ {t:2,q:'f(x) = ln(x)·x. Welche Steigung hat die Tangente bei x₀ = 2?',o:['1 + ln 2 ≈ 1,693','ln 2 ≈ 0,693','1/2','2·ln 2'],a:0,e:'f′(x) = 1 + ln x.'},
+ {t:3,q:'∫ 0,5·e<sup>0,2x+3</sup> dx = ?',o:['2,5·e<sup>0,2x+3</sup> + C','0,1·e<sup>0,2x+3</sup> + C','0,5·e<sup>0,2x+3</sup> + C','2,5x·e<sup>0,2x+3</sup> + C'],a:0,e:'0,5 : 0,2 = 2,5.'},
+ {t:3,q:'∫ 5·e<sup>3x+5</sup> dx = ?',o:['(5/3)·e<sup>3x+5</sup> + C','15·e<sup>3x+5</sup> + C','5·e<sup>3x+5</sup> + C','(3/5)·e<sup>3x+5</sup> + C'],a:0,e:'Durch die innere Ableitung 3 teilen.'},
+ {t:3,q:'Welcher Ansatz passt für eine Stammfunktion von (x² + 2)·e<sup>2x</sup>?',o:['F(x) = (ax² + bx + c)·e<sup>2x</sup>','F(x) = a·e<sup>2x</sup>','F(x) = (ax + b)·e<sup>2x</sup>','F(x) = (ax³ + b)·e<sup>2x</sup>'],a:0,e:'Polynom gleichen Grades (2).'},
+ {t:3,q:'Ergebnis des Formansatzes für (x² + 2)·e<sup>2x</sup>?',o:['(½x² − ½x + 5/4)·e<sup>2x</sup>','(½x² + 1)·e<sup>2x</sup>','(2x² + 4)·e<sup>2x</sup>','(x² − x + 2)·e<sup>2x</sup>'],a:0,e:'a = ½, b = −½, c = 5/4.'},
+ {t:3,q:'Wie prüft man eine Stammfunktion?',o:['F ableiten – es muss f herauskommen','F integrieren','F(0) berechnen','f ableiten'],a:0,e:'F′ = f.'},
+ {t:4,q:'f<sub>a</sub>(x) = (x − a)·e<sup>x</sup>: Extremstelle?',o:['x = a − 1','x = a + 1','x = −a','x = 1 − a'],a:0,e:'f′ = e<sup>x</sup>(x − a + 1).'},
+ {t:4,q:'f<sub>a</sub>(x) = (x − a)·e<sup>x</sup>: y-Koordinate des Extrempunkts?',o:['−e<sup>a−1</sup>','e<sup>a−1</sup>','−1','a·e<sup>a</sup>'],a:0,e:'(a − 1 − a)·e<sup>a−1</sup>.'},
+ {t:4,q:'f<sub>a</sub>(x) = x·e<sup>ax+2</sup>: Extremstelle?',o:['x = −1/a','x = 1/a','x = −a','x = −2/a'],a:0,e:'f′ = e<sup>ax+2</sup>(1 + ax).'},
+ {t:4,q:'f<sub>a</sub>(x) = x·e<sup>ax+2</sup>: Extrempunkt?',o:['(−1/a | −e/a)','(−1/a | e/a)','(1/a | −e/a)','(−a | −e)'],a:0,e:'−1/a·e<sup>1</sup>.'},
+ {t:4,q:'Wie behandelt man den Parameter a beim Ableiten nach x?',o:['Wie eine feste Zahl','Wie eine Variable, die man auch ableitet','Man setzt a = 0','Man lässt ihn weg'],a:0,e:'Abgeleitet wird nur nach x.'},
+ {t:5,q:'Fläche zwischen f(x) = x⁴ − 4x² + 2 und g(x) = 2 (Übung A)?',o:['128/15 ≈ 8,53 FE','64/15 ≈ 4,27 FE','0 FE','32/3 FE'],a:0,e:'Zwei Teilflächen je 64/15.'},
+ {t:5,q:'Fläche zwischen f(x) = 0,1x³ − 1 und g(x) = 0,5x − 1 (Übung B)?',o:['1,25 FE','0 FE','0,625 FE','2,5 FE'],a:0,e:'Zwei Teilflächen je 0,625.'},
+ {t:5,q:'Warum integriert man jede Teilfläche einzeln?',o:['Sonst heben sich Flächen über und unter der Kurve auf','Weil der Taschenrechner nur kleine Intervalle kann','Das ist nicht nötig','Damit es mehr Punkte gibt'],a:0,e:'Beträge der Teilflächen addieren.'},
+ {t:5,q:'Was ist der erste Schritt bei der Fläche zwischen zwei Graphen?',o:['Schnittstellen berechnen: f(x) = g(x)','Ableiten','Den Hochpunkt suchen','Die y-Achse spiegeln'],a:0,e:'Schnittstellen sind die Grenzen.'},
+ {t:5,q:'Stammfunktion von d(x) = 0,1x³ − 0,5x?',o:['D(x) = 0,025x⁴ − 0,25x²','D(x) = 0,3x² − 0,5','D(x) = 0,1x⁴ − 0,5x²','D(x) = 0,4x⁴ − x²'],a:0,e:'x³ → x⁴/4, x → x²/2.'},
+ {t:6,q:'f(x) = 50 − 30·e<sup>−0,5x</sup>: Wie viele Käfer sind es zu Beginn?',o:['20.000','50.000','30.000','80.000'],a:0,e:'f(0) = 50 − 30 = 20.'},
+ {t:6,q:'f(x) = 50 − 30·e<sup>−0,5x</sup>: Wie viele Käfer langfristig?',o:['50.000','20.000','0','unendlich viele'],a:0,e:'e<sup>−0,5x</sup> → 0.'},
+ {t:6,q:'Wie zeigt man, dass f keinen Extrempunkt hat?',o:['f′(x) = 0 hat keine Lösung (z. B. f′ &gt; 0 für alle x)','f(0) berechnen','f″ = 0 setzen','Den Grenzwert bilden'],a:0,e:'Notwendiges Kriterium ist nie erfüllt.'},
+ {t:6,q:'Ableitung von f(x) = 50 − 30·e<sup>−0,5x</sup>?',o:['15·e<sup>−0,5x</sup>','−15·e<sup>−0,5x</sup>','−30·e<sup>−0,5x</sup>','60·e<sup>−0,5x</sup>'],a:0,e:'−30·(−0,5) = 15.'}];
+ MA.TF=[
+  [1,'e<sup>x</sup> kann den Wert 0 annehmen.',0,'e<sup>x</sup> ist immer größer als 0.'],
+  [1,'Die Ableitung von e<sup>0,2x</sup> ist 0,2·e<sup>0,2x</sup>.',1,'Kettenregel.'],
+  [1,'Bei f(x) = x³·e<sup>0,2x</sup> ist x = 0 ein Extrempunkt.',0,'Kein Vorzeichenwechsel – Sattelpunkt.'],
+  [1,'ln(x) ist nur für x &gt; 0 definiert.',1,'Darum fällt x = 0 bei g(x) = ln(x)·x² weg.'],
+  [2,'Die Normale steht senkrecht auf der Tangente.',1,'m<sub>n</sub> = −1/m<sub>t</sub>.'],
+  [2,'Für die Tangente braucht man f(x₀) und f′(x₀).',1,'Punkt und Steigung.'],
+  [2,'Die Steigung der Normalen ist 1/f′(x₀).',0,'Es ist −1/f′(x₀).'],
+  [3,'Bei linearer Substitution multipliziert man mit der inneren Ableitung.',0,'Man teilt durch sie.'],
+  [3,'Zu jeder Stammfunktion gehört „+ C“.',1,'Unbestimmtes Integral.'],
+  [3,'Beim Formansatz hat das Ansatz-Polynom denselben Grad wie das Polynom in f.',1,'Grad 2 → ax² + bx + c.'],
+  [4,'Bei einer Funktionenschar hängt der Extrempunkt meist von a ab.',1,'z. B. (a − 1 | −e<sup>a−1</sup>).'],
+  [4,'Den Parameter a leitet man wie x ab.',0,'a ist eine Konstante.'],
+  [5,'Man darf einfach von der kleinsten bis zur größten Schnittstelle integrieren.',0,'Teilflächen können sich aufheben.'],
+  [5,'Die Fläche ist immer positiv.',1,'Darum Beträge nehmen.'],
+  [6,'Bei f(x) = 50 − 30·e<sup>−0,5x</sup> wächst die Population über alle Grenzen.',0,'Sie nähert sich 50.000.'],
+  [6,'f(0) gibt den Anfangsbestand an.',1,'x = 0 heißt „heute“.']];
+ MA.CARDS=MA.REGELN.map((r,i)=>[r[0],r[1],i<8?1:i<10?2:i<12?3:5]).concat([
+  ['Extrempunkt','Punkt, an dem f′ = 0 ist und f′ das Vorzeichen wechselt (Hoch- oder Tiefpunkt).',1],
+  ['Sattelpunkt','f′ = 0, aber kein Vorzeichenwechsel – kein Extrempunkt.',1],
+  ['Funktionenschar','Funktionen mit Parameter a, z. B. f<sub>a</sub>(x) = (x − a)·e<sup>x</sup>.',4],
+  ['Parameter','Fester Wert a in einer Schar; beim Ableiten wie eine Zahl behandeln.',4],
+  ['Differenzfunktion','d(x) = f(x) − g(x); ihre Nullstellen sind die Schnittstellen.',5],
+  ['FE','Flächeneinheiten – Einheit beim Flächeninhalt.',5],
+  ['Anfangswert','f(0) – Bestand zu Beginn (x = 0).',6],
+  ['Sättigungsgrenze','Wert, dem sich f für x → ∞ nähert, z. B. 50 bei 50 − 30·e<sup>−0,5x</sup>.',6],
+  ['Streng monoton steigend','f′(x) &gt; 0 für alle x – dann gibt es keinen Extrempunkt.',6]]);
+ const T=(t,afb,q,ctx,steps,sol,umfang)=>({t,afb,q,ctx,steps,sol:()=>sol,umfang:umfang||''});
+ MA.TASKS=[
+  T(1,'Übung A · Aufgabe 1 (5 P.)','<b>Bestimmen Sie</b> die erste Ableitung von f(x) = x³·e<sup>0,2x</sup> und berechnen Sie den Extrempunkt.','Übungsklausur A',['u = x³, v = e<sup>0,2x</sup>; u′ und v′ bilden (Kettenregel bei v′).','Produktregel anwenden, e<sup>0,2x</sup> und x² ausklammern.','f′(x) = 0 mit Satz vom Nullprodukt.','x = 0 prüfen: kein Vorzeichenwechsel.','y-Wert mit f berechnen (Taschenrechner).'],`<p>f′(x) = 3x²·e<sup>0,2x</sup> + 0,2x³·e<sup>0,2x</sup> = x²·e<sup>0,2x</sup>·(3 + 0,2x)</p><p>f′(x) = 0 → x = 0 (Sattelpunkt, kein VZW) oder x = −15.</p><p>f(−15) = −3375·e<sup>−3</sup> ≈ −168,03 → <b>Tiefpunkt T(−15 | −168,03)</b></p>`),
+  T(1,'Übung B · Aufgabe 1 (8 P.)','<b>Bestimmen Sie</b> die ersten Ableitungen und berechnen Sie die Extremstellen (nur x-Koordinate): (1) f(x) = x²·e<sup>−0,5x</sup> (2) g(x) = ln(x)·x²','Übungsklausur B',['(1) u = x², v = e<sup>−0,5x</sup>, v′ = −0,5·e<sup>−0,5x</sup>.','Ausklammern: x·e<sup>−0,5x</sup>·(2 − 0,5x).','(2) u = ln x, u′ = 1/x; v = x², v′ = 2x.','Ausklammern: x·(1 + 2·ln x); Definitionsbereich x &gt; 0 beachten.'],`<p><b>(1)</b> f′(x) = 2x·e<sup>−0,5x</sup> − 0,5x²·e<sup>−0,5x</sup> = x·e<sup>−0,5x</sup>·(2 − 0,5x) → <b>x = 0</b> und <b>x = 4</b></p><p><b>(2)</b> g′(x) = x + 2x·ln x = x·(1 + 2·ln x) → x = 0 nicht im Definitionsbereich → ln x = −0,5 → <b>x = e<sup>−0,5</sup> ≈ 0,607</b></p>`),
+  T(2,'Übung A · Aufgabe 2a (4 P.)','<b>Geben Sie</b> die Funktionsgleichung der Tangente an den Graphen von f(x) = ln(x)·x im Punkt P(2 | f(2)) an.','Übungsklausur A',['f(2) berechnen.','f′(x) mit Produktregel, dann f′(2).','In t(x) = f′(2)·(x − 2) + f(2) einsetzen.','Vereinfachen.'],`<p>f(2) = 2·ln 2 ≈ 1,386 · f′(x) = 1 + ln x → f′(2) = 1 + ln 2 ≈ 1,693</p><p>t(x) = (1 + ln 2)·(x − 2) + 2·ln 2 = <b>(1 + ln 2)·x − 2 ≈ 1,693x − 2</b></p>`),
+  T(2,'Übung B · Aufgabe 2 (3 + 1 P.)','a) <b>Geben Sie</b> die Tangentengleichung an den Graphen von f(x) = √(x² + 5) in P(2 | f(2)) an. b) <b>Geben Sie</b> die Steigung der Normalen in P an.','Übungsklausur B',['f(2) = √9.','Kettenregel: f′(x) = x/√(x² + 5).','t(x) aufstellen und vereinfachen.','Normale: −1 durch Tangentensteigung.'],`<p>a) f(2) = 3, f′(2) = 2/3 → t(x) = 2/3·(x − 2) + 3 = <b>2/3·x + 5/3</b></p><p>b) <b>m<sub>n</sub> = −3/2</b></p>`),
+  T(3,'Übung A · Aufgabe 3 (3 P.)','<b>Berechnen Sie</b> mittels linearer Substitution: ∫ 0,5·e<sup>0,2x+3</sup> dx','Übungsklausur A',['z = 0,2x + 3, dz/dx = 0,2 → dx = dz/0,2.','∫ 0,5·e<sup>z</sup> dz/0,2 = 2,5·e<sup>z</sup> + C.','Rücksubstitution.'],`<p><b>2,5·e<sup>0,2x+3</sup> + C</b> (Probe: 2,5·0,2 = 0,5 ✓)</p>`),
+  T(3,'Übung B · Aufgabe 3 (3 P.)','<b>Berechnen Sie</b> mittels linearer Substitution: ∫ 5·e<sup>3x+5</sup> dx','Übungsklausur B',['z = 3x + 5, dx = dz/3.','5/3·e<sup>z</sup> + C.','Rücksubstitution.'],`<p><b>(5/3)·e<sup>3x+5</sup> + C</b></p>`),
+  T(3,'Übung A · Aufgabe 2 (6 P.)','<b>Bestimmen Sie</b> mittels eines geeigneten Formansatzes eine Stammfunktion zu f(x) = (x² + 2)·e<sup>2x</sup>.','Übungsklausur A',['Ansatz F(x) = (ax² + bx + c)·e<sup>2x</sup>.','F′ mit Produktregel bilden und nach x², x, Zahl ordnen.','Koeffizientenvergleich mit 1·x² + 0·x + 2.','Gleichungssystem lösen, F hinschreiben.'],`<p>F′(x) = (2ax² + (2a + 2b)x + (b + 2c))·e<sup>2x</sup></p><p>2a = 1, 2a + 2b = 0, b + 2c = 2 → a = ½, b = −½, c = 5/4</p><p><b>F(x) = (½x² − ½x + 5/4)·e<sup>2x</sup></b></p>`),
+  T(4,'Übung A · Aufgabe 4a (7 P.)','<b>Ermitteln Sie</b> die Extrempunkte der Schar f<sub>a</sub>(x) = x·e<sup>ax+2</sup>, a &gt; 0 (nur notwendiges Kriterium, je Funktion ein Extrempunkt).','Übungsklausur A',['Produktregel: u = x, v = e<sup>ax+2</sup>, v′ = a·e<sup>ax+2</sup>.','e<sup>ax+2</sup> ausklammern.','1 + ax = 0 nach x lösen.','y-Wert: x in f<sub>a</sub> einsetzen.'],`<p>f<sub>a</sub>′(x) = e<sup>ax+2</sup>·(1 + ax) = 0 → x = −1/a</p><p>f<sub>a</sub>(−1/a) = −1/a·e<sup>1</sup> → <b>E(−1/a | −e/a)</b></p>`),
+  T(4,'Übung B · Aufgabe 4a (6 P.)','<b>Ermitteln Sie</b> die Extrempunkte der Schar f<sub>a</sub>(x) = (x − a)·e<sup>x</sup>, a &gt; 0.','Übungsklausur B',['Produktregel: u = x − a, u′ = 1, v = v′ = e<sup>x</sup>.','e<sup>x</sup> ausklammern.','x − a + 1 = 0.','y-Wert berechnen.'],`<p>f<sub>a</sub>′(x) = e<sup>x</sup>·(x − a + 1) = 0 → x = a − 1</p><p>f<sub>a</sub>(a − 1) = −e<sup>a−1</sup> → <b>E(a − 1 | −e<sup>a−1</sup>)</b></p>`),
+  T(5,'Übung A · Aufgabe 4b (6 P.)','<b>Berechnen Sie</b> den Inhalt der von f(x) = x⁴ − 4x² + 2 und g(x) = 2 eingeschlossenen Flächen. Geben Sie eine Stammfunktion an, Taschenrechner für den Rest.','Übungsklausur A (Graph auf der Rückseite)',['Schnittstellen: x⁴ − 4x² = 0.','d(x) und D(x) angeben.','Zwei Teilflächen einzeln integrieren.','Beträge addieren.'],`<p>x = −2, 0, 2 · d(x) = x⁴ − 4x², <b>D(x) = x⁵/5 − 4x³/3</b></p><p>A₁ = |∫<sub>−2</sub><sup>0</sup> d dx| = 64/15, A₂ = |∫<sub>0</sub><sup>2</sup> d dx| = 64/15</p><p><b>A = 128/15 ≈ 8,53 FE</b></p>`),
+  T(5,'Übung B · Aufgabe 4b (6 P.)','<b>Berechnen Sie</b> den Inhalt der von f(x) = 0,1x³ − 1 und g(x) = 0,5x − 1 eingeschlossenen Flächen.','Übungsklausur B (Graph auf der Rückseite)',['0,1x³ − 0,5x = 0 → x ausklammern.','d(x) und D(x).','Zwei Teilflächen.','Beträge addieren.'],`<p>x = −√5, 0, √5 (≈ ±2,236) · <b>D(x) = 0,025x⁴ − 0,25x²</b></p><p>A₁ = 0,625, A₂ = |−0,625| = 0,625 → <b>A = 1,25 FE</b></p>`),
+  T(6,'Übung B · Aufgabe 5 (2 + 3 + 4 P.)','Käferpopulation f(x) = 50 − 30·e<sup>−0,5x</sup> (in 1000 Käfern, x in Jahren). a) <b>Ermitteln Sie</b> die Anfangspopulation. b) Wie viele Käfer gibt es auf lange Sicht? c) <b>Zeigen Sie</b>, dass f keinen Extrempunkt besitzt.','Übungsklausur B',['a) x = 0 einsetzen, e<sup>0</sup> = 1.','b) e<sup>−0,5x</sup> → 0 für x → ∞.','c) f′ bilden (Kettenregel).','f′ &gt; 0 begründen → f′ = 0 unlösbar.'],`<p>a) f(0) = 20 → <b>20.000 Käfer</b></p><p>b) f(x) → 50 → <b>50.000 Käfer</b></p><p>c) f′(x) = 15·e<sup>−0,5x</sup> &gt; 0 für alle x, da e<sup>…</sup> &gt; 0 → f′(x) = 0 hat keine Lösung → <b>kein Extrempunkt</b>.</p>`)];
+ MA.ORDERS=[
+  {t:1,title:'Ordne die Schritte für einen Extrempunkt.',parts:['u, v, u′, v′ hinschreiben','Produktregel anwenden','e<sup>…</sup> ausklammern','f′(x) = 0, Klammer = 0 setzen','x berechnen','x in f einsetzen → y']},
+  {t:2,title:'Ordne die Schritte für die Tangente.',parts:['f(x₀) berechnen','f′(x) bilden','f′(x₀) berechnen','In t(x) = f′(x₀)(x − x₀) + f(x₀) einsetzen','Ausmultiplizieren zu mx + b']},
+  {t:3,title:'Ordne die Schritte beim Formansatz.',parts:['Ansatz F(x) = (ax² + bx + c)·e<sup>kx</sup>','F′ mit Produktregel bilden','Nach x², x und Zahl ordnen','Koeffizienten mit f vergleichen','a, b, c ausrechnen','F(x) hinschreiben']},
+  {t:5,title:'Ordne die Schritte für die Fläche zwischen zwei Graphen.',parts:['f(x) = g(x) setzen','Schnittstellen berechnen','d(x) = f(x) − g(x) und D(x) angeben','Jede Teilfläche einzeln integrieren','Beträge addieren']}];
+ const gq=(mk,t,label)=>()=>{ const p=mk(); const o=shuffle([p.ans].concat(p.wrong.filter((x,i,a)=>x!==p.ans&&a.indexOf(x)===i)).slice(0,4)); return {t,q:label+': '+p.q,o,a:o.indexOf(p.ans),e:p.steps.join(' · ')}; };
+ const fix=f=>f;
+ const cardQ=t=>{ const c=pick(MA.CARDS.filter(x=>x[2]===t)); return {t,q:'Was gehört zu „'+c[0]+'“?',o:opts4(c[1],MA.CARDS.map(x=>x[1])),a:0,e:c[0]+': '+c[1]}; };
+ MA.GEN={
+  1:[fix(gq(MA.mkAbl,1,'Extremstelle von')),cardQ.bind(null,1)],
+  2:[fix(gq(MA.mkTan,2,'Tangente für')),()=>{ const m=pick([2,0.5,-4,3,-0.25,2/3]); const r=maN(-1/m); return {t:2,q:'Tangentensteigung '+maN(m)+'. Steigung der Normalen?',o:opts4(r,[maN(1/m),maN(-m),maN(m),r]),a:0,e:'m<sub>n</sub> = −1/m = '+r}; }],
+  3:[fix(gq(MA.mkSub,3,'Stammfunktion')),fix(gq(MA.mkForm,3,'Formansatz'))],
+  4:[fix(gq(MA.mkSchar,4,'Extremstelle der Schar'))],
+  5:[fix(gq(MA.mkFl,5,'Fläche (FE) zwischen'))],
+  6:[()=>{ const p=MA.mkAnw(); const lang=Math.random()<.5; const right=lang?p.lim:p.ans; const pool=[p.ans,p.lim].concat(p.wrong).filter((x,i,a)=>a.indexOf(x)===i); const o=shuffle([right].concat(shuffle(pool.filter(x=>x!==right)).slice(0,3))); return {t:6,q:p.q+(lang?' – Bestand auf lange Sicht?':' – Bestand zu Beginn?'),o,a:o.indexOf(right),e:lang?p.steps[1]:p.steps[0]}; },cardQ.bind(null,6)]};
+ MA.MATCH_KINDS={
+  regeln:{label:'Regeln',topic:1,make:()=>shuffle(MA.REGELN).slice(0,5).map(r=>({k:r[0],a:r[0],b:`<span style="font-size:.8rem;line-height:1.3">${r[1]}</span>`,t:1}))},
+  ableitung:{label:'Funktion → Ableitung',topic:1,make:()=>shuffle([['e<sup>3x</sup>','3e<sup>3x</sup>'],['ln(x)','1/x'],['x·e<sup>x</sup>','e<sup>x</sup>(1 + x)'],['e<sup>−0,5x</sup>','−0,5e<sup>−0,5x</sup>'],['√(x² + 5)','x/√(x² + 5)'],['ln(x)·x','1 + ln x'],['x²','2x'],['(x − a)e<sup>x</sup>','e<sup>x</sup>(x − a + 1)']]).slice(0,5).map(p=>({k:p[0],a:p[0],b:p[1],t:1}))},
+  integral:{label:'Funktion → Stammfunktion',topic:3,make:()=>shuffle([['e<sup>2x</sup>','½e<sup>2x</sup>'],['0,5e<sup>0,2x+3</sup>','2,5e<sup>0,2x+3</sup>'],['5e<sup>3x+5</sup>','(5/3)e<sup>3x+5</sup>'],['x³','x⁴/4'],['4x² − x⁴','4x³/3 − x⁵/5'],['e<sup>−x</sup>','−e<sup>−x</sup>'],['6e<sup>2x</sup>','3e<sup>2x</sup>']]).slice(0,5).map(p=>({k:p[0],a:p[0],b:p[1],t:3}))}};
+ MA.VIDEOS={
+  1:[['YouTube','Produktregel mit e-Funktion',YT_MA+'Produktregel e Funktion ableiten Extrempunkt'],['YouTube','Ableitung ln(x)·x²',YT_MA+'ln x mal x hoch 2 ableiten Extremstelle']],
+  2:[['YouTube','Tangente und Normale berechnen',YT_MA+'Tangentengleichung Normale berechnen']],
+  3:[['YouTube','Lineare Substitution e-Funktion',YT_MA+'lineare Substitution e Funktion integrieren'],['YouTube','Formansatz Stammfunktion',YT_MA+'Stammfunktion Formansatz Polynom mal e Funktion']],
+  4:[['YouTube','Funktionenschar Extrempunkte',YT_MA+'Funktionenschar Extrempunkte e Funktion']],
+  5:[['YouTube','Fläche zwischen zwei Graphen',YT_MA+'Fläche zwischen zwei Graphen berechnen']],
+  6:[['YouTube','Beschränktes Wachstum e-Funktion',YT_MA+'beschränktes Wachstum e Funktion Grenzwert']]};
+ MA.PLAN=[
+  {when:'Mi 16.12.',sub:'heute Abend · 60 Min',topics:[1,2,3],extra:'Ableiten, Tangente, Integrieren – je 3 Zufalls-Aufgaben im Trainer'},
+  {when:'Do 17.12.',sub:'90 Min',topics:[4,5,6],extra:'<a class="pill" href="#aufgaben">Beide Übungsklausuren komplett rechnen</a><a class="pill" href="#klausur">Probeklausur</a>'},
+  {when:'Fr 18.12.',sub:'morgens · 10 Min',topics:[],extra:'<a class="pill" href="#spick">Spickzettel: Formeln</a>'}];
+ MA.BOT_SUGGEST=['Erklär mir die Produktregel mit e-Funktion','Wie funktioniert der Formansatz?','Rechne mir eine Tangente Schritt für Schritt vor','Wie berechne ich die Fläche zwischen zwei Graphen?'];
+ MA.SPICK=[
+  ['Ableiten',['(u·v)′ = u′v + uv′ · (e<sup>mx+n</sup>)′ = m·e<sup>mx+n</sup> · (ln x)′ = 1/x · (√g)′ = g′/(2√g)','Extrempunkt: ableiten → e<sup>…</sup> ausklammern → Klammer = 0 (e<sup>…</sup> ≠ 0) → x in f einsetzen','Übung A: T(−15 | −168,03) · Übung B: x = 0, x = 4 und x = e<sup>−0,5</sup>']],
+  ['Tangente/Normale',['t(x) = f′(x₀)(x − x₀) + f(x₀) · m<sub>n</sub> = −1/f′(x₀)','√(x² + 5) in P(2|3): t(x) = 2/3x + 5/3, m<sub>n</sub> = −3/2 · ln(x)·x in P(2|…): t(x) = (1 + ln2)x − 2']],
+  ['Integrieren',['∫ a·e<sup>mx+n</sup> dx = (a/m)·e<sup>mx+n</sup> + C (teilen!)','Formansatz: F = (ax² + bx + c)e<sup>kx</sup> → ableiten → Koeffizientenvergleich · (x² + 2)e<sup>2x</sup> → (½x² − ½x + 5/4)e<sup>2x</sup>']],
+  ['Scharen',['a wie Zahl behandeln · (x − a)e<sup>x</sup>: E(a − 1 | −e<sup>a−1</sup>) · x·e<sup>ax+2</sup>: E(−1/a | −e/a)']],
+  ['Fläche',['Schnittstellen → d = f − g, D angeben → jede Teilfläche einzeln (GTR) → Beträge addieren','A: 128/15 ≈ 8,53 FE · B: 1,25 FE']],
+  ['Anwendung',['f(0) = Anfangswert · x → ∞: e<sup>−kx</sup> → 0 · f′ &gt; 0 → kein Extrempunkt · Einheit/Antwortsatz!']]];
+})();
+/* ---------- Widgets Mathe ---------- */
+function maStepper(root,title,mk){ const box=document.createElement('div'); root.appendChild(box);
+ const draw=()=>{ const p=mk(); let shown=0;
+  const render=()=>{ box.innerHTML=`<div class="expl"><p style="margin:0 0 .4em"><b>${title}</b></p><p style="margin:0 0 .6em;font-size:1.05rem">${p.q}</p><p class="muted" style="font-size:.85rem;margin:0 0 .5em">Erst selbst auf Papier rechnen, dann Schritt für Schritt vergleichen.</p><ol style="margin:0 0 .6em;padding-left:1.2em">${p.steps.slice(0,shown).map(s=>`<li style="margin:.25em 0">${s}</li>`).join('')}</ol><div class="row" style="gap:8px;flex-wrap:wrap">${shown<p.steps.length?`<button class="btn primary" data-n>Nächster Schritt (${shown+1}/${p.steps.length})</button><button class="btn" data-all>Alles zeigen</button>`:''}<button class="btn" data-new>Neue Aufgabe</button></div></div>${p.f?'<div data-plot></div>':''}`;
+   box.querySelector('[data-n]')?.addEventListener('click',()=>{ shown++; render(); });
+   box.querySelector('[data-all]')?.addEventListener('click',()=>{ shown=p.steps.length; render(); });
+   box.querySelector('[data-new]').addEventListener('click',draw);
+   if(p.f) box.querySelector('[data-plot]').appendChild(maPlot(p.f,p.g,p.r[0],p.r[1],p.xs,shown>=1)); };
+  render(); };
+ draw(); }
+function maPlot(f,g,x0,x1,xs,shade){ const W=320,H=220, N=160; const pts=[]; let lo=1e9,hi=-1e9;
+ for(let i=0;i<=N;i++){ const x=x0+(x1-x0)*i/N, a=f(x), b=g(x); pts.push([x,a,b]); lo=Math.min(lo,a,b); hi=Math.max(hi,a,b); }
+ lo=Math.max(lo,-10); hi=Math.min(hi,10); if(hi-lo<1){ hi+=1; lo-=1; } const pad=(hi-lo)*0.1; lo-=pad; hi+=pad;
+ const X=x=>((x-x0)/(x1-x0))*W, Y=y=>H-((Math.max(lo,Math.min(hi,y))-lo)/(hi-lo))*H;
+ const path=k=>pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[k]).toFixed(1)).join(' ');
+ let sh=''; if(shade&&xs.length>1){ const a=xs[0], b=xs[xs.length-1]; const seg=pts.filter(p=>p[0]>=a-1e-9&&p[0]<=b+1e-9); sh=`<path d="${seg.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ')} ${seg.slice().reverse().map(p=>'L'+X(p[0]).toFixed(1)+' '+Y(p[2]).toFixed(1)).join(' ')} Z" fill="#d0661a" opacity=".25"/>`; }
+ const d=document.createElement('div'); d.innerHTML=`<svg viewBox="-4 -4 ${W+8} ${H+8}" style="width:100%;max-width:420px;display:block;margin:10px auto"><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" opacity=".35"/><line y1="0" y2="${H}" x1="${X(0)}" x2="${X(0)}" stroke="currentColor" opacity=".35"/>${sh}<path d="${path(1)}" fill="none" stroke="#2f6fd6" stroke-width="2"/><path d="${path(2)}" fill="none" stroke="#d0661a" stroke-width="2"/>${xs.map(x=>`<circle cx="${X(x)}" cy="${Y(f(x))}" r="3.5" fill="currentColor"/>`).join('')}<text x="6" y="14" fill="#2f6fd6" font-size="12">f</text><text x="22" y="14" fill="#d0661a" font-size="12">g</text></svg>`;
+ return d; }
+W.ma_abl=root=>{ maStepper(root,'Extrempunkt berechnen',MA.mkAbl); const b=document.createElement('div'); b.style.marginTop='16px'; root.appendChild(b); b.appendChild(renderOrder(MA.ORDERS[0],()=>{})); };
+W.ma_tan=root=>{ maStepper(root,'Tangente aufstellen',MA.mkTan); const b=document.createElement('div'); b.style.marginTop='16px'; root.appendChild(b); b.appendChild(renderOrder(MA.ORDERS[1],()=>{})); };
+W.ma_int=root=>{ maStepper(root,'Lineare Substitution',MA.mkSub); const b=document.createElement('div'); b.style.marginTop='16px'; root.appendChild(b); maStepper(b,'Formansatz',MA.mkForm); const c=document.createElement('div'); c.style.marginTop='16px'; root.appendChild(c); c.appendChild(renderOrder(MA.ORDERS[2],()=>{})); };
+W.ma_schar=root=>{ maStepper(root,'Extrempunkt einer Schar',MA.mkSchar); };
+W.ma_flaeche=root=>{ maStepper(root,'Fläche zwischen zwei Graphen',MA.mkFl); const b=document.createElement('div'); b.style.marginTop='16px'; root.appendChild(b); b.appendChild(renderOrder(MA.ORDERS[3],()=>{})); };
+W.ma_anw=root=>{ maStepper(root,'Wachstum mit Sättigung',MA.mkAnw); };
 
 const EXAM=new Date('2026-11-10T11:30:00+01:00');
 const PLAN=[
@@ -4382,7 +4626,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.20';
+const APP_VERSION='5.21';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
@@ -4605,6 +4849,7 @@ const SHOP=[
  ...[['petri',120],['pille',150],['spritze',180],['wurm',200],['bakterie',250],['familie',300],['mikroskop',400],['dna',800]].map(([id,p])=>({id:'e_'+id,kind:'emote',key:id,price:p,label:EMOTE[id],fach:'bio'})),
  ...[['fadenwurm',250],['virus',400],['doktor',700],['genetikerin',1000]].map(([id,p])=>({id:'a_'+id,kind:'avatar',key:id,price:p,label:AVATAR[id],fach:'bio'})),
  ...[['Primer-Profi',250],['Gel-Leser',300],['Plasmid-Bastler',350],['Ligase-Kleber',400],['Dicer-Schnipsler',450],['Stammbaum-Detektiv',500],['Konduktoren-Kenner',600],['Taq-Thermostat',700],['Klon-Meister',900],['Gentechnik-Genie',1200],['Nobelpreisträger',2000]].map(([t,p])=>({id:'t_'+t,kind:'title',key:t,price:p,label:t,fach:'bio'})),
+ ...[['Ableitungs-Ass',250],['Kettenregel-Kenner',300],['e-Funktions-Profi',400],['Tangenten-Treffer',450],['Flächen-Finder',600],['Formansatz-Meister',800],['Integral-Legende',1500]].map(([t,p])=>({id:'t_'+t,kind:'title',key:t,price:p,label:t,fach:'mathe'})),
  ...[['Dornbusch-Deuter',250],['Steckbrief-Profi',300],['Schöpfungs-Kenner',350],['Bilderverbots-Wächter',400],['Ebenbild',450],['Hoffnungsträger',600],['Theodizee-Denker',800],['Mosche-Löb-Schüler',1000],['Religions-Legende',2000]].map(([t,p])=>({id:'t_'+t,kind:'title',key:t,price:p,label:t,fach:'reli'})),
  ...[['globus',120],['koffer',150],['mikro',180],['pass',200],['euro',250],['bruecke',300],['taube',400],['eu',800]].map(([id,p])=>({id:'e_'+id,kind:'emote',key:id,price:p,label:EMOTE[id],fach:'powi'})),
  ...[['dolmetscher',250],['lobbyist',400],['diplomat',700],['kommissarin',1000]].map(([id,p])=>({id:'a_'+id,kind:'avatar',key:id,price:p,label:AVATAR[id],fach:'powi'})),
@@ -5122,7 +5367,7 @@ function initBot(){ drawChat();
 
 function wrongQs(){ const w=S.wrong||{}; return QUESTIONS.filter(q=>w[q.q]); }
 function viewSpick(){
-  if(FACH.id!=='chemie'){ const SP=({deutsch:DE,geschichte:GE,powi:PW,bio:BI,reli:RE})[FACH.id].SPICK; app.innerHTML=`<div class="topbar"><a class="back" href="#start" style="text-decoration:none">← Plan</a><span class="eyebrow">${FACH.spickWhen}</span></div><header><h1>Spickzettel</h1><p class="muted" style="margin:.3em 0 0">Alles Wichtige auf einen Blick. Vorher einmal durchlesen.</p></header>`+SP.map(([h,items],i)=>`<section class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:1.1rem">${i+1} · ${h}</h2><a href="#thema-${i+1}" class="muted mono" style="font-size:.8rem">${i<TOPICS.length?'Thema →':''}</a></div><ul style="margin-bottom:0">${items.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join(''); return; }
+  if(FACH.id!=='chemie'){ const SP=({deutsch:DE,geschichte:GE,powi:PW,bio:BI,reli:RE,mathe:MA})[FACH.id].SPICK; app.innerHTML=`<div class="topbar"><a class="back" href="#start" style="text-decoration:none">← Plan</a><span class="eyebrow">${FACH.spickWhen}</span></div><header><h1>Spickzettel</h1><p class="muted" style="margin:.3em 0 0">Alles Wichtige auf einen Blick. Vorher einmal durchlesen.</p></header>`+SP.map(([h,items],i)=>`<section class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:1.1rem">${i+1} · ${h}</h2><a href="#thema-${i+1}" class="muted mono" style="font-size:.8rem">${i<TOPICS.length?'Thema →':''}</a></div><ul style="margin-bottom:0">${items.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join(''); return; }
   const B=(t,items)=>`<section class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:1.1rem">${t.id} · ${t.title}</h2><a href="#thema-${t.id}" class="muted mono" style="font-size:.8rem">Thema →</a></div><ul style="margin-bottom:0">${items.map(i=>`<li>${i}</li>`).join('')}</ul></section>`;
   const T=TOPICS;
   app.innerHTML=`<div class="topbar"><a class="back" href="#start" style="text-decoration:none">← Plan</a><span class="eyebrow">Dienstag früh</span></div>
@@ -5375,7 +5620,14 @@ const FACHER={
   examIntro:'11 Fragen aus allen 3 Themen, jedes Mal neu gemischt. Inneren Monolog und Schaubild übst du bei den Aufgaben.',
   examTips:'<li><b>Innerer Monolog</b>: Ich-Form, Präsens, Gedanken direkt, Fragen und Gedankensprünge, Gefühle zeigen – nur Noahs Wissen in diesem Moment.</li><li><b>Schaubild erstellen</b>: Gott oben, Welt als Rahmen, Mensch darin hervorgehoben, Pfeile beschriften, Legende – deutlich und mit wenig Text.</li><li><b>Erklären</b>: jede Anordnung und jeden Pfeil mit Gen 1 begründen (1,27 Ebenbild, 1,28 Herrschaftsauftrag).</li><li><b>Verdeutlichen</b>: an einem Beispiel oder am Schaubild anschaulich machen.</li><li>Belgien: ca. 40 % ermordet vs. Niederlande 74–75 % – Nichtkooperation und Rettungsnetze.</li>',
   ops:'<li><b>Nennen</b>: ohne Erklärung aufzählen</li><li><b>Beschreiben</b>: Inhalt geordnet in eigenen Worten</li><li><b>Darstellen / Schaubild erstellen</b>: Zusammenhang grafisch und übersichtlich zeigen</li><li><b>Erklären</b>: Zusammenhänge verständlich machen und begründen</li><li><b>Verdeutlichen</b>: an Beispielen oder am Schaubild anschaulich machen</li><li><b>Charakterisieren</b>: Eigenschaften einer Person mit Belegen herausarbeiten</li><li><b>Inneren Monolog verfassen</b>: Gedanken und Gefühle einer Figur in Ich-Form und Präsens zu einer Textstelle</li>',
-  trMatch:t=>({1:'belgien',2:'noah',3:'schaubild'})[t]||null}};
+  trMatch:t=>({1:'belgien',2:'noah',3:'schaubild'})[t]||null},
+ mathe:{id:'mathe',name:'Mathe GK',emoji:'📐',sub:'Ableiten, Tangente, Integrale, Flächen · Klausur Fr 18.12.',eyebrow:'Mathematik GK 12 · 2. Klausur',title:'Ableiten, Integrieren, Flächen',exam:'2026-12-18T08:00:00+01:00',examLabel:'Fr 18.12.26, 8:00',
+  planIntro:'Alle 6 Themen aus den beiden Übungsklausuren bis Freitag, 18.12., 8:00 Uhr. Ein Thema gilt als gelernt, wenn du im Check am Ende mindestens 4 von 5 richtig hast. In jedem Thema gibt es einen Trainer mit unendlich vielen Zufalls-Aufgaben.',
+  botDesc:'Rechnet dir Ableitungen, Extrempunkte, Tangenten, Stammfunktionen, Scharen und Flächen Schritt für Schritt vor, prüft deine Lösungen und erstellt dir Karteikarten',botPh:'Frag einfach, z. B. Wie leite ich x²·e^(−0,5x) ab?',matchLink:'Zuordnen-Spiel: Regeln, Funktion → Ableitung, Funktion → Stammfunktion',spickWhen:'Freitag früh',
+  examIntro:'13 Fragen aus allen 6 Themen, viele mit Zufallszahlen – jede Probeklausur ist neu. Die echten Übungsklausuren rechnest du bei den Aufgaben.',
+  examTips:'<li><b>Ableiten</b>: u, v, u′, v′ hinschreiben – bei e<sup>mx</sup> die innere Ableitung m nicht vergessen.</li><li><b>Extrempunkt</b>: e<sup>…</sup> ausklammern, e<sup>…</sup> ≠ 0, Klammer = 0; y-Wert in f einsetzen.</li><li><b>Tangente</b>: t(x) = f′(x₀)(x − x₀) + f(x₀); Normale −1/f′(x₀).</li><li><b>Integrieren</b>: bei e<sup>mx+n</sup> durch m teilen, + C. Formansatz: ableiten, Koeffizienten vergleichen.</li><li><b>Fläche</b>: Stammfunktion hinschreiben (gibt Punkte!), Teilflächen einzeln, Beträge addieren – Rest mit Taschenrechner.</li><li><b>Anwendung</b>: Antwortsatz mit Einheit (1000 Käfer!).</li>',
+  ops:'<li><b>Bestimmen / Berechnen</b>: Rechenweg vollständig aufschreiben</li><li><b>Ermitteln</b>: Ergebnis herleiten, Weg frei wählbar (auch Taschenrechner)</li><li><b>Angeben</b>: Ergebnis ohne langen Weg hinschreiben</li><li><b>Zeigen</b>: Aussage durch Rechnung begründen</li><li><b>Notwendiges Kriterium</b>: nur f′(x) = 0 lösen</li>',
+  trMatch:t=>({1:'ableitung',2:'regeln',3:'integral'})[t]||null}};
 // Fächer verschwinden 2 Tage nach ihrer Klausur aus der Auswahl (Inhalte und Fortschritt bleiben im Code und im Spielstand)
 const FACH_GRACE=2*864e5;
 const fachActive=f=>!!f&&Date.now()<new Date(f.exam).getTime()+FACH_GRACE;
@@ -5392,7 +5644,7 @@ function replaceArr(a,b){ a.splice(0,a.length,...b); }
 function replaceObj(o,b){ Object.keys(o).forEach(k=>delete o[k]); Object.assign(o,b); }
 function applyFachData(id){
   if(!CHEM_SNAP) CHEM_SNAP={TOPICS:TOPICS.slice(),QUESTIONS:QUESTIONS.slice(),TF:TF.slice(),CARDS:CARDS.slice(),TASKS:TASKS.slice(),ORDERS:ORDERS.slice(),GEN:Object.assign({},GEN),MATCH_KINDS:Object.assign({},MATCH_KINDS),VIDEOS:Object.assign({},VIDEOS),PLAN:PLAN.slice(),BOT_SUGGEST:BOT_SUGGEST.slice()};
-  const D=id==='deutsch'?DE:id==='geschichte'?GE:id==='powi'?PW:id==='bio'?BI:id==='reli'?RE:CHEM_SNAP;
+  const D=id==='deutsch'?DE:id==='geschichte'?GE:id==='powi'?PW:id==='bio'?BI:id==='reli'?RE:id==='mathe'?MA:CHEM_SNAP;
   ['TOPICS','QUESTIONS','TF','CARDS','TASKS','ORDERS','PLAN','BOT_SUGGEST'].forEach(k=>replaceArr({TOPICS,QUESTIONS,TF,CARDS,TASKS,ORDERS,PLAN,BOT_SUGGEST}[k],D[k]));
   replaceObj(GEN,D.GEN); replaceObj(MATCH_KINDS,D.MATCH_KINDS); replaceObj(VIDEOS,D.VIDEOS);
   FACH=FACHER[id]; EXAM.setTime(new Date(FACH.exam).getTime());

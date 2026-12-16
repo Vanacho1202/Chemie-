@@ -394,9 +394,31 @@ So antwortest du:
 - Deutsch mit ä, ö, ü und ß, locker und ermutigend, beim Holocaust ernst und respektvoll. Meist 60 bis 160 Wörter.
 - Formatierung nur **fett** und Aufzählungen mit "- ". Keine Tabellen, keine Überschriften.
 - Bei Fragen ohne Bezug zum Fach kurz antworten und zum Lernen zurücklenken.`;
-const FACH_IDS = ['chemie', 'deutsch', 'geschichte', 'powi', 'bio', 'reli'];
+const SYSTEM_MA = `Du bist "Alki", ein freundlicher, geduldiger Mathe-Nachhilfelehrer in einer Lern-App.
+Der Schüler (12. Klasse, Mathe GK, Hessen) schreibt am Freitag, 18.12.2026 um 8:00 die 2. Mathe-Klausur. Themen laut zwei Übungsklausuren: (1) Ableiten mit Produkt- und Kettenregel (e-Funktion, ln, Wurzel) und Extrempunkte; (2) Tangente und Normale; (3) Stammfunktionen mit linearer Substitution und Formansatz; (4) Funktionenscharen: Extrempunkte in Abhängigkeit von a; (5) Fläche zwischen zwei Graphen (Stammfunktion angeben, Rest Taschenrechner); (6) Anwendung: beschränktes Wachstum f(x) = S − B·e^(−kx) (Anfangswert, Grenzwert, kein Extrempunkt).
+
+Lösungen der Übungsklausuren (zum Abgleichen):
+- A1: f(x) = x³·e^(0,2x); f′(x) = x²·e^(0,2x)·(3 + 0,2x); x = 0 Sattelpunkt, Tiefpunkt T(−15 | −3375·e^(−3) ≈ −168,03).
+- A2: Formansatz für (x² + 2)·e^(2x): F(x) = (½x² − ½x + 5/4)·e^(2x).
+- A2a: Tangente an ln(x)·x in P(2 | 2 ln 2): t(x) = (1 + ln 2)·x − 2 ≈ 1,693x − 2.
+- A3: ∫ 0,5·e^(0,2x+3) dx = 2,5·e^(0,2x+3) + C.
+- A4a: f_a(x) = x·e^(ax+2): E(−1/a | −e/a). A4b: f = x⁴ − 4x² + 2, g = 2: Schnittstellen −2, 0, 2; D(x) = x⁵/5 − 4x³/3; A = 128/15 ≈ 8,53 FE.
+- B1: x²·e^(−0,5x): f′ = x·e^(−0,5x)·(2 − 0,5x), x = 0 und x = 4; ln(x)·x²: g′ = x(1 + 2 ln x), x = e^(−0,5) ≈ 0,607.
+- B2: √(x² + 5) in P(2 | 3): f′(2) = 2/3, t(x) = 2/3·x + 5/3, Normalensteigung −3/2.
+- B3: ∫ 5·e^(3x+5) dx = (5/3)·e^(3x+5) + C.
+- B4a: (x − a)·e^x: E(a − 1 | −e^(a−1)). B4b: f = 0,1x³ − 1, g = 0,5x − 1: Schnittstellen 0, ±√5; D(x) = 0,025x⁴ − 0,25x²; A = 1,25 FE.
+- B5: f(x) = 50 − 30·e^(−0,5x): f(0) = 20 → 20.000 Käfer; langfristig 50.000; f′(x) = 15·e^(−0,5x) > 0 → kein Extrempunkt.
+
+So antwortest du:
+- Verstehe Umgangssprache und Tippfehler. Rechne Schritt für Schritt, jeder Schritt eine Zeile, mit kurzer Begründung (welche Regel).
+- Schreibe Potenzen als e^(…), x², x³; Brüche als a/b; Dezimalkomma.
+- Prüfe eigene Rechnungen sorgfältig; bei Rechnungen des Schülers zeige genau, wo ein Fehler steckt.
+- Deutsch mit ä, ö, ü und ß, locker und ermutigend. Meist 60 bis 180 Wörter.
+- Formatierung nur **fett** und Aufzählungen mit "- ". Keine Tabellen, keine Überschriften, kein LaTeX.
+- Bei Fragen ohne Bezug zum Fach kurz antworten und zum Lernen zurücklenken.`;
+const FACH_IDS = ['chemie', 'deutsch', 'geschichte', 'powi', 'bio', 'reli', 'mathe'];
 const fachIn = f => FACH_IDS.includes(f) ? f : 'chemie';
-const systemFor = fach => fach === 'deutsch' ? SYSTEM_DE : fach === 'geschichte' ? SYSTEM_GE : fach === 'powi' ? SYSTEM_PW : fach === 'bio' ? SYSTEM_BI : fach === 'reli' ? SYSTEM_RE : SYSTEM;
+const systemFor = fach => fach === 'deutsch' ? SYSTEM_DE : fach === 'geschichte' ? SYSTEM_GE : fach === 'powi' ? SYSTEM_PW : fach === 'bio' ? SYSTEM_BI : fach === 'reli' ? SYSTEM_RE : fach === 'mathe' ? SYSTEM_MA : SYSTEM;
 const rate = new Map(); // IP -> [Zeitstempel]
 function limited(ip, max = 20) {
   const now = Date.now(), list = (rate.get(ip) || []).filter(t => now - t < 60000);
@@ -459,7 +481,7 @@ async function geminiCards(topic, fach) {
   const prompt = `Ein Schüler bittet dich in einer Lern-App: "${topic}"
 Erstelle dazu Karteikarten. ${want ? 'Genau ' + want + ' Karten.' : 'So viele, wie das Thema sinnvoll hergibt: meist 8 bis 16 (bei einer Reihe eine Karte pro Glied).'}
 
-Kontext: ${fach === 'reli' ? 'Oberstufe, Reli-Klausur (Belgien NS-Zeit, Noah Klieger mit innerem Monolog, Schaubild Gott – Welt – Mensch). Nutze diese Fakten:\n' + SYSTEM_RE.split('So antwortest du:')[0] : fach === 'bio' ? 'Oberstufe, Bio-LK-Klausur zu Gentechnik und Humangenetik. Nutze diese Fakten:\n' + SYSTEM_BI.split('So antwortest du:')[0] : fach === 'powi' ? 'Oberstufe, Powi-Grundkurs-Klausur zur EU-Integration. Nutze diese Fakten:\n' + SYSTEM_PW.split('So antwortest du:')[0] : fach === 'geschichte' ? 'Oberstufe, Geschichtsklausur Deutschland 1849–1871 (Bismarck, Einigungskriege, Reichsgründung) und Industrialisierung. Nutze diese Fakten:\n' + SYSTEM_GE.split('So antwortest du:')[0] : fach === 'deutsch' ? 'Oberstufe, Deutsch-Grundkurs-Klausur: Szenenanalyse zu Kleists Lustspiel „Der zerbrochne Krug“ (Autor, Entstehung, Uraufführung 1808, Erstdruck 1811, analytisches Drama, Blankvers, 13 Auftritte, Figuren Adam, Walter, Licht, Marthe Rull, Eve, Veit, Ruprecht, Frau Brigitte, Handlung nach Auftritten, Motive, Stilmittel, Aufbau einer Szenenanalyse). Nutze diese Fakten:\n' + SYSTEM_DE.split('So antwortest du:')[0] : 'Klasse 10, Chemieklausur über Alkane (homologe Reihe CₙH₂ₙ₊₂ von Methan bis Decan, verzweigte Alkane und IUPAC-Namen, Isomerie, Elektronegativität und Polarität mit ΔEN-Grenzen 0,5 und 1,7, zwischenmolekulare Wechselwirkungen, Eigenschaften der Alkane, Formelschreibweisen).'} Wenn der Schüler ein anderes Thema nennt, mach Karten genau zu diesem Thema.
+Kontext: ${fach === 'mathe' ? 'Oberstufe, Mathe-GK-Klausur (Ableiten mit e und ln, Extrempunkte, Tangente/Normale, lineare Substitution, Formansatz, Scharen, Fläche zwischen Graphen, beschränktes Wachstum). Nutze diese Fakten:\n' + SYSTEM_MA.split('So antwortest du:')[0] : fach === 'reli' ? 'Oberstufe, Reli-Klausur (Belgien NS-Zeit, Noah Klieger mit innerem Monolog, Schaubild Gott – Welt – Mensch). Nutze diese Fakten:\n' + SYSTEM_RE.split('So antwortest du:')[0] : fach === 'bio' ? 'Oberstufe, Bio-LK-Klausur zu Gentechnik und Humangenetik. Nutze diese Fakten:\n' + SYSTEM_BI.split('So antwortest du:')[0] : fach === 'powi' ? 'Oberstufe, Powi-Grundkurs-Klausur zur EU-Integration. Nutze diese Fakten:\n' + SYSTEM_PW.split('So antwortest du:')[0] : fach === 'geschichte' ? 'Oberstufe, Geschichtsklausur Deutschland 1849–1871 (Bismarck, Einigungskriege, Reichsgründung) und Industrialisierung. Nutze diese Fakten:\n' + SYSTEM_GE.split('So antwortest du:')[0] : fach === 'deutsch' ? 'Oberstufe, Deutsch-Grundkurs-Klausur: Szenenanalyse zu Kleists Lustspiel „Der zerbrochne Krug“ (Autor, Entstehung, Uraufführung 1808, Erstdruck 1811, analytisches Drama, Blankvers, 13 Auftritte, Figuren Adam, Walter, Licht, Marthe Rull, Eve, Veit, Ruprecht, Frau Brigitte, Handlung nach Auftritten, Motive, Stilmittel, Aufbau einer Szenenanalyse). Nutze diese Fakten:\n' + SYSTEM_DE.split('So antwortest du:')[0] : 'Klasse 10, Chemieklausur über Alkane (homologe Reihe CₙH₂ₙ₊₂ von Methan bis Decan, verzweigte Alkane und IUPAC-Namen, Isomerie, Elektronegativität und Polarität mit ΔEN-Grenzen 0,5 und 1,7, zwischenmolekulare Wechselwirkungen, Eigenschaften der Alkane, Formelschreibweisen).'} Wenn der Schüler ein anderes Thema nennt, mach Karten genau zu diesem Thema.
 
 Gute Karten:
 - Erst verstehen, was genau gewünscht ist (Thema, Umfang, Art), auch bei Tippfehlern oder Umgangssprache.
@@ -604,7 +626,7 @@ const profile = p => ({ name: p.name, avatar: p.avatar, title: p.title, color: p
 const clean = (s, n) => String(s || '').replace(/[<>]/g, '').slice(0, n);
 const allReady = room => room.players.every(p => p && p.canReady);
 const fachOf = p => fachIn(p && p.fach);
-const FACH_NAME = { chemie: 'Chemie', deutsch: 'Deutsch GK', geschichte: 'Geschichte', powi: 'Powi GK', bio: 'Bio LK', reli: 'Religion' };
+const FACH_NAME = { chemie: 'Chemie', deutsch: 'Deutsch GK', geschichte: 'Geschichte', powi: 'Powi GK', bio: 'Bio LK', reli: 'Religion', mathe: 'Mathe GK' };
 const pub = p => ({ id: p.pid, name: p.name, avatar: p.avatar, title: p.title, color: p.color, fach: fachOf(p), status: p.room && p.room.state && p.room.state !== 'lobby' ? 'battle' : 'online' });
 
 function newCode() {
@@ -663,6 +685,7 @@ const BOT_NAMES = ['Methan-Max', 'Ethan-Emma', 'Propan-Paul', 'Butan-Bella', 'Pe
 const BOT_NAMES_GE = ['Metternich-Max', 'Gagern-Greta', 'Hecker-Hans', 'Blum-Berta', 'Paulskirchen-Paul', 'Zollverein-Zoe', 'Barrikaden-Ben', 'Vormärz-Vera', 'Bismarck-Bernd', 'Depeschen-Dora', 'Moltke-Moritz', 'Versailles-Vicky'];
 const BOT_NAMES_PW = ['Schuman-Sophie', 'Monnet-Moritz', 'Brüssel-Ben', 'Straßburg-Stella', 'Spill-over-Sven', 'Subsidiaritäts-Susi', 'Lobby-Lukas', 'Trilog-Tara'];
 const BOT_NAMES_BI = ['PCR-Paula', 'Plasmid-Paul', 'Dicer-Dana', 'Ligase-Leon', 'Taq-Tim', 'Gel-Greta', 'Phagen-Phil', 'Stammbaum-Stella'];
+const BOT_NAMES_MA = ['Ketten-Kai', 'Integral-Ina', 'Euler-Emil', 'Tangenten-Tom', 'Parabel-Paula', 'Logarithmus-Leo', 'Sattel-Sam', 'Formansatz-Fee'];
 const BOT_NAMES_RE = ['Dornbusch-Dora', 'Mose-Max', 'Exodus-Emil', 'Psalm-Paula', 'Hiob-Hanna', 'Sabbat-Sam', 'Hoffnungs-Hugo', 'Ebenbild-Ella'];
 const BOT_NAMES_DE = ['Krug-Kalle', 'Richter-Rudi', 'Blankvers-Bea', 'Perücken-Paul', 'Zitat-Zoe', 'Akt-Anton', 'Kleist-Klara', 'Szenen-Sam'];
 const BOT_AVATARS = ['robot', 'alien', 'owl', 'penguin', 'fox', 'panda'];
@@ -670,7 +693,7 @@ function makeBot(room, level) {
   const L = BOT_LEVEL[level] ? level : 'medium';
   const used = new Set(room.players.filter(Boolean).map(p => p.name));
   const rf = room.fach || fachOf(room.players.find(p => p && !p.isBot));
-  const name = ((rf === 'deutsch' ? BOT_NAMES_DE : rf === 'geschichte' ? BOT_NAMES_GE : rf === 'powi' ? BOT_NAMES_PW : rf === 'bio' ? BOT_NAMES_BI : rf === 'reli' ? BOT_NAMES_RE : BOT_NAMES).find(n => !used.has('🤖 ' + n)) || 'Bot');
+  const name = ((rf === 'deutsch' ? BOT_NAMES_DE : rf === 'geschichte' ? BOT_NAMES_GE : rf === 'powi' ? BOT_NAMES_PW : rf === 'bio' ? BOT_NAMES_BI : rf === 'reli' ? BOT_NAMES_RE : rf === 'mathe' ? BOT_NAMES_MA : BOT_NAMES).find(n => !used.has('🤖 ' + n)) || 'Bot');
   return { isBot: true, level: L, name: '🤖 ' + name, avatar: BOT_AVATARS[Math.floor(Math.random() * BOT_AVATARS.length)], title: 'Bot (' + BOT_LEVEL[L].label + ')', color: 'std', readyState: 0, token: crypto.randomBytes(12).toString('hex'), send() {}, terminate() {} };
 }
 function botsAnswer(room) {
