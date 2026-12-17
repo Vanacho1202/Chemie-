@@ -4246,6 +4246,7 @@ const maQ=v=>{ if(Math.abs(v*1000-Math.round(v*1000))<1e-9) return maN(v); for(l
 const maQK=k=>k===1?'':k===-1?'−':(String(maQ(k)).includes('/')?'('+maQ(k)+')·':maQ(k));
 const maK=k=>k===1?'':k===-1?'−':maN(k);
 const maLin=(m,n)=>`${maK(m)}x${n?(n>0?' + ':' − ')+maN(Math.abs(n)):''}`;
+const maPM=k=>k===1?'+ ':k===-1?'− ':k<0?'− '+maN(-k):'+ '+maN(k);
 const maSgn=v=>v<0?' − '+maN(-v):' + '+maN(v);
 (function buildMA(){
  const opts4=(right,pool)=>{ const o=[right]; shuffle(pool.filter(x=>x!==right)).forEach(x=>{ if(o.length<4&&!o.includes(x)) o.push(x); }); return o; };
@@ -4332,10 +4333,14 @@ const maSgn=v=>v<0?' − '+maN(-v):' + '+maN(v);
  MA.mkSub=()=>{ const a=pick([0.5,1,2,3,4,5,6]), m=pick([0.2,0.5,2,3,4,-0.5,-2]), n=pick([-3,-1,1,2,3,5]); const c=a/m, cs=maQ(c), cpre=String(cs).includes('/')?'('+cs+')':cs;
   const ex=maLin(m,n);
   return {q:`∫ ${a===1?'':maN(a)+'·'}${maE(ex)} dx`,steps:[`Innere Funktion: z = ${ex}, innere Ableitung m = ${maN(m)}`,`Durch m teilen: ${maN(a)} : ${m<0?'('+maN(m)+')':maN(m)} = ${cs}`,`<b>F(x) = ${cpre}·${maE(ex)} + C</b>`,`Probe durch Ableiten: ${cpre}·${m<0?'('+maN(m)+')':maN(m)}·${maE(ex)} = ${maN(a)}·${maE(ex)} ✓`],ans:`${cpre}·${maE(ex)} + C`,wrong:[`${maN(a*m)}·${maE(ex)} + C`,`${maN(a)}·${maE(ex)} + C`,`${cpre}·x·${maE(ex)} + C`]}; };
- MA.mkForm=()=>{ const k=pick([1,2,-1,0.5]), p=pick([[1,0,2],[1,0,0],[1,2,0],[2,0,1],[1,-1,3]]);
+ MA.mkForm=()=>{ if(Math.random()<.5) return MA.mkForm1(); const k=pick([1,2,-1,0.5]), p=pick([[1,0,2],[1,0,0],[1,2,0],[2,0,1],[1,-1,3]]);
   const [P,Q,R]=p; const a=P/k, b=(Q-2*a)/k, c=(R-b)/k;
   const poly=(A,B,C)=>[A?maQK(A)+'x²':'',B?(B>0?' + ':' − ')+maQK(Math.abs(B))+'x':'',C?(C>0?' + ':' − ')+maQ(Math.abs(C)):''].join('').replace(/^ \+ /,'').replace(/^ − /,'−')||'0';
-  return {q:`f(x) = (${poly(P,Q,R)})·${maE(maK(k)+'x')} – Stammfunktion mit Formansatz`,steps:[`Ansatz: F(x) = (ax² + bx + c)·${maE(maK(k)+'x')}`,`Produktregel: F′(x) = (2ax + b)·${maE(maK(k)+'x')} + (ax² + bx + c)·${k<0?'('+maN(k)+')':maN(k)}·${maE(maK(k)+'x')} = (${maN(k)}a·x² + (2a + ${maN(k)}b)·x + (b + ${maN(k)}c))·${maE(maK(k)+'x')}`,`Koeffizientenvergleich: ${maN(k)}a = ${P} → a = ${maQ(a)} · 2a + ${maN(k)}b = ${Q} → b = ${maQ(b)} · b + ${maN(k)}c = ${R} → c = ${maQ(c)}`,`<b>F(x) = (${poly(a,b,c)})·${maE(maK(k)+'x')}</b>`],ans:`(${poly(a,b,c)})·${maE(maK(k)+'x')}`,wrong:[`(${poly(P*k,Q,R)})·${maE(maK(k)+'x')}`,`(${poly(a,-b||1,c)})·${maE(maK(k)+'x')}`,`(${poly(a,b,R)})·${maE(maK(k)+'x')}`]}; };
+  return {q:`f(x) = (${poly(P,Q,R)})·${maE(maK(k)+'x')} – Stammfunktion mit Formansatz`,steps:[`Ansatz: F(x) = (ax² + bx + c)·${maE(maK(k)+'x')}`,`Produktregel: F′(x) = (2ax + b)·${maE(maK(k)+'x')} + (ax² + bx + c)·${k<0?'('+maN(k)+')':maN(k)}·${maE(maK(k)+'x')} = (${maK(k)}a·x² + (2a ${maPM(k)}b)·x + (b ${maPM(k)}c))·${maE(maK(k)+'x')}`,`Koeffizientenvergleich: ${maK(k)}a = ${maN(P)} → a = ${maQ(a)} · 2a ${maPM(k)}b = ${maN(Q)} → b = ${maQ(b)} · b ${maPM(k)}c = ${maN(R)} → c = ${maQ(c)}`,`<b>F(x) = (${poly(a,b,c)})·${maE(maK(k)+'x')}</b>`],ans:`(${poly(a,b,c)})·${maE(maK(k)+'x')}`,wrong:[`(${poly(P*k,Q,R)})·${maE(maK(k)+'x')}`,`(${poly(a,-b||1,c)})·${maE(maK(k)+'x')}`,`(${poly(a,b,R)})·${maE(maK(k)+'x')}`]}; };
+ MA.mkForm1=()=>{ const k=pick([1,2,3,-1,-2,0.5]), [P,Q]=pick([[1,1],[2,1],[1,-2],[3,0],[2,-1],[1,3],[4,2]]);
+  const a=P/k, b=(Q-a)/k; const E=maE(maK(k)+'x'), kk=k<0?'('+maN(k)+')':maN(k);
+  const lin=(A,B)=>[A?maQK(A)+'x':'',B?(B>0?' + ':' − ')+maQ(Math.abs(B)):''].join('').replace(/^ \+ /,'').replace(/^ − /,'−')||'0';
+  return {q:`f(x) = (${lin(P,Q)})·${E} – Stammfunktion mit Formansatz`,steps:[`Ansatz (Polynom vom Grad 1): F(x) = (ax + b)·${E}`,`Produkt- und Kettenregel: F′(x) = a·${E} + (ax + b)·${kk}·${E} = (${maK(k)}a·x + (a ${maPM(k)}b))·${E}`,`Koeffizientenvergleich: ${maK(k)}a = ${maN(P)} → a = ${maQ(a)} · a ${maPM(k)}b = ${maN(Q)} → b = ${maQ(b)}`,`<b>F(x) = (${lin(a,b)})·${E}</b>`],ans:`(${lin(a,b)})·${E}`,wrong:[`(${lin(P*k,Q)})·${E}`,`(${lin(a,Q)})·${E}`,`(${lin(a,-b||1)})·${E}`,`(${lin(P/k,Q/k)})·${E}`]}; };
  MA.mkSchar=()=>{ const typ=pick([0,1,2]);
   if(typ===0){ const s=pick([1,2,3]); const E=s===1?'x':s+'x', X=s===1?'a − 1':'a − 1/'+s, Y=s===1?'−'+maE('a−1'):'−(1/'+s+')·'+maE(s+'a−1'); return {q:`f<sub>a</sub>(x) = (x − a)·${maE(E)}, a &gt; 0`,steps:[`Produktregel: u = x − a, u′ = 1 · v = ${maE(E)}, v′ = ${s===1?'':s+'·'}${maE(E)}${s===1?'':' (Kettenregel)'}`,`f<sub>a</sub>′(x) = ${maE(E)} + (x − a)·${s===1?'':s+'·'}${maE(E)} = ${maE(E)}·(${s===1?'x − a + 1':s+'x − '+s+'a + 1'})`,`${maE(E)} ≠ 0 → Klammer = 0 → <b>x = ${X}</b>`,`In f<sub>a</sub> einsetzen: x − a = −${s===1?'1':'1/'+s} → y = <b>${Y}</b> → E(${X} | ${Y})`],ans:`x = ${X}`,wrong:[`x = a + ${s===1?'1':'1/'+s}`,`x = −a`,`x = ${s===1?'1':'1/'+s} − a`]}; }
   if(typ===1){ const c=pick([1,2,3]); const ec=c-1===0?'1':c-1===1?'e':maE(c-1), yv=c-1===0?'−1/a':`−${ec}/a`; return {q:`f<sub>a</sub>(x) = x·${maE('ax + '+c)}, a &gt; 0`,steps:[`Produktregel: u = x, u′ = 1 · v = ${maE('ax + '+c)}, Kettenregel: v′ = a·${maE('ax + '+c)}`,`f<sub>a</sub>′(x) = ${maE('ax + '+c)} + x·a·${maE('ax + '+c)} = ${maE('ax + '+c)}·(1 + ax)`,`1 + ax = 0 → <b>x = −1/a</b>`,`Einsetzen: a·(−1/a) + ${c} = ${c-1} → y = −1/a·${c-1===0?maE('0')+' = −1/a':maE(c-1)} → <b>y = ${yv}</b> → E(−1/a | ${yv})`],ans:'x = −1/a',wrong:['x = 1/a','x = −a','x = a − 1']}; }
@@ -4456,6 +4461,33 @@ const maSgn=v=>v<0?' − '+maN(-v):' + '+maN(v);
   ['Scharen',['a wie Zahl behandeln · (x − a)e<sup>x</sup>: E(a − 1 | −e<sup>a−1</sup>) · x·e<sup>ax+2</sup>: E(−1/a | −e/a)']],
   ['Fläche',['Schnittstellen → d = f − g, D angeben → jede Teilfläche einzeln (GTR) → Beträge addieren','Übung A: 128/15 ≈ 8,53 FE']],
   ['Anwendung',['f(0) = Anfangswert · x → ∞: e<sup>−kx</sup> → 0 · f′ &gt; 0 → kein Extrempunkt · Einheit/Antwortsatz!']]];
+ /* ---- Zuschnitt 17.12.: nur Ableiten/Extrempunkte, Tangente, Formansatz, Funktionenschar ---- */
+ const KEEP=[1,2,3,4];
+ MA.TOPICS=MA.TOPICS.filter(x=>KEEP.includes(x.id));
+ { const T3=MA.TOPICS.find(x=>x.id===3); T3.title='Stammfunktion mit Formansatz'; T3.short='Ansatz mit a, b, c – ableiten – Koeffizienten vergleichen';
+   T3.goals=['Den passenden Ansatz mit den Buchstaben a, b (und c) aufstellen','Den Ansatz mit Produkt- und Kettenregel ableiten','Mit dem Koeffizientenvergleich a, b, c bestimmen und F angeben'];
+   const i=T3.html.indexOf('<h3>Formansatz'); T3.html=`<h3>Die Idee</h3><p>Gesucht ist eine Stammfunktion F zu f(x) = (Polynom)·e<sup>kx</sup>. Man rät die <b>Form</b> von F: wieder (Polynom)·e<sup>kx</sup> – nur mit <b>unbekannten Buchstaben a, b, c</b> statt Zahlen. Dann leitet man F ab und wählt a, b, c so, dass F′ = f wird.</p>
+   <div class="tbl"><table><tr><th>f(x) =</th><th>Ansatz F(x) =</th></tr><tr><td>(Zahl)·e<sup>kx</sup></td><td>a·e<sup>kx</sup></td></tr><tr><td>(px + q)·e<sup>kx</sup></td><td>(ax + b)·e<sup>kx</sup></td></tr><tr><td>(px² + qx + r)·e<sup>kx</sup></td><td>(ax² + bx + c)·e<sup>kx</sup></td></tr></table></div>
+   <h3>Beispiel mit linearem Polynom: f(x) = (x + 1)·e<sup>2x</sup></h3><div class="expl"><ol style="margin:0"><li>Ansatz: F(x) = (ax + b)·e<sup>2x</sup></li><li>Produkt- und Kettenregel: F′(x) = a·e<sup>2x</sup> + (ax + b)·2·e<sup>2x</sup> = (2a·x + (a + 2b))·e<sup>2x</sup></li><li>Koeffizientenvergleich mit 1·x + 1: 2a = 1 → <b>a = ½</b> · a + 2b = 1 → <b>b = ¼</b></li><li><b>F(x) = (½x + ¼)·e<sup>2x</sup></b> · Probe: ½e<sup>2x</sup> + (½x + ¼)·2e<sup>2x</sup> = (x + 1)·e<sup>2x</sup> ✓</li></ol></div>`+T3.html.slice(i).replace('<h3>Formansatz (Übung A, 6 Punkte)</h3>','<h3>Beispiel aus Übung A (6 Punkte): f(x) = (x² + 2)·e<sup>2x</sup></h3>').replace('Mit m malnehmen statt teilen · „+ C“ vergessen · ','Beim Ableiten von e<sup>kx</sup> den Faktor k vergessen · '); }
+ MA.REGELN=MA.REGELN.filter(r=>!/Lineare Substitution|Fläche zwischen/.test(r[0]));
+ MA.QUESTIONS=MA.QUESTIONS.filter(q=>KEEP.includes(q.t)&&!(q.t===3&&/0,2x\+3|3x\+5/.test(q.q)));
+ MA.QUESTIONS.push({t:3,q:'Welcher Ansatz passt für eine Stammfunktion von (3x − 2)·e<sup>−x</sup>?',o:['F(x) = (ax + b)·e<sup>−x</sup>','F(x) = (ax² + bx + c)·e<sup>−x</sup>','F(x) = a·e<sup>−x</sup>','F(x) = (ax + b)·e<sup>x</sup>'],a:0,e:'Polynom vom Grad 1 → ax + b, gleicher Exponent.'},
+  {t:3,q:'Formansatz für (x + 1)·e<sup>2x</sup> – Ergebnis?',o:['(½x + ¼)·e<sup>2x</sup>','(½x + ½)·e<sup>2x</sup>','(2x + 1)·e<sup>2x</sup>','(x + 1)·½e<sup>2x</sup>'],a:0,e:'2a = 1, a + 2b = 1.'});
+ MA.TF=MA.TF.filter(x=>KEEP.includes(x[0])&&!/lineare[rn]? Substitution/i.test(x[1]));
+ MA.CARDS=MA.CARDS.filter(x=>KEEP.includes(x[2])&&!/Lineare Substitution/.test(x[0]));
+ MA.TASKS=MA.TASKS.filter(x=>KEEP.includes(x.t)&&!/linearer Substitution/.test(x.q));
+ MA.TASKS.splice(MA.TASKS.findIndex(x=>x.t===4),0,{t:3,afb:'Übung (wie in der Klausur)',q:'<b>Bestimmen Sie</b> mittels eines geeigneten Formansatzes eine Stammfunktion zu f(x) = (2x − 3)·e<sup>−x</sup>.',ctx:'Formansatz mit Buchstaben a und b',umfang:'',steps:['Polynom hat Grad 1 → Ansatz F(x) = (ax + b)·e<sup>−x</sup>.','Ableiten mit Produkt- und Kettenregel: (e<sup>−x</sup>)′ = −e<sup>−x</sup>.','Ordnen: F′(x) = (−a·x + (a − b))·e<sup>−x</sup>.','Koeffizientenvergleich mit 2x − 3.'],sol:()=>`<p>F′(x) = a·e<sup>−x</sup> + (ax + b)·(−1)·e<sup>−x</sup> = (−a·x + (a − b))·e<sup>−x</sup></p><p>−a = 2 → a = −2 · a − b = −3 → b = 1</p><p><b>F(x) = (−2x + 1)·e<sup>−x</sup></b> · Probe: −2e<sup>−x</sup> − (−2x + 1)e<sup>−x</sup> = (2x − 3)e<sup>−x</sup> ✓</p>`});
+ MA.ORDERS=MA.ORDERS.filter(x=>KEEP.includes(x.t));
+ delete MA.GEN[5]; delete MA.GEN[6];
+ MA.GEN[3]=[fix(gq(MA.mkForm,3,'Welche Stammfunktion')),fix(gq(MA.mkForm,3,'Welche Stammfunktion'))];
+ delete MA.MATCH_KINDS.integral;
+ MA.MATCH_KINDS.regeln.make=()=>shuffle(MA.REGELN).slice(0,5).map(r=>({k:r[0],a:r[0],b:`<span style="font-size:.8rem;line-height:1.3">${r[1]}</span>`,t:1}));
+ delete MA.VIDEOS[5]; delete MA.VIDEOS[6]; MA.VIDEOS[3]=MA.VIDEOS[3].filter(v=>/Formansatz/.test(v[1]));
+ MA.PLAN=[
+  {when:'Do 17.12.',sub:'heute · 90 Min',topics:[1,2,3,4],extra:'Je Thema 3 Zufalls-Aufgaben im Trainer<a class="pill" href="#aufgaben">Übungsklausur-Aufgaben rechnen</a><a class="pill" href="#klausur">Probeklausur</a>'},
+  {when:'Fr 18.12.',sub:'morgens · 10 Min',topics:[],extra:'<a class="pill" href="#spick">Spickzettel: Formeln</a>'}];
+ MA.BOT_SUGGEST=['Erklär mir die Produktregel mit e-Funktion','Wie funktioniert der Formansatz mit a und b?','Rechne mir eine Tangente Schritt für Schritt vor','Wie finde ich den Extrempunkt einer Funktionenschar?'];
+ MA.SPICK=MA.SPICK.filter(x=>['Ableiten','Tangente/Normale','Integrieren','Scharen'].includes(x[0])).map(x=>x[0]==='Integrieren'?['Formansatz',['Ansatz: gleiches e<sup>kx</sup>, Polynom gleichen Grades mit a, b, c → F ableiten (Produkt- + Kettenregel) → nach x², x, Zahl ordnen → Koeffizienten vergleichen','(x + 1)e<sup>2x</sup> → (½x + ¼)e<sup>2x</sup> · (x² + 2)e<sup>2x</sup> → (½x² − ½x + 5/4)e<sup>2x</sup>']]:x);
 })();
 /* ---------- Widgets Mathe ---------- */
 function maStepper(root,title,mk){ const box=document.createElement('div'); root.appendChild(box);
@@ -4477,7 +4509,7 @@ function maPlot(f,g,x0,x1,xs,shade){ const W=320,H=220, N=160; const pts=[]; let
  return d; }
 W.ma_abl=root=>{ maStepper(root,'Extrempunkt berechnen',MA.mkAbl); const b=document.createElement('div'); b.style.marginTop='16px'; root.appendChild(b); b.appendChild(renderOrder(MA.ORDERS[0],()=>{})); };
 W.ma_tan=root=>{ maStepper(root,'Tangente aufstellen',MA.mkTan); const b=document.createElement('div'); b.style.marginTop='16px'; root.appendChild(b); b.appendChild(renderOrder(MA.ORDERS[1],()=>{})); };
-W.ma_int=root=>{ maStepper(root,'Lineare Substitution',MA.mkSub); const b=document.createElement('div'); b.style.marginTop='16px'; root.appendChild(b); maStepper(b,'Formansatz',MA.mkForm); const c=document.createElement('div'); c.style.marginTop='16px'; root.appendChild(c); c.appendChild(renderOrder(MA.ORDERS[2],()=>{})); };
+W.ma_int=root=>{ maStepper(root,'Formansatz',MA.mkForm); const b=document.createElement('div'); const c=document.createElement('div'); c.style.marginTop='16px'; root.appendChild(c); c.appendChild(renderOrder(MA.ORDERS[2],()=>{})); };
 W.ma_schar=root=>{ maStepper(root,'Extrempunkt einer Schar',MA.mkSchar); };
 W.ma_flaeche=root=>{ maStepper(root,'Fläche zwischen zwei Graphen',MA.mkFl); const b=document.createElement('div'); b.style.marginTop='16px'; root.appendChild(b); b.appendChild(renderOrder(MA.ORDERS[3],()=>{})); };
 W.ma_anw=root=>{ maStepper(root,'Wachstum mit Sättigung',MA.mkAnw); };
@@ -4630,7 +4662,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.30';
+const APP_VERSION='5.31';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
@@ -5678,13 +5710,13 @@ const FACHER={
   examTips:'<li><b>Innerer Monolog</b>: Ich-Form, Präsens, Gedanken direkt, Fragen und Gedankensprünge, Gefühle zeigen – nur Noahs Wissen in diesem Moment.</li><li><b>Schaubild erstellen</b>: Gott oben, Welt als Rahmen, Mensch darin hervorgehoben, Pfeile beschriften, Legende – deutlich und mit wenig Text.</li><li><b>Erklären</b>: jede Anordnung und jeden Pfeil mit Gen 1 begründen (1,27 Ebenbild, 1,28 Herrschaftsauftrag).</li><li><b>Verdeutlichen</b>: an einem Beispiel oder am Schaubild anschaulich machen.</li><li>Belgien: ca. 40 % ermordet vs. Niederlande 74–75 % – Nichtkooperation und Rettungsnetze.</li>',
   ops:'<li><b>Nennen</b>: ohne Erklärung aufzählen</li><li><b>Beschreiben</b>: Inhalt geordnet in eigenen Worten</li><li><b>Darstellen / Schaubild erstellen</b>: Zusammenhang grafisch und übersichtlich zeigen</li><li><b>Erklären</b>: Zusammenhänge verständlich machen und begründen</li><li><b>Verdeutlichen</b>: an Beispielen oder am Schaubild anschaulich machen</li><li><b>Charakterisieren</b>: Eigenschaften einer Person mit Belegen herausarbeiten</li><li><b>Inneren Monolog verfassen</b>: Gedanken und Gefühle einer Figur in Ich-Form und Präsens zu einer Textstelle</li>',
   trMatch:t=>({1:'belgien',2:'noah',3:'schaubild'})[t]||null},
- mathe:{id:'mathe',name:'Mathe GK',emoji:'📐',sub:'Ableiten, Tangente, Integrale, Flächen · Klausur Fr 18.12.',eyebrow:'Mathematik GK 12 · 2. Klausur',title:'Ableiten, Integrieren, Flächen',exam:'2026-12-18T08:00:00+01:00',examLabel:'Fr 18.12.26, 8:00',
-  planIntro:'Alle 6 Themen aus den beiden Übungsklausuren bis Freitag, 18.12., 8:00 Uhr. Ein Thema gilt als gelernt, wenn du im Check am Ende mindestens 4 von 5 richtig hast. In jedem Thema gibt es einen Trainer mit unendlich vielen Zufalls-Aufgaben.',
-  botDesc:'Rechnet dir Ableitungen, Extrempunkte, Tangenten, Stammfunktionen, Scharen und Flächen Schritt für Schritt vor, prüft deine Lösungen und erstellt dir Karteikarten',botPh:'Frag einfach, z. B. Wie leite ich x²·e^(−0,5x) ab?',matchLink:'Zuordnen-Spiel: Regeln, Funktion → Ableitung, Funktion → Stammfunktion',spickWhen:'Freitag früh',
-  examIntro:'13 Fragen aus allen 6 Themen, viele mit Zufallszahlen – jede Probeklausur ist neu. Die echten Übungsklausuren rechnest du bei den Aufgaben.',
-  examTips:'<li><b>Ableiten</b>: u, v, u′, v′ hinschreiben – bei e<sup>mx</sup> die innere Ableitung m nicht vergessen.</li><li><b>Extrempunkt</b>: e<sup>…</sup> ausklammern, e<sup>…</sup> ≠ 0, Klammer = 0; y-Wert in f einsetzen.</li><li><b>Tangente</b>: t(x) = f′(x₀)(x − x₀) + f(x₀); Normale −1/f′(x₀).</li><li><b>Integrieren</b>: bei e<sup>mx+n</sup> durch m teilen, + C. Formansatz: ableiten, Koeffizienten vergleichen.</li><li><b>Fläche</b>: Stammfunktion hinschreiben (gibt Punkte!), Teilflächen einzeln, Beträge addieren – Rest mit Taschenrechner.</li><li><b>Anwendung</b>: Antwortsatz mit Einheit (1000 Käfer!).</li>',
+ mathe:{id:'mathe',name:'Mathe GK',emoji:'📐',sub:'Ableiten, Tangente, Formansatz, Scharen · Klausur Fr 18.12.',eyebrow:'Mathematik GK 12 · 2. Klausur',title:'Ableiten, Tangente, Formansatz, Scharen',exam:'2026-12-18T08:00:00+01:00',examLabel:'Fr 18.12.26, 8:00',
+  planIntro:'Die 4 Themen, die drankommen: Ableiten und Extrempunkte, Tangente, Formansatz, Funktionenschar – bis Freitag, 18.12., 8:00 Uhr. Ein Thema gilt als gelernt, wenn du im Check am Ende mindestens 4 von 5 richtig hast. In jedem Thema gibt es einen Trainer mit unendlich vielen Zufalls-Aufgaben.',
+  botDesc:'Rechnet dir Ableitungen, Extrempunkte, Tangenten, Formansatz und Funktionenscharen Schritt für Schritt vor, prüft deine Lösungen und erstellt dir Karteikarten',botPh:'Frag einfach, z. B. Wie leite ich x²·e^(−0,5x) ab?',matchLink:'Zuordnen-Spiel: Regeln, Funktion → Ableitung',spickWhen:'Freitag früh',
+  examIntro:'11 Fragen aus allen 4 Themen, viele mit Zufallszahlen – jede Probeklausur ist neu. Die echten Übungsklausuren rechnest du bei den Aufgaben.',
+  examTips:'<li><b>Ableiten</b>: u, v, u′, v′ hinschreiben – bei e<sup>mx</sup> die innere Ableitung m nicht vergessen.</li><li><b>Extrempunkt</b>: e<sup>…</sup> ausklammern, e<sup>…</sup> ≠ 0, Klammer = 0; y-Wert in f einsetzen.</li><li><b>Tangente</b>: t(x) = f′(x₀)(x − x₀) + f(x₀); Normale −1/f′(x₀).</li><li><b>Formansatz</b>: Ansatz mit a, b, c (gleicher Grad, gleiches e<sup>kx</sup>), ableiten, ordnen, Koeffizienten vergleichen.</li><li><b>Funktionenschar</b>: a wie eine Zahl behandeln, Ergebnis hängt von a ab.</li>',
   ops:'<li><b>Bestimmen / Berechnen</b>: Rechenweg vollständig aufschreiben</li><li><b>Ermitteln</b>: Ergebnis herleiten, Weg frei wählbar (auch Taschenrechner)</li><li><b>Angeben</b>: Ergebnis ohne langen Weg hinschreiben</li><li><b>Zeigen</b>: Aussage durch Rechnung begründen</li><li><b>Notwendiges Kriterium</b>: nur f′(x) = 0 lösen</li>',
-  trMatch:t=>({1:'ableitung',2:'regeln',3:'integral'})[t]||null}};
+  trMatch:t=>({1:'ableitung',2:'regeln',3:'regeln',4:'ableitung'})[t]||null}};
 // Fächer verschwinden 2 Tage nach ihrer Klausur aus der Auswahl (Inhalte und Fortschritt bleiben im Code und im Spielstand)
 const FACH_GRACE=2*864e5;
 const fachActive=f=>!!f&&Date.now()<new Date(f.exam).getTime()+FACH_GRACE;

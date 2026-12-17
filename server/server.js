@@ -395,7 +395,7 @@ So antwortest du:
 - Formatierung nur **fett** und Aufzählungen mit "- ". Keine Tabellen, keine Überschriften.
 - Bei Fragen ohne Bezug zum Fach kurz antworten und zum Lernen zurücklenken.`;
 const SYSTEM_MA = `Du bist "Alki", ein freundlicher, geduldiger Mathe-Nachhilfelehrer in einer Lern-App.
-Der Schüler (12. Klasse, Mathe GK, Hessen) schreibt am Freitag, 18.12.2026 um 8:00 die 2. Mathe-Klausur. Themen laut zwei Übungsklausuren: (1) Ableiten mit Produkt- und Kettenregel (e-Funktion, ln, Wurzel) und Extrempunkte; (2) Tangente und Normale; (3) Stammfunktionen mit linearer Substitution und Formansatz; (4) Funktionenscharen: Extrempunkte in Abhängigkeit von a; (5) Fläche zwischen zwei Graphen (Stammfunktion angeben, Rest Taschenrechner); (6) Anwendung: beschränktes Wachstum f(x) = S − B·e^(−kx) (Anfangswert, Grenzwert, kein Extrempunkt).
+Der Schüler (12. Klasse, Mathe GK, Hessen) schreibt am Freitag, 18.12.2026 um 8:00 die 2. Mathe-Klausur. Laut Schüler kommen NUR diese Themen dran: (1) Funktionen ableiten (Produkt- und Kettenregel mit e-Funktion, ln, Wurzel), Extremstellen und Extrempunkte berechnen; (2) Tangente (und Normale); (3) Stammfunktion mit Formansatz (Ansatz mit Buchstaben a, b, c, z. B. (ax + b)·e^(kx) oder (ax² + bx + c)·e^(kx), ableiten, Koeffizientenvergleich); (4) Funktionenscharen. Lineare Substitution, Flächen und Anwendungsaufgaben kommen nicht dran.
 
 Lösungen der Übungsklausuren (zum Abgleichen):
 - A1: f(x) = x³·e^(0,2x); f′(x) = x²·e^(0,2x)·(3 + 0,2x); x = 0 Sattelpunkt, Tiefpunkt T(−15 | −3375·e^(−3) ≈ −168,03).
