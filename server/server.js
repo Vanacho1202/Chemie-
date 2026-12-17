@@ -406,7 +406,7 @@ Lösungen der Übungsklausuren (zum Abgleichen):
 - B1: x²·e^(−0,5x): f′ = x·e^(−0,5x)·(2 − 0,5x), x = 0 und x = 4; ln(x)·x²: g′ = x(1 + 2 ln x), x = e^(−0,5) ≈ 0,607.
 - B2: √(x² + 5) in P(2 | 3): f′(2) = 2/3, t(x) = 2/3·x + 5/3, Normalensteigung −3/2.
 - B3: ∫ 5·e^(3x+5) dx = (5/3)·e^(3x+5) + C.
-- B4a: (x − a)·e^x: E(a − 1 | −e^(a−1)). B4b: f = 0,1x³ − 1, g = 0,5x − 1: Schnittstellen 0, ±√5; D(x) = 0,025x⁴ − 0,25x²; A = 1,25 FE.
+- B4a: (x − a)·e^x: E(a − 1 | −e^(a−1)). (Aufgabe B4b – Fläche zwischen 0,1x³ − 1 und 0,5x − 1 – kommt laut Schüler nicht in der Klausur dran.)
 - B5: f(x) = 50 − 30·e^(−0,5x): f(0) = 20 → 20.000 Käfer; langfristig 50.000; f′(x) = 15·e^(−0,5x) > 0 → kein Extrempunkt.
 
 So antwortest du:

@@ -4302,8 +4302,7 @@ const maSgn=v=>v<0?' − '+maN(-v):' + '+maN(v);
   goals:['Schnittstellen zweier Graphen berechnen','Eine Stammfunktion der Differenzfunktion angeben','Die eingeschlossene Fläche berechnen (Teilflächen einzeln, Betrag)'],
   html:`<h3>Vorgehen</h3><ol><li><b>Schnittstellen</b>: f(x) = g(x) → alles auf eine Seite → d(x) = f(x) − g(x) = 0 lösen.</li><li><b>Differenzfunktion</b> d(x) = f(x) − g(x) und <b>Stammfunktion D(x)</b> angeben (wird ausdrücklich verlangt!).</li><li><b>Für jedes Teilstück</b> zwischen zwei benachbarten Schnittstellen: ∫ d(x) dx = D(b) − D(a) – mit dem Taschenrechner.</li><li><b>Beträge addieren</b>: A = |A₁| + |A₂| + …</li></ol>
   <h3>Übung A: f(x) = x⁴ − 4x² + 2 und g(x) = 2</h3><div class="expl"><ol style="margin:0"><li>x⁴ − 4x² = 0 → x²·(x² − 4) = 0 → x = −2, 0, 2</li><li>d(x) = x⁴ − 4x², <b>D(x) = x⁵/5 − 4x³/3</b></li><li>∫<sub>−2</sub><sup>0</sup> d dx = −64/15 ≈ −4,267 · ∫<sub>0</sub><sup>2</sup> d dx = −64/15 ≈ −4,267</li><li><b>A = 128/15 ≈ 8,53 FE</b></li></ol></div>
-  <h3>Übung B: f(x) = 0,1x³ − 1 und g(x) = 0,5x − 1</h3><div class="expl"><ol style="margin:0"><li>0,1x³ − 0,5x = 0 → x·(0,1x² − 0,5) = 0 → x = 0 oder x² = 5 → x = ±√5 ≈ ±2,236</li><li>d(x) = 0,1x³ − 0,5x, <b>D(x) = 0,025x⁴ − 0,25x²</b></li><li>∫<sub>−√5</sub><sup>0</sup> d dx = 0,625 · ∫<sub>0</sub><sup>√5</sup> d dx = −0,625</li><li><b>A = 1,25 FE</b></li></ol></div>
-  <div class="merk"><span class="merk-label">Wichtig</span>Nie einfach von der kleinsten bis zur größten Schnittstelle integrieren – sonst heben sich Flächen auf (bei Übung B käme 0 heraus!).</div>`,
+  <div class="merk"><span class="merk-label">Wichtig</span>Nie einfach von der kleinsten bis zur größten Schnittstelle integrieren – sonst heben sich Flächen auf (z. B. bei x³ − 4x zwischen −2 und 2 käme 0 heraus!).</div>`,
   widget:'ma_flaeche'},
  {id:6,title:'Anwendung: Wachstum mit e-Funktion',short:'Anfangswert, Grenzwert, keine Extrema',
   goals:['Den Anfangswert f(0) berechnen und im Sachzusammenhang deuten','Das Verhalten für x → ∞ bestimmen','Zeigen, dass eine Funktion keinen Extrempunkt hat'],
@@ -4373,10 +4372,8 @@ const maSgn=v=>v<0?' − '+maN(-v):' + '+maN(v);
  {t:4,q:'f<sub>a</sub>(x) = x·e<sup>ax+2</sup>: Extrempunkt?',o:['(−1/a | −e/a)','(−1/a | e/a)','(1/a | −e/a)','(−a | −e)'],a:0,e:'−1/a·e<sup>1</sup>.'},
  {t:4,q:'Wie behandelt man den Parameter a beim Ableiten nach x?',o:['Wie eine feste Zahl','Wie eine Variable, die man auch ableitet','Man setzt a = 0','Man lässt ihn weg'],a:0,e:'Abgeleitet wird nur nach x.'},
  {t:5,q:'Fläche zwischen f(x) = x⁴ − 4x² + 2 und g(x) = 2 (Übung A)?',o:['128/15 ≈ 8,53 FE','64/15 ≈ 4,27 FE','0 FE','32/3 FE'],a:0,e:'Zwei Teilflächen je 64/15.'},
- {t:5,q:'Fläche zwischen f(x) = 0,1x³ − 1 und g(x) = 0,5x − 1 (Übung B)?',o:['1,25 FE','0 FE','0,625 FE','2,5 FE'],a:0,e:'Zwei Teilflächen je 0,625.'},
  {t:5,q:'Warum integriert man jede Teilfläche einzeln?',o:['Sonst heben sich Flächen über und unter der Kurve auf','Weil der Taschenrechner nur kleine Intervalle kann','Das ist nicht nötig','Damit es mehr Punkte gibt'],a:0,e:'Beträge der Teilflächen addieren.'},
  {t:5,q:'Was ist der erste Schritt bei der Fläche zwischen zwei Graphen?',o:['Schnittstellen berechnen: f(x) = g(x)','Ableiten','Den Hochpunkt suchen','Die y-Achse spiegeln'],a:0,e:'Schnittstellen sind die Grenzen.'},
- {t:5,q:'Stammfunktion von d(x) = 0,1x³ − 0,5x?',o:['D(x) = 0,025x⁴ − 0,25x²','D(x) = 0,3x² − 0,5','D(x) = 0,1x⁴ − 0,5x²','D(x) = 0,4x⁴ − x²'],a:0,e:'x³ → x⁴/4, x → x²/2.'},
  {t:6,q:'f(x) = 50 − 30·e<sup>−0,5x</sup>: Wie viele Käfer sind es zu Beginn?',o:['20.000','50.000','30.000','80.000'],a:0,e:'f(0) = 50 − 30 = 20.'},
  {t:6,q:'f(x) = 50 − 30·e<sup>−0,5x</sup>: Wie viele Käfer langfristig?',o:['50.000','20.000','0','unendlich viele'],a:0,e:'e<sup>−0,5x</sup> → 0.'},
  {t:6,q:'Wie zeigt man, dass f keinen Extrempunkt hat?',o:['f′(x) = 0 hat keine Lösung (z. B. f′ &gt; 0 für alle x)','f(0) berechnen','f″ = 0 setzen','Den Grenzwert bilden'],a:0,e:'Notwendiges Kriterium ist nie erfüllt.'},
@@ -4420,7 +4417,6 @@ const maSgn=v=>v<0?' − '+maN(-v):' + '+maN(v);
   T(4,'Übung A · Aufgabe 4a (7 P.)','<b>Ermitteln Sie</b> die Extrempunkte der Schar f<sub>a</sub>(x) = x·e<sup>ax+2</sup>, a &gt; 0 (nur notwendiges Kriterium, je Funktion ein Extrempunkt).','Übungsklausur A',['Produktregel: u = x, v = e<sup>ax+2</sup>, v′ = a·e<sup>ax+2</sup>.','e<sup>ax+2</sup> ausklammern.','1 + ax = 0 nach x lösen.','y-Wert: x in f<sub>a</sub> einsetzen.'],`<p>f<sub>a</sub>′(x) = e<sup>ax+2</sup>·(1 + ax) = 0 → x = −1/a</p><p>f<sub>a</sub>(−1/a) = −1/a·e<sup>1</sup> → <b>E(−1/a | −e/a)</b></p>`),
   T(4,'Übung B · Aufgabe 4a (6 P.)','<b>Ermitteln Sie</b> die Extrempunkte der Schar f<sub>a</sub>(x) = (x − a)·e<sup>x</sup>, a &gt; 0.','Übungsklausur B',['Produktregel: u = x − a, u′ = 1, v = v′ = e<sup>x</sup>.','e<sup>x</sup> ausklammern.','x − a + 1 = 0.','y-Wert berechnen.'],`<p>f<sub>a</sub>′(x) = e<sup>x</sup>·(x − a + 1) = 0 → x = a − 1</p><p>f<sub>a</sub>(a − 1) = −e<sup>a−1</sup> → <b>E(a − 1 | −e<sup>a−1</sup>)</b></p>`),
   T(5,'Übung A · Aufgabe 4b (6 P.)','<b>Berechnen Sie</b> den Inhalt der von f(x) = x⁴ − 4x² + 2 und g(x) = 2 eingeschlossenen Flächen. Geben Sie eine Stammfunktion an, Taschenrechner für den Rest.','Übungsklausur A (Graph auf der Rückseite)',['Schnittstellen: x⁴ − 4x² = 0.','d(x) und D(x) angeben.','Zwei Teilflächen einzeln integrieren.','Beträge addieren.'],`<p>x = −2, 0, 2 · d(x) = x⁴ − 4x², <b>D(x) = x⁵/5 − 4x³/3</b></p><p>A₁ = |∫<sub>−2</sub><sup>0</sup> d dx| = 64/15, A₂ = |∫<sub>0</sub><sup>2</sup> d dx| = 64/15</p><p><b>A = 128/15 ≈ 8,53 FE</b></p>`),
-  T(5,'Übung B · Aufgabe 4b (6 P.)','<b>Berechnen Sie</b> den Inhalt der von f(x) = 0,1x³ − 1 und g(x) = 0,5x − 1 eingeschlossenen Flächen.','Übungsklausur B (Graph auf der Rückseite)',['0,1x³ − 0,5x = 0 → x ausklammern.','d(x) und D(x).','Zwei Teilflächen.','Beträge addieren.'],`<p>x = −√5, 0, √5 (≈ ±2,236) · <b>D(x) = 0,025x⁴ − 0,25x²</b></p><p>A₁ = 0,625, A₂ = |−0,625| = 0,625 → <b>A = 1,25 FE</b></p>`),
   T(6,'Übung B · Aufgabe 5 (2 + 3 + 4 P.)','Käferpopulation f(x) = 50 − 30·e<sup>−0,5x</sup> (in 1000 Käfern, x in Jahren). a) <b>Ermitteln Sie</b> die Anfangspopulation. b) Wie viele Käfer gibt es auf lange Sicht? c) <b>Zeigen Sie</b>, dass f keinen Extrempunkt besitzt.','Übungsklausur B',['a) x = 0 einsetzen, e<sup>0</sup> = 1.','b) e<sup>−0,5x</sup> → 0 für x → ∞.','c) f′ bilden (Kettenregel).','f′ &gt; 0 begründen → f′ = 0 unlösbar.'],`<p>a) f(0) = 20 → <b>20.000 Käfer</b></p><p>b) f(x) → 50 → <b>50.000 Käfer</b></p><p>c) f′(x) = 15·e<sup>−0,5x</sup> &gt; 0 für alle x, da e<sup>…</sup> &gt; 0 → f′(x) = 0 hat keine Lösung → <b>kein Extrempunkt</b>.</p>`)];
  MA.ORDERS=[
   {t:1,title:'Ordne die Schritte für einen Extrempunkt.',parts:['u, v, u′, v′ hinschreiben','Produktregel anwenden','e<sup>…</sup> ausklammern','f′(x) = 0, Klammer = 0 setzen','x berechnen','x in f einsetzen → y']},
@@ -4458,7 +4454,7 @@ const maSgn=v=>v<0?' − '+maN(-v):' + '+maN(v);
   ['Tangente/Normale',['t(x) = f′(x₀)(x − x₀) + f(x₀) · m<sub>n</sub> = −1/f′(x₀)','√(x² + 5) in P(2|3): t(x) = 2/3x + 5/3, m<sub>n</sub> = −3/2 · ln(x)·x in P(2|…): t(x) = (1 + ln2)x − 2']],
   ['Integrieren',['∫ a·e<sup>mx+n</sup> dx = (a/m)·e<sup>mx+n</sup> + C (teilen!)','Formansatz: F = (ax² + bx + c)e<sup>kx</sup> → ableiten → Koeffizientenvergleich · (x² + 2)e<sup>2x</sup> → (½x² − ½x + 5/4)e<sup>2x</sup>']],
   ['Scharen',['a wie Zahl behandeln · (x − a)e<sup>x</sup>: E(a − 1 | −e<sup>a−1</sup>) · x·e<sup>ax+2</sup>: E(−1/a | −e/a)']],
-  ['Fläche',['Schnittstellen → d = f − g, D angeben → jede Teilfläche einzeln (GTR) → Beträge addieren','A: 128/15 ≈ 8,53 FE · B: 1,25 FE']],
+  ['Fläche',['Schnittstellen → d = f − g, D angeben → jede Teilfläche einzeln (GTR) → Beträge addieren','Übung A: 128/15 ≈ 8,53 FE']],
   ['Anwendung',['f(0) = Anfangswert · x → ∞: e<sup>−kx</sup> → 0 · f′ &gt; 0 → kein Extrempunkt · Einheit/Antwortsatz!']]];
 })();
 /* ---------- Widgets Mathe ---------- */
@@ -4634,7 +4630,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.29';
+const APP_VERSION='5.30';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
