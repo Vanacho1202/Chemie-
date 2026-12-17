@@ -3664,7 +3664,7 @@ function biWhy(s,mode){
   return ['Es gibt keine Verteilung der Genotypen, die zu allen Personen passt.',[]];
 }
 function biStamm(root){
-  let i=0;
+  const ct=(typeof CUR_TOPIC!=='undefined')?CUR_TOPIC:null; let i=0; if(ct){ const x=tsAll()[ct.key]; if(x&&x.st&&typeof x.st.stamm==='number') i=x.st.stamm; }
   const draw=()=>{ const s=BI.STAMM[i]; const st={}; BI.ERB.forEach(e=>st[e]=null);
     const sol={}; BI.ERB.forEach(e=>sol[e]=biSolve(s,e).ok);
     root.innerHTML=`<p class="muted" style="margin-top:0;font-size:.9rem">Stammbaum-Trainer (${i+1}/${BI.STAMM.length}) · □ Mann, ○ Frau, ausgefüllt = krank${s.nm?' · '+s.nm.join(', ')+' = Spontanmutation':''}</p>
@@ -3690,7 +3690,7 @@ function biStamm(root){
         root.querySelector('.bi-s-out').innerHTML=`<div class="expl">${b.dataset.e===s.ans?'✅ Richtig!':'❌ Nicht ganz.'}<ul style="margin:.4em 0 0">${s.why.map(w=>`<li>${w}</li>`).join('')}</ul></div><div class="row" style="gap:8px;margin-top:8px"><button class="btn small" type="button" data-geno>Schritt 3: Genotypen zeigen</button><button class="btn small" type="button" data-next>Nächster Stammbaum</button></div>`; return; }
       if(e.target.closest('[data-geno]')){ const r=biSolve(s,s.ans); ped.innerHTML=biPedSvg(s,{geno:r.geno}); e.target.closest('[data-geno]').remove();
         root.querySelector('.bi-s-out').insertAdjacentHTML('beforeend',`<p class="muted" style="font-size:.85rem;margin:.5em 0 0">Genotypen bei ${s.ans}. „A_“ heißt: AA oder Aa – aus dem Stammbaum nicht sicher bestimmbar.</p>`); return; }
-      if(e.target.closest('[data-next]')){ i=(i+1)%BI.STAMM.length; delete root.dataset.done; draw(); } };
+      if(e.target.closest('[data-next]')){ i=(i+1)%BI.STAMM.length; if(ct) tsUpdate(x=>{ x.st=x.st||{}; x.st.stamm=i; }); delete root.dataset.done; draw(); } };
   };
   draw();
 }
@@ -4489,14 +4489,17 @@ const maSgn=v=>v<0?' − '+maN(-v):' + '+maN(v);
 })();
 /* ---------- Widgets Mathe ---------- */
 function maStepper(root,title,mk){ const box=document.createElement('div'); root.appendChild(box);
- const draw=()=>{ const p=mk(); let shown=0;
+ const sk='st:'+title, ct=CUR_TOPIC; let saved={n:0,shown:0}; if(ct){ const s=tsAll()[ct.key]; if(s&&s.st&&s.st[sk]) saved=s.st[sk]; }
+ let idx=saved.n;
+ const draw=(next)=>{ if(next) idx++; const p=ct?withSeed((ct.seed^strHash(title))+idx*7919,mk):mk(); let shown=next?0:saved.shown||0; saved={n:idx,shown:0};
+  const keep=()=>{ if(ct){ const a=tsAll(); if(a[ct.key]){ a[ct.key].st=a[ct.key].st||{}; a[ct.key].st[sk]={n:idx,shown}; tsSave(a); } } };
   const render=()=>{ box.innerHTML=`<div class="expl"><p style="margin:0 0 .4em"><b>${title}</b></p><p style="margin:0 0 .6em;font-size:1.05rem">${p.q}</p><p class="muted" style="font-size:.85rem;margin:0 0 .5em">Erst selbst auf Papier rechnen, dann Schritt für Schritt vergleichen.</p><ol style="margin:0 0 .6em;padding-left:1.2em">${p.steps.slice(0,shown).map(s=>`<li style="margin:.25em 0">${s}</li>`).join('')}</ol><div class="row" style="gap:8px;flex-wrap:wrap">${shown<p.steps.length?`<button class="btn primary" data-n>Nächster Schritt (${shown+1}/${p.steps.length})</button><button class="btn" data-all>Alles zeigen</button>`:''}<button class="btn" data-new>Neue Aufgabe</button></div></div>${p.f?'<div data-plot></div>':''}`;
-   box.querySelector('[data-n]')?.addEventListener('click',()=>{ shown++; render(); });
-   box.querySelector('[data-all]')?.addEventListener('click',()=>{ shown=p.steps.length; render(); });
-   box.querySelector('[data-new]').addEventListener('click',draw);
+   box.querySelector('[data-n]')?.addEventListener('click',()=>{ shown++; keep(); render(); });
+   box.querySelector('[data-all]')?.addEventListener('click',()=>{ shown=p.steps.length; keep(); render(); });
+   box.querySelector('[data-new]').addEventListener('click',()=>{ draw(true); });
    if(p.f) box.querySelector('[data-plot]').appendChild(maPlot(p.f,p.g,p.r[0],p.r[1],p.xs,shown>=1)); };
-  render(); };
- draw(); }
+  keep(); render(); };
+ draw(false); }
 function maPlot(f,g,x0,x1,xs,shade){ const W=320,H=220, N=160; const pts=[]; let lo=1e9,hi=-1e9;
  for(let i=0;i<=N;i++){ const x=x0+(x1-x0)*i/N, a=f(x), b=g(x); pts.push([x,a,b]); lo=Math.min(lo,a,b); hi=Math.max(hi,a,b); }
  lo=Math.max(lo,-10); hi=Math.min(hi,10); if(hi-lo<1){ hi+=1; lo-=1; } const pad=(hi-lo)*0.1; lo-=pad; hi+=pad;
@@ -4550,14 +4553,28 @@ function botCardHtml(sugs,title){ return `<section class="card bot" id="bot"><di
    <form class="chat-in" id="chat-form"><label for="chat-q" class="sr">Deine Frage</label><input id="chat-q" class="inp" autocomplete="off" maxlength="500" placeholder="${FACH.botPh}">${VOICE.rec?'<button class="btn mic" type="button" id="chat-mic" aria-label="Spracheingabe" title="Spracheingabe">🎤</button>':''}<button class="btn primary" type="submit" id="chat-send">Senden</button></form>
    ${VOICE.rec?'':'<p class="muted" id="chat-mhint" style="font-size:.82rem;margin:6px 0 0">Spracheingabe: Tippe ins Feld und nutze die 🎤-Taste deiner Tastatur.</p>'}
    ${BOT.msgs.length?'<button class="xlink" type="button" id="chat-clear">Chat leeren</button>':''}</section>`; }
+/* Themen-Aufgaben bleiben gleich (20 Min. oder bis 🔀) */
+const TOPIC_TTL=20*60*1000; let CUR_TOPIC=null;
+function tsAll(){ try{ return JSON.parse(localStorage.getItem('alkane-tseed')||'{}'); }catch(e){ return {}; } }
+function tsSave(a){ try{ localStorage.setItem('alkane-tseed',JSON.stringify(a)); }catch(e){} }
+function topicState(id,fresh){ const a=tsAll(), key=FACH.id+':'+id, now=Date.now(); let s=a[key];
+  if(fresh||!s||now-s.ts>TOPIC_TTL){ s={seed:(Math.random()*2**31)>>>0, ts:now, st:{}}; a[key]=s; tsSave(a); try{ const c=JSON.parse(localStorage.getItem('alkane-checks')||'{}'); delete c[key]; localStorage.setItem('alkane-checks',JSON.stringify(c)); }catch(e){} }
+  return s; }
+function tsUpdate(fn){ if(!CUR_TOPIC) return; const a=tsAll(), s=a[CUR_TOPIC.key]; if(!s) return; fn(s); tsSave(a); }
+function seededRng(seed){ let t=seed>>>0; return ()=>{ t=(t+0x6D2B79F5)>>>0; let r=Math.imul(t^(t>>>15),1|t); r=(r+Math.imul(r^(r>>>7),61|r))^r; return ((r^(r>>>14))>>>0)/4294967296; }; }
+function strHash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function withSeed(seed,fn){ const orig=Math.random; Math.random=seededRng(seed); try{ return fn(); } finally{ Math.random=orig; } }
 function topicChecks(id,fresh){ let all={}; try{ all=JSON.parse(localStorage.getItem('alkane-checks')||'{}'); }catch(e){}
   const key=FACH.id+':'+id; let qs=!fresh&&Array.isArray(all[key])&&all[key].length?all[key]:null;
-  if(!qs){ qs=shuffle(shuffle(QUESTIONS.filter(q=>q.t===id)).slice(0,3).concat([genQ(id),genQ(id)])).map(q=>JSON.parse(JSON.stringify(q))); all[key]=qs; try{ localStorage.setItem('alkane-checks',JSON.stringify(all)); }catch(e){} }
+  if(!qs){ const gen=()=>shuffle(shuffle(QUESTIONS.filter(q=>q.t===id)).slice(0,3).concat([genQ(id),genQ(id)])).map(q=>JSON.parse(JSON.stringify(q))); qs=CUR_TOPIC?withSeed(CUR_TOPIC.seed^0x5EED,gen):gen(); all[key]=qs; try{ localStorage.setItem('alkane-checks',JSON.stringify(all)); }catch(e){} }
   return qs; }
 function viewTopic(id,fresh){
   const t=TOPICS.find(x=>x.id===id); if(!t) return viewStart();
+  const ts=topicState(id,fresh); CUR_TOPIC={key:FACH.id+':'+id, seed:ts.seed};
+  return withSeed(ts.seed,()=>viewTopicInner(id,t,fresh)); }
+function viewTopicInner(id,t,fresh){
   const qs=topicChecks(id,fresh);
-  app.innerHTML=`<div class="topbar"><a class="back" href="#start" style="text-decoration:none">← Plan</a><span class="eyebrow">Thema ${id} von ${TOPICS.length}</span></div>
+  app.innerHTML=`<div class="topbar"><a class="back" href="#start" style="text-decoration:none">← Plan</a><span class="eyebrow">Thema ${id} von ${TOPICS.length}</span><button class="btn small" type="button" id="topic-shuffle" title="Alle Aufgaben in diesem Thema neu mischen" style="margin-left:auto">🔀 Neu mischen</button></div>
   <header><h1>${t.title}</h1></header>
   <section class="card"><div class="sec-label">Das musst du können</div><ul class="goals">${t.goals.map(g=>`<li>${g}</li>`).join('')}</ul></section>
   <section class="card prose" style="max-width:none"><div class="sec-label">Erklärung</div><div class="prose">${t.html}</div></section>
@@ -4576,6 +4593,7 @@ function viewTopic(id,fresh){
        : `<div class="warn">${r} von ${qs.length} richtig. Lies die Erklärung nochmal und versuch es erneut.</div><button class="btn small" type="button" id="retry" style="margin-top:8px">Check wiederholen</button>`;
       const rt=$('#retry'); if(rt) rt.addEventListener('click',()=>{ viewTopic(id,true); window.scrollTo(0,$('#check-card').offsetTop-12); }); } })));
   $('#check-new').addEventListener('click',()=>{ viewTopic(id,true); const c=$('#check-card'); if(c) window.scrollTo(0,c.offsetTop-12); toast('Neue Fragen'); });
+  $('#topic-shuffle').addEventListener('click',()=>{ viewTopic(id,true); window.scrollTo(0,0); toast('Alle Aufgaben in diesem Thema sind neu gemischt'); });
   if(S.done[id]) $('#check-res').innerHTML='<div class="okmsg">Dieses Thema hast du schon abgehakt. Wiederholen schadet nicht.</div>';
 }
 /* Endlos-Training: jede Runde neu, Schwächen kommen öfter dran */
@@ -4668,7 +4686,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.33';
+const APP_VERSION='5.34';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
