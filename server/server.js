@@ -426,22 +426,27 @@ function limited(ip, max = 20) {
   return list.length > max;
 }
 const thinkCfg = model => /gemini-3/.test(model) ? { thinkingLevel: 'minimal' } : { thinkingBudget: 0 };
-function geminiBody(messages, model, smart, fach) {
+function geminiBody(messages, model, smart, fach, topic) {
   const contents = messages.slice(-16).map(m => ({ role: m.role === 'bot' ? 'model' : 'user', parts: [{ text: String(m.text || '').slice(0, 3000) }] }));
   const generationConfig = { temperature: smart ? 0.5 : 0.4, maxOutputTokens: smart ? 2500 : 900 };
   if (smart) generationConfig.thinkingConfig = { thinkingLevel: 'low' };            // kurz nachdenken = bessere Antworten
   else if (thinkingSupported) generationConfig.thinkingConfig = thinkCfg(model);    // schnell: kein langes Nachdenken
-  return JSON.stringify({ system_instruction: { parts: [{ text: systemFor(fach) }] }, contents, generationConfig });
+  let sys = systemFor(fach);
+  if (topic && topic.title) {
+    const t = String(topic.title).slice(0, 200), body = String(topic.text || '').slice(0, 7000);
+    sys += `\n\nTHEMEN-MODUS (hat Vorrang): Der Schüler fragt dich direkt auf der Seite des Themas „${t}“. Hilf NUR bei diesem Thema und den Aufgaben, die auf dieser Seite stehen (Erklärung, Trainer-Aufgabe, Sortier-Spiel, Check-Fragen). Fragt er nach einem anderen Thema oder etwas anderem, antworte freundlich in einem Satz, dass du hier nur bei „${t}“ hilfst und er das beim Alki auf der Startseite des Fachs fragen kann. Wenn er „die Aufgabe“ oder „das hier“ sagt, meint er die Aufgaben unten. Inhalt der Seite:\n${body}`;
+  }
+  return JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents, generationConfig });
 }
 let thinkingSupported = true;   // falls das schnelle Modell die Denk-Einstellung ablehnt, ab dann ohne
 // welche Modelle probieren: erst das schlaue, bei Problemen das schnelle
 function modelPlan() { return (SMART_MODEL && SMART_MODEL !== GEMINI_MODEL && Date.now() > smartPauseUntil) ? [[SMART_MODEL, true], [GEMINI_MODEL, false]] : [[GEMINI_MODEL, false]]; }
 function smartFailed(status, text) { if (status === 429 || status === 404 || status === 403) { smartPauseUntil = Date.now() + 15 * 60000; console.log('Schlaues Modell pausiert 15 min:', status, String(text).slice(0, 120)); } }
-async function geminiStream(messages, onText, fach) {
+async function geminiStream(messages, onText, fach, topic) {
   let r = null, lastErr = '';
   for (const [model, smart] of modelPlan()) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`;
-    const once = () => httpsReq(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY }, body: geminiBody(messages, model, smart, fach), timeout: smart ? 25000 : 20000 });
+    const once = () => httpsReq(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY }, body: geminiBody(messages, model, smart, fach, topic), timeout: smart ? 25000 : 20000 });
     try {
       try { r = await once(); } catch (e) { console.log('Gemini nicht erreichbar, neuer Versuch:', e.name, e.code || e.message); dnsCache.clear(); r = await once(); }
       if (r.statusCode !== 200 && !smart && thinkingSupported) {
@@ -634,7 +639,7 @@ const server = http.createServer((req, res) => {
   }
   if (req.method === 'POST' && req.url.startsWith('/ask')) {
     let body = '';
-    req.on('data', c => { body += c; if (body.length > 40000) req.destroy(); });
+    req.on('data', c => { body += c; if (body.length > 60000) req.destroy(); });
     req.on('end', async () => {
       if (!GEMINI_KEY) return json(503, { error: 'no_key' });
       const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0];
@@ -646,7 +651,7 @@ const server = http.createServer((req, res) => {
         await geminiStream(m.messages, t => {
           if (!started) { started = true; res.writeHead(200, { ...CORS, 'Content-Type': 'text/plain; charset=utf-8', 'X-Accel-Buffering': 'no' }); console.log('Alki: erste Wörter nach', Date.now() - t0, 'ms'); }
           res.write(t);
-        }, fachIn(m.fach));
+        }, fachIn(m.fach), m.topic && typeof m.topic === 'object' ? m.topic : null);
         console.log('Alki: fertig nach', Date.now() - t0, 'ms');
         if (!started) return json(200, { answer: 'Dazu fällt mir gerade nichts ein. Frag es nochmal anders.' });
         res.end();

@@ -4524,6 +4524,7 @@ const PLAN=[
  {when:'Di 10.11.',sub:'morgens · 15 Min',topics:[],extra:'<a class="pill" href="#spick">Spickzettel lesen</a><a class="pill" href="#karten">Karteikarten durchgehen</a>'}];
 let timer=null;
 function viewStart(){
+  botScope(null,'');
   const done=TOPICS.filter(t=>S.done[t.id]).length;
   app.innerHTML=`<header class="hero"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><span class="eyebrow">${FACH.eyebrow}</span><a class="btn small" href="#fach" style="text-decoration:none;white-space:nowrap">${FACH.emoji} Fach wechseln</a></div><span class="eyebrow" style="display:block;opacity:.6;margin-top:2px">Version ${APP_VERSION}</span><h1>${FACH.title}</h1>
    <div class="cd-box"><div class="eyebrow">Noch bis zur Klausur · ${FACH.examLabel}</div><div class="cd" id="cd" aria-live="off"></div></div>
@@ -4573,6 +4574,7 @@ function viewTopic(id,fresh){
   const ts=topicState(id,fresh); CUR_TOPIC={key:FACH.id+':'+id, seed:ts.seed};
   return withSeed(ts.seed,()=>viewTopicInner(id,t,fresh)); }
 function viewTopicInner(id,t,fresh){
+  botScope(id,t.title);
   const qs=topicChecks(id,fresh);
   app.innerHTML=`<div class="topbar"><a class="back" href="#start" style="text-decoration:none">← Plan</a><span class="eyebrow">Thema ${id} von ${TOPICS.length}</span><button class="btn small" type="button" id="topic-shuffle" title="Alle Aufgaben in diesem Thema neu mischen" style="margin-left:auto">🔀 Neu mischen</button></div>
   <header><h1>${t.title}</h1></header>
@@ -4686,7 +4688,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.34';
+const APP_VERSION='5.35';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
@@ -5356,8 +5358,12 @@ function leaveBattleIfAway(){ if(B.spec && !location.hash.startsWith('#battle'))
 /* ---------- KI-Bot „Alki“ ---------- */
 const BOT_URL='https://alkane-battle.onrender.com/ask';
 const BOT_SUGGEST=['Erstell mir Karteikarten zur homologen Reihe','Wie benenne ich verzweigte Alkane?','Warum löst sich Hexan nicht in Wasser?','Erklär mir Van-der-Waals-Kräfte'];
-const BOT={msgs:[],busy:false};
-const botKey=()=>'alkane-bot'+((S.fach&&S.fach!=='chemie')?'-'+S.fach:'');
+const BOT={msgs:[],busy:false,scope:null,scopeTitle:''};
+const botKey=()=>'alkane-bot'+((S.fach&&S.fach!=='chemie')?'-'+S.fach:'')+(BOT.scope?'-t'+BOT.scope:'');
+function botScope(id,title){ if(BOT.scope===id) { BOT.scopeTitle=title||''; return; } BOT.scope=id; BOT.scopeTitle=title||''; botLoad(); }
+function topicCtx(){ if(!BOT.scope) return null; const t=TOPICS.find(x=>x.id===BOT.scope); if(!t) return null; const txt=sel=>{ const e=$(sel); return e?e.innerText.replace(/\s+\n/g,'\n').trim():''; };
+  const strip=x=>String(x||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/[ \t]+/g,' ');
+  return {title:strip(t.title), text:('Lernziele: '+t.goals.map(strip).join(' · ')+'\n\nErklärung:\n'+strip(t.html).slice(0,3500)+'\n\nAufgaben auf der Seite (Ausprobieren):\n'+txt('#widget').slice(0,1800)+'\n\nCheck-Fragen:\n'+txt('#check').slice(0,1500))}; }
 function botLoad(){ try{ BOT.msgs=JSON.parse(localStorage.getItem(botKey())||'[]').slice(-20); }catch(e){ BOT.msgs=[]; } }
 botLoad();
 function botSave(){ try{ localStorage.setItem(botKey(),JSON.stringify(BOT.msgs.slice(-20))); }catch(e){} }
@@ -5379,7 +5385,7 @@ function localAnswer(q){ if(!KB) buildKB();
   if(!sc.length) return 'Dazu habe ich im Lernstoff nichts gefunden. Versuch es mit einem Fachbegriff, z. B. „Isomere“, „Elektronegativität“ oder „Siedetemperatur“.';
   return sc.map(x=>`**${x.k.title}**${x.k.t?` (Thema ${x.k.t})`:''}\n${x.k.body.length>520?x.k.body.slice(0,520).replace(/\s\S*$/,'')+' …':x.k.body}`).join('\n\n')+'\n\n(Antwort aus dem Lernstoff der App)'; }
 function drawChat(){ const c=$('#chat'); if(!c) return;
-  c.innerHTML=BOT.msgs.length?BOT.msgs.map(m=>`<div class="msg ${m.role}">${m.role==='bot'?md(m.text):esc(m.text)}${m.deck&&(S.decks||[]).some(d=>d.id===m.deck)?`<button class="btn small primary" type="button" data-deck="${m.deck}" style="margin-top:6px">📇 Jetzt lernen</button>`:''}</div>`).join('')+(BOT.busy?'<div class="msg bot typing"><span></span><span></span><span></span></div>':''):`<div class="msg bot"><p>Hi, ich bin <b>Alki</b>! ${FACH.id==='chemie'?'Frag mich alles zu Alkanen: Benennen, Isomere, Polarität, Wechselwirkungen, Formeln.':'Frag mich alles zu deiner Klausur in <b>'+FACH.name+'</b>.'} Ich erkläre es dir Schritt für Schritt – tippen oder mit 🎤 sprechen.</p></div>`;
+  c.innerHTML=BOT.msgs.length?BOT.msgs.map(m=>`<div class="msg ${m.role}">${m.role==='bot'?md(m.text):esc(m.text)}${m.deck&&(S.decks||[]).some(d=>d.id===m.deck)?`<button class="btn small primary" type="button" data-deck="${m.deck}" style="margin-top:6px">📇 Jetzt lernen</button>`:''}</div>`).join('')+(BOT.busy?'<div class="msg bot typing"><span></span><span></span><span></span></div>':''):`<div class="msg bot"><p>Hi, ich bin <b>Alki</b>! ${BOT.scope?'Hier helfe ich dir nur bei <b>'+BOT.scopeTitle+'</b> und den Aufgaben auf dieser Seite. Alles andere fragst du mich auf der Startseite.':FACH.id==='chemie'?'Frag mich alles zu Alkanen: Benennen, Isomere, Polarität, Wechselwirkungen, Formeln.':'Frag mich alles zu deiner Klausur in <b>'+FACH.name+'</b>.'} Ich erkläre es dir Schritt für Schritt – tippen oder mit 🎤 sprechen.</p></div>`;
   const sug=$('#chat-sug'); if(sug) sug.hidden=BOT.msgs.length>0;
   c.scrollTop=c.scrollHeight; }
 async function botAsk(q){
@@ -5396,7 +5402,7 @@ async function botAsk(q){
     try{
       const ctl=new AbortController(); let to=setTimeout(()=>ctl.abort(),70000);
       // text/plain = einfache Anfrage ohne Vorab-Prüfung (die blockiert Android bei lokalen App-Dateien)
-      const r=await fetch(BOT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({messages:BOT.msgs.slice(-12),fach:FACH.id}),signal:ctl.signal});
+      const r=await fetch(BOT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({messages:BOT.msgs.slice(-12),fach:FACH.id,topic:topicCtx()}),signal:ctl.signal});
       const ct=r.headers.get('content-type')||'';
       if(r.ok && ct.startsWith('text/plain') && r.body && r.body.getReader){
         // Live-Text: Antwort erscheint, während die KI schreibt
@@ -5773,7 +5779,7 @@ function switchFach(id,stay){
     const nxt=S.fachData[id]||{}; FACH_KEYS.forEach(k=>{ delete S[k]; }); Object.assign(S,JSON.parse(JSON.stringify(FACH_DEF)),JSON.parse(JSON.stringify(nxt)));
   }
   S.fach=id; S.fachChosen=true; S.fachPickedAt=Date.now(); save();
-  applyFachData(id); botLoad(); try{ bSend(helloMsg()); }catch(e){}
+  applyFachData(id); BOT.scope=null; botLoad(); try{ bSend(helloMsg()); }catch(e){}
   deck=null; CUR_DECK='std'; exam=null; tr={topic:0,n:0,r:0,streak:0,best:0,stats:{}};
   if(!stay){ location.hash='#start'; route(); } else route();
 }
