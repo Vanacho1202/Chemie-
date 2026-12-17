@@ -4532,12 +4532,7 @@ function viewStart(){
   <section class="card"><h2>Lernplan</h2><p class="muted" style="margin-top:4px;font-size:.92rem">${FACH.planIntro}</p>
    <div class="plan">${PLAN.map(b=>`<div class="block"><div class="when"><b>${b.when}</b>${b.sub}</div><div class="what">${b.topics.map(id=>`<a class="pill${S.done[id]?' done':''}" href="#thema-${id}">${id} · ${TOPICS[id-1].title}</a>`).join('')}${b.extra}</div></div>`).join('')}</div></section>
   <section class="card"><h2>Themen der Klausur</h2><div class="topics" style="margin-top:6px">${TOPICS.map(t=>`<a class="topic-row${S.done[t.id]?' done':''}" href="#thema-${t.id}" style="text-decoration:none;color:inherit"><span class="tnum">${S.done[t.id]?'✓':t.id}</span><span class="tt">${t.title}<br><span class="ts">${t.short}</span></span><span class="arrow">→</span></a>`).join('')}</div></section>
-  <section class="card bot" id="bot"><div class="row" style="gap:10px"><span class="bot-av">${FACH.emoji}</span><div><h2 style="font-size:1.15rem">Frag Alki</h2><div class="muted" style="font-size:.85rem">${FACH.botDesc}</div></div></div>
-   <div class="chat" id="chat"></div>
-   <div class="row" id="chat-sug">${BOT_SUGGEST.map(q=>`<button class="chip" type="button" data-sug>${q}</button>`).join('')}</div>
-   <form class="chat-in" id="chat-form"><label for="chat-q" class="sr">Deine Frage</label><input id="chat-q" class="inp" autocomplete="off" maxlength="500" placeholder="${FACH.botPh}">${VOICE.rec?'<button class="btn mic" type="button" id="chat-mic" aria-label="Spracheingabe" title="Spracheingabe">🎤</button>':''}<button class="btn primary" type="submit" id="chat-send">Senden</button></form>
-   ${VOICE.rec?'':'<p class="muted" id="chat-mhint" style="font-size:.82rem;margin:6px 0 0">Spracheingabe: Tippe ins Feld und nutze die 🎤-Taste deiner Tastatur.</p>'}
-   ${BOT.msgs.length?'<button class="xlink" type="button" id="chat-clear">Chat leeren</button>':''}</section>
+  ${botCardHtml()}
   <section class="card"><h2 style="font-size:1.15rem">Spielstand</h2><div id="cloud" style="margin-top:8px">${cloudHTML()}</div></section>
   ${S.exams.length?`<section class="card"><h2>Deine Probeklausuren</h2><div class="tbl"><table><tr><th>Wann</th><th>Ergebnis</th></tr>${S.exams.slice(-5).reverse().map(x=>`<tr><td>${x.d}</td><td>${x.r} von ${x.n} (${Math.round(x.r/x.n*100)} %)</td></tr>`).join('')}</table></div></section>`:''}`;
   const tick=()=>{ const ms=EXAM-new Date(); const e=$('#cd'); if(!e) return;
@@ -4549,25 +4544,38 @@ function viewStart(){
   initBot();
   $('#theme-btn').addEventListener('click',()=>{ const k=Object.keys(THEMES); S.theme=k[(k.indexOf(S.theme)+1)%k.length]; themeTouched=true; save(); applyTheme(); $('#theme-btn').textContent='Design: '+THEMES[S.theme]; });
 }
-function viewTopic(id){
+function botCardHtml(sugs,title){ return `<section class="card bot" id="bot"><div class="row" style="gap:10px"><span class="bot-av">${FACH.emoji}</span><div><h2 style="font-size:1.15rem">${title||'Frag Alki'}</h2><div class="muted" style="font-size:.85rem">${FACH.botDesc}</div></div></div>
+   <div class="chat" id="chat"></div>
+   <div class="row" id="chat-sug">${(sugs||BOT_SUGGEST).map(q=>`<button class="chip" type="button" data-sug>${q}</button>`).join('')}</div>
+   <form class="chat-in" id="chat-form"><label for="chat-q" class="sr">Deine Frage</label><input id="chat-q" class="inp" autocomplete="off" maxlength="500" placeholder="${FACH.botPh}">${VOICE.rec?'<button class="btn mic" type="button" id="chat-mic" aria-label="Spracheingabe" title="Spracheingabe">🎤</button>':''}<button class="btn primary" type="submit" id="chat-send">Senden</button></form>
+   ${VOICE.rec?'':'<p class="muted" id="chat-mhint" style="font-size:.82rem;margin:6px 0 0">Spracheingabe: Tippe ins Feld und nutze die 🎤-Taste deiner Tastatur.</p>'}
+   ${BOT.msgs.length?'<button class="xlink" type="button" id="chat-clear">Chat leeren</button>':''}</section>`; }
+function topicChecks(id,fresh){ let all={}; try{ all=JSON.parse(localStorage.getItem('alkane-checks')||'{}'); }catch(e){}
+  const key=FACH.id+':'+id; let qs=!fresh&&Array.isArray(all[key])&&all[key].length?all[key]:null;
+  if(!qs){ qs=shuffle(shuffle(QUESTIONS.filter(q=>q.t===id)).slice(0,3).concat([genQ(id),genQ(id)])).map(q=>JSON.parse(JSON.stringify(q))); all[key]=qs; try{ localStorage.setItem('alkane-checks',JSON.stringify(all)); }catch(e){} }
+  return qs; }
+function viewTopic(id,fresh){
   const t=TOPICS.find(x=>x.id===id); if(!t) return viewStart();
-  const qs=shuffle(shuffle(QUESTIONS.filter(q=>q.t===id)).slice(0,3).concat([genQ(id),genQ(id)]));
+  const qs=topicChecks(id,fresh);
   app.innerHTML=`<div class="topbar"><a class="back" href="#start" style="text-decoration:none">← Plan</a><span class="eyebrow">Thema ${id} von ${TOPICS.length}</span></div>
   <header><h1>${t.title}</h1></header>
   <section class="card"><div class="sec-label">Das musst du können</div><ul class="goals">${t.goals.map(g=>`<li>${g}</li>`).join('')}</ul></section>
   <section class="card prose" style="max-width:none"><div class="sec-label">Erklärung</div><div class="prose">${t.html}</div></section>
   <section class="card"><div class="sec-label">Ausprobieren</div><div id="widget"></div></section>
   <section class="card"><div class="sec-label">Lernvideos</div><div class="vids">${videoHTML(id)}</div><p class="muted" style="font-size:.82rem;margin-bottom:0">Öffnet sich im Browser. Die Studyflix-Seiten haben Video und Text.</p></section>
-  <section class="card"><div class="sec-label">Check · ${qs.length} Fragen</div><div class="qlist" id="check"></div><div id="check-res" style="margin-top:14px"></div></section>
+  <section class="card" id="check-card"><div class="row" style="justify-content:space-between;align-items:center"><div class="sec-label" style="margin:0">Check · ${qs.length} Fragen</div><button class="btn small" type="button" id="check-new">🔀 Neue Fragen</button></div><div class="qlist" id="check"></div><div id="check-res" style="margin-top:14px"></div></section>
+  ${botCardHtml([`Erklär mir „${t.title.replace(/<[^>]+>/g,'')}“ nochmal einfacher`,`Gib mir eine Übungsaufgabe zu „${t.title.replace(/<[^>]+>/g,'')}“`,`Was sind typische Fehler bei „${t.title.replace(/<[^>]+>/g,'')}“?`],'Frag Alki zu diesem Thema')}
   <div class="pager">${id>1?`<a class="btn" href="#thema-${id-1}" style="text-decoration:none">← Thema ${id-1}</a>`:'<span></span>'}${id<TOPICS.length?`<a class="btn primary" href="#thema-${id+1}" style="text-decoration:none">Thema ${id+1} →</a>`:`<a class="btn primary" href="#klausur" style="text-decoration:none">Zur Probeklausur →</a>`}</div>`;
   W[t.widget]($('#widget'));
+  initBot();
   let n=0,r=0; const box=$('#check');
   qs.forEach(q=>box.appendChild(renderQuestion(q,ok=>{ n++; if(ok) r++;
     if(n===qs.length){ const pass=r>=Math.ceil(qs.length*0.8);
       if(pass){ S.done[id]=true; save(); }
       $('#check-res').innerHTML= pass? `<div class="okmsg">${r} von ${qs.length} richtig. Thema ${id} ist abgehakt.</div>`
        : `<div class="warn">${r} von ${qs.length} richtig. Lies die Erklärung nochmal und versuch es erneut.</div><button class="btn small" type="button" id="retry" style="margin-top:8px">Check wiederholen</button>`;
-      const rt=$('#retry'); if(rt) rt.addEventListener('click',()=>viewTopic(id)); } })));
+      const rt=$('#retry'); if(rt) rt.addEventListener('click',()=>{ viewTopic(id,true); window.scrollTo(0,$('#check-card').offsetTop-12); }); } })));
+  $('#check-new').addEventListener('click',()=>{ viewTopic(id,true); const c=$('#check-card'); if(c) window.scrollTo(0,c.offsetTop-12); toast('Neue Fragen'); });
   if(S.done[id]) $('#check-res').innerHTML='<div class="okmsg">Dieses Thema hast du schon abgehakt. Wiederholen schadet nicht.</div>';
 }
 /* Endlos-Training: jede Runde neu, Schwächen kommen öfter dran */
@@ -4660,7 +4668,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.32';
+const APP_VERSION='5.33';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
