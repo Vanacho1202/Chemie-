@@ -4688,7 +4688,7 @@ function viewMatch(){
   round();
 }
 /* ---------- Update-Hinweis ---------- */
-const APP_VERSION='5.35';
+const APP_VERSION='5.36';
 function versionUrl(){
   if(location.protocol==='file:') return 'https://raw.githubusercontent.com/Vanacho1202/Chemie-/main/web/version.json?t='+Date.now();
   if(/onrender\.com$/.test(location.hostname)) return './version.json?t='+Date.now();
@@ -5400,9 +5400,15 @@ async function botAsk(q){
   let answer=null, why='';
   if(netCapable()){
     try{
-      const ctl=new AbortController(); let to=setTimeout(()=>ctl.abort(),70000);
       // text/plain = einfache Anfrage ohne Vorab-Prüfung (die blockiert Android bei lokalen App-Dateien)
-      const r=await fetch(BOT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({messages:BOT.msgs.slice(-12),fach:FACH.id,topic:topicCtx()}),signal:ctl.signal});
+      const payload=JSON.stringify({messages:BOT.msgs.slice(-12),fach:FACH.id,topic:topicCtx()});
+      let ctl, to, r=null, lastErr=null;
+      for(const wait of [35000,75000]){   // hängt die Verbindung (z. B. nach Server-Neustart), automatisch neu versuchen
+        ctl=new AbortController(); to=setTimeout(()=>ctl.abort(),wait);
+        try{ r=await fetch(BOT_URL+(lastErr?'?retry=1':''),{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:payload,signal:ctl.signal,cache:'no-store'}); break; }
+        catch(e){ clearTimeout(to); lastErr=e; if(!(e&&(e.name==='AbortError'||e.name==='TypeError'))) throw e; }
+      }
+      if(!r) throw lastErr;
       const ct=r.headers.get('content-type')||'';
       if(r.ok && ct.startsWith('text/plain') && r.body && r.body.getReader){
         // Live-Text: Antwort erscheint, während die KI schreibt
