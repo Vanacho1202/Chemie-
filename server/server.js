@@ -434,7 +434,7 @@ function geminiBody(messages, model, smart, fach, topic) {
   let sys = systemFor(fach);
   if (topic && topic.title) {
     const t = String(topic.title).slice(0, 200), body = String(topic.text || '').slice(0, 7000);
-    sys += `\n\nTHEMEN-MODUS (hat Vorrang): Der Schüler fragt dich direkt auf der Seite des Themas „${t}“. Hilf NUR bei diesem Thema und den Aufgaben, die auf dieser Seite stehen (Erklärung, Trainer-Aufgabe, Sortier-Spiel, Check-Fragen). Fragt er nach einem anderen Thema oder etwas anderem, antworte freundlich in einem Satz, dass du hier nur bei „${t}“ hilfst und er das beim Alki auf der Startseite des Fachs fragen kann. Wenn er „die Aufgabe“ oder „das hier“ sagt, meint er die Aufgaben unten. Inhalt der Seite:\n${body}`;
+    sys += `\n\nTHEMEN-MODUS (hat Vorrang): Der Schüler fragt dich direkt auf der Seite des Themas „${t}“. Hilf NUR bei diesem Thema und den Aufgaben, die auf dieser Seite stehen (Erklärung, Trainer-Aufgabe, Sortier-Spiel, Check-Fragen). Fragt er nach einem anderen Thema oder etwas anderem, beantworte diese Frage NICHT (auch nicht kurz), sondern antworte nur freundlich in einem Satz, dass du hier nur bei „${t}“ hilfst und er das beim Alki auf der Startseite des Fachs fragen kann. Wenn er „die Aufgabe“ oder „das hier“ sagt, meint er die Aufgaben unten. Inhalt der Seite:\n${body}`;
   }
   return JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents, generationConfig });
 }
